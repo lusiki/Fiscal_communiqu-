@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Javni novac u hrvatskim medijima · Fiskalna komunikacija</title>
 <meta name="description" content="Mjesečni pregled javnih financija u hrvatskim medijima. Usporedite teme, naslove i institucije u 14 vrsta medija i pratite kalendar državnog proračuna.">
-<meta name="theme-color" content="#182f3e">
+<meta name="theme-color" content="#10283f">
+<meta property="og:image" content="https://lusiki.github.io/Fiscal_communiqu-/assets/zagreb.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Javni novac u hrvatskim medijima · Fiskalna komunikacija">
 <meta property="og:description" content="Mjesečni pregled javnih financija u hrvatskim medijima. Usporedite teme, naslove i institucije u 14 vrsta medija i pratite kalendar državnog proračuna.">
@@ -15,31 +16,36 @@
 <link rel="alternate" hreflang="hr" href="https://lusiki.github.io/Fiscal_communiqu-/hr.html">
 <link rel="alternate" hreflang="x-default" href="https://lusiki.github.io/Fiscal_communiqu-/">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script defer src="data/release.js"></script>
-<script defer src="assets/tracker.js"></script>
+<script defer src="assets/tracker.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#tracker">Na pokazatelje</a>
 <header class="wrap">
-<a class="brand cap" href="#top"><span class="monogram">F</span>Javne financije <em>/</em> Mediji</a>
-<nav class="mainnav"><a href="#tracker">Pokazatelji</a><a href="#findings">Nalazi</a><a href="#papers">Studije</a><a href="#methods">Metode</a></nav>
-<a id="language" lang="en" hreflang="en" href="index.html">English ↗</a></header>
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="5" fill="#144fbd"/><path d="M9 10h22v4H13v16H9zm8 8h11v4H17zm0 8h6v4h-6z" fill="#fff"/></svg><span>Fiscal Media</span></a>
+<nav class="mainnav" aria-label="Glavni izbornik"><a href="#tracker">Pokazatelji</a><a href="#findings">Nalazi</a><a href="#reports">Izvještaji</a><a href="#papers">Studije</a><a href="#methods">Metode</a></nav>
+<a id="language" lang="en" hreflang="en" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.3 5.3-5.3 14.7 0 20 5.3-5.3 5.3-14.7 0-20Z"/></svg>English</a></header>
 <main>
 <section class="wrap" id="tracker" aria-labelledby="pagetitle">
-<div class="opening"><div class="topmeta"><p class="cap flag">Mjesečni pregled</p><span>Zadnji puni mjesec · <strong id="asof">Studeni 2026.</strong></span></div>
-<h1 id="pagetitle">Javni novac u hrvatskim medijima.</h1>
-<p id="lead">Pratite koliko se često govori o javnim financijama, koje teme prevladavaju i koje se institucije spominju.</p></div>
+<div class="opening"><div class="opener">
+<p class="cap flag">Mjesečni pregled <span> / </span> Hrvatska</p>
+<h1 id="pagetitle">Javni novac u <em>hrvatskim medijima</em></h1>
+<p id="lead">Pratite koliko se često govori o javnom novcu, koje teme prevladavaju i koje se institucije spominju.</p>
+<a class="libraryjump" href="#reports"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C8 3.8 5 4 2 4.7v14c3-.8 6-.6 10 1.4 4-2 7-2.2 10-1.4v-14C19 4 16 3.8 12 6zm0 0v14"/></svg>Pogledajte oba izvještaja<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+<img class="panorama" src="assets/zagreb.webp" width="1860" height="846" fetchpriority="high" alt="">
+</div>
 <noscript>Za mjesečni pregled uključite JavaScript. Nalazi i studije slijede u nastavku.</noscript>
 <div id="activeTracker" hidden>
-<div class="toolbar">
+<div class="filters"><div class="toolbar">
 <label class="choice"><span>Uzorak medija</span><select id="channel"></select></label>
 <div class="choice"><label for="month">Mjesec</label><div class="stepper">
 <button type="button" id="back" aria-label="Prethodni mjesec">‹</button><select id="month"></select>
 <button type="button" id="forward" aria-label="Sljedeći mjesec">›</button></div></div>
 <label class="choice"><span>Usporedba</span><select id="compare"><option value="12">Isti mjesec lani</option><option value="1">Prethodni mjesec</option></select></label>
-<button id="reset" class="under">Početni prikaz ↺</button>
+<button id="reset" class="under"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6"/></svg>Početni prikaz</button>
 </div>
+<div class="fresh"><span>Zadnji puni mjesec</span><strong id="asof">Studeni 2026.</strong></div></div>
 <div class="board">
 <div id="tiles" class="tiles" role="group" aria-label="Odabir pokazatelja za grafikon"></div>
 <div class="chartPanel" id="trend">
@@ -140,6 +146,38 @@
 <small>Procjena za 2024. → projekcija za 2025. iz istog prijedloga objavljenog u studenome 2024. Riječ je o predviđanjima.</small>
 </div>
 </section>
+<section id="reports" aria-labelledby="publication-title">
+<div class="wrap"><div class="pubheading"><div>
+<p class="cap flag">Za daljnje čitanje</p>
+<h2 id="publication-title">Izvještaji za čitatelje</h2></div>
+<p>Krenite od dvominutnog sažetka ili prođite kroz odabrane grafikone u deset minuta.</p></div>
+<div class="publications"><article class="publication">
+<a class="coverlink" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" hreflang="hr" aria-label="Pročitajte · Javne financije u hrvatskom medijskom prostoru"><img width="584" height="826" loading="lazy" decoding="async" alt="" src="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.webp"></a>
+<div class="pubcopy">
+<p class="cap">01 &nbsp; / &nbsp; Medijski prostor</p>
+<h3 lang="hr"><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" hreflang="hr">Javne financije u hrvatskom medijskom prostoru</a></h3>
+<p>Kada javni novac postaje vijest? Usporedite godišnje vrhunce, nacionalne i regionalne portale te naslove i cijele tekstove.</p>
+<small>22 stranice &nbsp; · &nbsp; hrvatski &nbsp; · &nbsp; PDF 298 kB</small>
+<div class="readlinks">
+<a class="readnow" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" hreflang="hr">Čitajte online <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf" download aria-label="Preuzmite PDF · Javne financije u hrvatskom medijskom prostoru"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" download hreflang="hr" aria-label="Preuzmite HTML · Javne financije u hrvatskom medijskom prostoru"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>HTML</a>
+</div></div></article><article class="publication">
+<a class="coverlink" href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr" aria-label="Pročitajte · Kako se govori o javnom novcu?"><img width="584" height="826" loading="lazy" decoding="async" alt="" src="downloads/kako-se-govori-o-javnom-novcu.webp"></a>
+<div class="pubcopy">
+<p class="cap">02 &nbsp; / &nbsp; Jezik i brojke</p>
+<h3 lang="hr"><a href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr">Kako se govori o javnom novcu?</a></h3>
+<p>Pratite šest brojki od prijedloga proračuna do naslova. Četiri primjera objašnjavaju dug, školske obroke, mirovine i porez na nekretnine.</p>
+<small>24 stranice &nbsp; · &nbsp; hrvatski &nbsp; · &nbsp; PDF 149 kB</small>
+<div class="readlinks">
+<a class="readnow" href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr">Čitajte online <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="downloads/kako-se-govori-o-javnom-novcu.pdf" download aria-label="Preuzmite PDF · Kako se govori o javnom novcu?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
+<a href="downloads/kako-se-govori-o-javnom-novcu.html" download hreflang="hr" aria-label="Preuzmite HTML · Kako se govori o javnom novcu?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>HTML</a>
+</div></div></article></div>
+<a class="guide" href="downloads/pet-pitanja.pdf" download>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3"/></svg><b>Pet pitanja uz vijest o javnom novcu</b>
+<span>Vodič za ispis &nbsp; · &nbsp; 1 stranica &nbsp; · &nbsp; PDF</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<small class="pubnote">30. prosinca 2026. · Neovisno istraživanje. Nalazi računalne pretrage tekstova preliminarni su i još čekaju neovisnu provjeru.</small></div></section>
 <section class="wrap papers" id="papers">
 <p class="cap">Istraživanja</p><h2>Od govornice do naslova</h2>
 <div class="twocol">
@@ -165,7 +203,7 @@
 </main>
 <footer class="wrap">
 <nav aria-label="Poveznice">
-<a href="#calendar">Službeni proračunski izvori ↑</a>
+<a href="#reports">Izvještaji ↑</a><a href="#calendar">Službeni proračunski izvori ↑</a>
 <a href="#channels">Usporedite medije ↑</a>
 <button id="json" hidden>Preuzmite zbirne podatke ↓ JSON</button>
 <a href="https://github.com/lusiki/Fiscal_communiqu-">GitHub ↗</a>

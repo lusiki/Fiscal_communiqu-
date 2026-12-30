@@ -185,14 +185,14 @@ function explain(){
 function chart(){
  const svg=$('#trendchart'), width=Math.floor(svg.getBoundingClientRect().width);
  if(width<60)return;
- const H=width<530?166:192,left=width<530?49:55,right=width-16,top=13,bottom=H-31;
+ const H=width<530?196:228,left=width<530?49:55,right=width-16,top=22,bottom=H-34;
  const a=months.map((s,i)=>val(i)),values=a.slice(start,stop+1).filter(Boolean).map(x=>x.v);
  const highest=Math.max(0,...values)||1;
  const unit=Math.pow(10,Math.floor(Math.log10(highest/4)));
  const step=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].map(s=>s*unit).find(s=>s>=highest/4)||10*unit;
  const ceiling=4*step, x=i=>left+(i-start)*(right-left)/(stop-start),y=v=>bottom-v*(bottom-top)/ceiling;
  svg.setAttribute('viewBox','0 0 '+width+' '+H);svg.setAttribute('height',H);
- let s='<defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#285ab6" stop-opacity=".16"/><stop offset="1" stop-color="#285ab6" stop-opacity=".012"/></linearGradient></defs>';
+ let s='<defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1554cb" stop-opacity=".16"/><stop offset="1" stop-color="#1554cb" stop-opacity=".012"/></linearGradient></defs>';
  const txt=(u,v,str,align='end')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+align+'">'+E(str)+'</text>';
  for(let n=0;n<=4;n++){
   const t=n*step, v=y(t);
@@ -208,15 +208,16 @@ function chart(){
  function draw(){
   if(!run.length)return;
   const path=run.map(i=>x(i)+','+y(a[i].v)).join(' ');
-  s+='<polygon points="'+x(run[0])+','+bottom+' '+path+' '+x(run.at(-1))+','+bottom+'" fill="url(#tint)"/><polyline points="'+path+'" stroke="#1754b2" stroke-width="2.6" fill="none" stroke-linejoin="round"/>';
-  for(const i of run)if(run.length===1||stop-start<=24)s+='<circle cx="'+x(i)+'" cy="'+y(a[i].v)+'" r="2.7" fill="#1754b2"/>';
+  s+='<polygon points="'+x(run[0])+','+bottom+' '+path+' '+x(run.at(-1))+','+bottom+'" fill="url(#tint)"/><polyline points="'+path+'" stroke="#1554cb" stroke-width="2.8" fill="none" stroke-linejoin="round"/>';
+  for(const i of run)if(run.length===1||stop-start<=24)s+='<circle cx="'+x(i)+'" cy="'+y(a[i].v)+'" r="3.3" stroke="#1554cb" stroke-width="1.8" fill="white"/>';
   run=[];
  }
  for(let i=start;i<=stop;i++){if(a[i])run.push(i);else draw()}draw();
- for(const [i,colour] of [[ix-lag,'#a4532d'],[ix,'#1754b2']]){
+ for(const [i,colour] of [[ix-lag,'#ba581c'],[ix,'#1554cb']]){
   if(i<start||i>stop)continue;
   const v=a[i]?y(a[i].v):top;
   s+='<line x1="'+x(i)+'" y1="'+top+'" x2="'+x(i)+'" y2="'+bottom+'" stroke="'+colour+'" stroke-dasharray="3 4" opacity=".7"/>';
+  if(a[i])s+='<circle cx="'+x(i)+'" cy="'+v+'" r="10" fill="'+colour+'" opacity=".15"/>';
   if(a[i])s+='<circle cx="'+x(i)+'" cy="'+v+'" r="5.6" stroke="white" stroke-width="2" fill="'+colour+'"/>';
  }
  if(!values.length)s+=txt((left+right)/2,(bottom+top)/2,tr('No values in this period','Nema vrijednosti u ovom razdoblju'),'middle');
@@ -292,8 +293,8 @@ function brief(){
  const a=val(ix,'share');
  const allShares=months.map((s,i)=>val(i,'share')?.v);
  const high=ch==='panel'&&a&&allShares.every(Number.isFinite)&&allShares.every((x,j)=>ix===j||x<a.v);
- $('#lead').textContent=high?tr('In '+label(ix)+', '+show(a,'share')+' of items on selected news sites mentioned public finances. That was the highest share in '+months.length+' months.',
-    label(ix)+' bilježi najviši udio fiskalnih objava na odabranim portalima u posljednjih '+months.length+' mjeseci ('+show(a,'share')+').'):firstLead;
+ $('#lead').textContent=high?tr('In '+label(ix)+', '+show(a,'share')+' of items on selected news sites mentioned public finances, the highest share in '+months.length+' months.',
+    label(ix)+' ima najveći udio objava o javnom novcu u '+months.length+' mjeseci. Na odabranim portalima taj je udio '+show(a,'share')+'.'):firstLead;
  const change=$('#change');
  change.hidden=true;change.replaceChildren();
  if(!a||ix<lag||![ix,ix-lag].every(i=>row(i)?.active===new Date(Date.UTC(+months[i].slice(0,4),+months[i].slice(5),0)).getUTCDate()&&topicKeys.every(t=>val(i,t))))return;
@@ -378,3 +379,15 @@ showCard(/^[0-3]$/.test(url.get('card'))?Number(url.get('card')):0);
 switchView(url.get('mode')==='1'?1:0);
 setupExtras();setRange();render();jump();
 new ResizeObserver(chart).observe($('#timeline'));
+
+
+// Preserve reader context, including a direct link to the reports, across languages.
+(() => {
+ const navLinks=[...document.querySelectorAll('.mainnav a')];
+ function indicate(){
+   const current=navLinks.find(a=>a.hash===location.hash)||navLinks[0];
+   navLinks.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ }
+ window.addEventListener('hashchange',indicate);
+ indicate();
+})();
