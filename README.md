@@ -12,6 +12,16 @@ The [overview](index.html#overview) and [Croatian introduction](hr.html#overview
 
 The [annual comparison](index.html#first-media) gives percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
 
+## Working paper
+
+[**From Budget to Headline**](papers/from-budget-to-headline.html) · Which fiscal figures recur in Croatian online news?
+
+Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 2
+
+[Read the paper · PDF, 24 pages](downloads/from-budget-to-headline.pdf) · [BibTeX](papers/from-budget-to-headline.bib) · [Research section in Croatian](hr.html#from-budget-to-headline)
+
+The paper extends the second study. Among 481 matched articles, 6.24% of headlines repeat a corresponding figure. For passages of the same length, the rate is 5.82% at the start of the body and 3.17% across all possible starts. The text comparisons are automated.
+
 ## Croatian reports
 
 The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
