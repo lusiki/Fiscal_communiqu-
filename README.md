@@ -12,7 +12,15 @@ The [overview](index.html#overview) and [Croatian introduction](hr.html#overview
 
 The [annual comparison](index.html#first-media) gives percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
 
-## Working paper
+## Working papers
+
+[**Who Set My Tax?**](papers/who-set-my-tax.html) · Local Media, Fiscal Decentralisation and Political Accountability
+
+Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 1
+
+[Read the paper · PDF, 26 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](hr.html#who-set-my-tax)
+
+How do Croatian news sites explain who sets the local property tax rate? The paper examines the division of responsibility between Parliament, local councils and tax authorities during Croatia’s 2025 property tax reform.
 
 [**From Budget to Headline**](papers/from-budget-to-headline.html) · Which fiscal figures recur in Croatian online news?
 
