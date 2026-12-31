@@ -80,6 +80,9 @@ h1,h2{text-wrap:balance}.copy .lead{max-width:62ch}.book:hover{outline:2px solid
 html{scroll-padding-bottom:104px}body[data-route="1"] .quick{display:none}
 @media(max-width:680px){#journey:not([hidden]){padding-inline:10px;font-size:.82rem;gap:9px;grid-template-columns:40px 32% minmax(0,1fr)}#journey #complete{font-size:.77rem}#journey a{overflow-wrap:anywhere}#nextPage{padding-right:3px}#journey div{line-height:1.28}.copy .more{font-size:.9rem}.copy summary{font-weight:600}#sadrzaj a{padding:10px 0}}
 @media print{#journey{display:none!important}.copy section[hidden]{display:block}}
+.copy a.reference{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.copy td a.reference{display:inline-block;padding:.18em 0}
+@media(max-width:680px){.copy td a.reference{padding:.45em 0}}
 
 main,nav,footer{max-width:855px}h1{font-size:clamp(2.2rem,6vw,4rem);max-width:22ch}
 section{padding:1.55rem 0}textarea{display:block;width:100%;margin:.65rem 0;padding:.85rem;font:inherit;line-height:1.4;border:1px solid #9aafba;border-radius:4px;resize:vertical}
@@ -87,7 +90,7 @@ label{font:1.46rem/1.3 Georgia,serif}details{margin:0}summary{font-size:.96rem}p
 @media print{section{break-before:auto}form,button,.note,.intro,.src,footer,details,progress,#status{display:none}h1{font-size:22pt}output{font-size:13pt}}
 </style></head>
 <body class="edition02"><header><nav><a class="home" href="../hr.html#reports">← Izvještaji</a><a href="kako-se-govori-o-javnom-novcu.html#stranica-19">Obroci</a><a class="download" href="pet-pitanja.pdf" download>PDF ↓</a></nav></header>
-<main><section><p class="eyebrow">Croatian Fiscal Media · Vodič za čitatelje</p>
+<main><section><p class="eyebrow">Croatian Fiscal Media · Vodič za čitatelje · 3.1</p>
 <h1>Pet pitanja uz vijest o javnom novcu</h1><p class="intro">Odaberite vijest i zapišite odgovore. Zamislite da u listopadu 2025. pročitate najavu o tri milijuna eura za prehranu srednjoškolaca. Ovako biste mogli provjeriti što iz te vijesti zaista slijedi.</p>
 <p class="note">Bilješke ostaju samo na otvorenoj stranici. Za spremanje odaberite ispis u PDF. Bez osobnih podataka i preslika članaka.</p>
 <progress max="5" value="0" aria-label="Odgovorena pitanja"></progress><span id="status" aria-live="polite"></span></section>
@@ -104,9 +107,10 @@ label{font:1.46rem/1.3 Georgia,serif}details{margin:0}summary{font-size:.96rem}p
 <details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>Sabor je 24. listopada 2025. prihvatio izmjene proračuna. Ovaj amandman nije prošao. Tko bi pročitao samo vijest o prihvaćenom rebalansu, mogao bi to previdjeti.</p></details></section></form>
 <h2>Što možete zaključiti?</h2>
 <details><summary>Zaključak za školske obroke</summary><blockquote>Sažetak u jednoj rečenici
-Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, a Sabor taj prijedlog nije prihvatio.</blockquote><p class="src">Izvor · Hrvatski sabor, <a href="https://www.sabor.hr/sites/default/files/uploads/sabor/2025-10-13/133602/AMANDMAN__Marija_Selak_Raspudic_REBALANS_PRORACUN_2025_1.pdf">amandman br. 22</a> na izmjene proračuna za 2025., <a href="https://edoc.sabor.hr/Views/FonogramView.aspx?tdrid=2017224">rasprava o rebalansu</a> i <a href="https://edoc.sabor.hr/DocumentView.aspx?sjedid=1002199#page=75">zapisnik o glasovanju</a>. Croatian Fiscal Media, treće izdanje.</p></details>
+Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, a Sabor taj prijedlog nije prihvatio.</blockquote><p class="src">Izvor · Hrvatski sabor, <a href="https://www.sabor.hr/sites/default/files/uploads/sabor/2025-10-13/133602/AMANDMAN__Marija_Selak_Raspudic_REBALANS_PRORACUN_2025_1.pdf">amandman br. 22</a> na izmjene proračuna za 2025., <a href="https://edoc.sabor.hr/Views/FonogramView.aspx?tdrid=2017224">rasprava o rebalansu</a> i <a href="https://edoc.sabor.hr/DocumentView.aspx?sjedid=1002199#page=75">zapisnik o glasovanju</a>. Croatian Fiscal Media, izdanje 3.1. <a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Prijavite ispravak na GitHubu</a>.</p></details>
 <output id="result"></output><button type="button" id="print">Ispišite svoje odgovore</button>
 </main><footer><a href="kako-se-govori-o-javnom-novcu.html">Kako se govori o javnom novcu? →</a><a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Prijavite ispravak</a></footer>
+<aside class="credits">Autor · Croatian Fiscal Media. Neovisno istraživanje medijskog praćenja javnog novca. Uz ispravak navedite pitanje i javni izvor. Izostavite osobne podatke.</aside>
 <script>(() => {
   // Rebuild only a local tracker address. Never accept a destination URL.
   const qs=new URLSearchParams(location.search);
@@ -120,6 +124,9 @@ Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, 
     home.href='../'+(en?'index':'hr')+'.html'+(params.size?'?'+params:'')+'#tracker';
     home.textContent=en?'← Tracker':'← Pokazatelji';
     if(en)home.lang='en';
+    document.querySelectorAll('a.reference[href^="../hr.html#"]').forEach(a=>{
+      a.href=home.href.split('#')[0]+a.hash;
+    });
     document.querySelectorAll('a[href*=".html"]:not([download])').forEach(a=>{
       if(!a.getAttribute('href').includes('/'))a.search=qs.toString();
     });
@@ -186,6 +193,9 @@ Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, 
   };
   document.querySelectorAll('.quick').forEach(a=>a.addEventListener('click',()=>choose(a.hash==='#stranica-2'?0:1)));
   links.forEach(a=>a.addEventListener('click',()=>choose(2)));
+  document.querySelectorAll('.reference[href^="#stranica-"], #primjeri + div a').forEach(a=>{
+    a.addEventListener('click',()=>choose(2));
+  });
   addEventListener('hashchange',()=>{
     const page=document.getElementById(location.hash.slice(1));
     if(page?.hidden||page?.id==='vrh'||!location.hash){
@@ -203,6 +213,7 @@ Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, 
   // Condense longer tables on phones, retaining complete headers in each row.
   document.querySelectorAll('.copy .sc > table').forEach(table=>{
     if(table.closest('details,.city-tool')||table.rows.length<5)return;
+    if(table.closest('.edition02')&&['stranica-3','stranica-19','stranica-20','stranica-21'].includes(table.closest('section').id))return;
     const wrap=document.createElement('details'), summary=document.createElement('summary');
     summary.textContent='Usporedite podatke · '+table.tHead.rows[0].cells[0].textContent.toLowerCase()+' ('+(table.rows.length-1)+')';
     const box=table.parentElement;

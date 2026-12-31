@@ -81,10 +81,13 @@ function setupExtras(){
   $('#measure').focus({preventScroll:true});
   $('#trend').scrollIntoView({block:'center'});
  };
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ // Include the budget-calendar link recreated when the chart is redrawn.
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
   const target=document.getElementById(a.hash.slice(1));
   if(target?.tagName==='DETAILS')target.open=true;
- }));
+ });
  $('#json').hidden=false;
  $('#json').onclick=()=>{
   const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
@@ -175,8 +178,8 @@ function controls(){
  }).join('');
  if(prevKey)$('#tiles [data-key="'+prevKey+'"]')?.focus({preventScroll:true});
 }
-function explain(){
- const a=val(ix),r=row(ix);
+function explain(i=ix){
+ const a=val(i),r=row(i);
  if(!a)return !r?tr('No items recorded for this channel and month.','Za ovaj medij i mjesec nema zabilježenih objava.'):tr('No reportable figure this month.','Za ovaj mjesec nema dostupne vrijednosti.');
  if(metric==='count'&&!Number.isFinite(r.base))return tr(N(a.n)+' matches, total unavailable',N(a.n)+' podudaranja, ukupan broj nedostupan');
  if(metric==='count')return tr(N(a.n)+' matches among '+N(r.base)+' monitored items',N(a.n)+' fiskalnih od ukupno '+N(r.base)+' objava');
@@ -193,14 +196,9 @@ function detail(){
  $('#legend').innerHTML='<span class="now">'+label(ix,true)+' <b>'+show(a)+'</b></span>'+(b?'<span class="then">'+shortCmp()+' <b>'+show(b)+'</b></span>':'')+(a&&b?'<strong>'+E(delta(metric))+'</strong>':'');
  $('#rangeInfo').textContent=tr('Select a point to change month','Odaberite točku za promjenu mjeseca');
  $('#announce').textContent=[chnames[ch],label(ix),titleNames[metric],show(a),explain(),delta(metric)].join(' · ');
- const events=data.events.filter(ev=>ev.date.slice(0,7)===months[ix]);
- const venues={cabinet:tr('Cabinet','Vlada'),parliament:tr('Sabor','Sabor'),gazette:tr('Gazette','Narodne novine')};
- $('#context').hidden=events.length===0;
- $('#context').innerHTML='<span>'+tr('Budget calendar','Proračunski kalendar')+'</span>'+events.map(ev=>{
-  const stage=ev.stage==='launch'?tr('budget','proračun'):tr('revision','rebalans');
-  const what=hr?stage+' za '+ev.year+'.':ev.year+' '+stage;
-  return '<a target="_blank" rel="noopener" href="'+E(ev.url)+'">'+Number(ev.date.slice(-2))+(hr?'. ':' ')+short[Number(ev.date.slice(5,7))-1]+' · '+venues[ev.venue]+' · '+what+' ↗</a>';
- }).join('');
+ const links=budgetLinks(ix);
+ $('#context').hidden=!links.length;
+ $('#context').innerHTML='<span>'+tr('Budget calendar','Proračunski kalendar')+'</span>'+links.join('');
  const caution=[];
  for (const i of [ix,ix-lag]){
   if(i<0)continue;
@@ -237,7 +235,7 @@ function rank(name,keys,caption){
  }
  const rendered=expanded[name]?list:list.slice(0,4);
  root.innerHTML='<div class="columns"><span>'+tr('Share of fiscal items','Udio u fiskalnim objavama')+'</span><span>Δ '+shortCmp()+'</span></div>'+
- rendered.map(([k,a])=>'<button class="trackrow" data-metric="'+k+'" aria-pressed="'+(k===metric)+'" title="'+(a?N(a.n)+' / '+N(a.d):'—')+'"><span>'+titleNames[k]+'</span><b>'+show(a,k)+'</b><span class="diff">'+E(delta(k,ix,true))+'</span><i style="width:'+(a?a.v:0)+'%"></i></button>').join('')+
+ rendered.map(([k,a])=>'<button class="trackrow" data-metric="'+k+'" aria-pressed="'+(k===metric)+'" title="'+(a?N(a.n)+' / '+N(a.d):'—')+'"><span>'+titleNames[k]+'</span><b>'+show(a,k)+'</b><span class="diff"><span class="fullDiff">'+E(delta(k))+'</span><span class="compactDiff" title="'+E(delta(k))+'">'+E(delta(k,ix,true))+'</span></span><i style="width:'+(a?a.v:0)+'%"></i></button>').join('')+
  '<button class="toggle" aria-expanded="'+expanded[name]+'" data-expand="'+name+'">'+(expanded[name]?tr('Show fewer','Prikaži manje')+' −':tr('Show all ','Prikaži sve · ')+list.length+' +')+'</button>';
 }
 function tables(){
@@ -323,6 +321,7 @@ $('#activeTracker').addEventListener('click',e=>{
   if(!expanded[a.expand]&&top>0&&next.getBoundingClientRect().top<0)next.scrollIntoView({block:'center'});
  }
  if(a.range){span=+a.range;setRange();render()}
+  if(a.peak){selectMonth(+a.peak,false);$('#selectPoint').focus({preventScroll:true})}
  if(a.ix){$('#numbers').open=false;selectMonth(+a.ix);returnToChart()}
  if(a.channel){ch=a.channel;metric='share';$('#channels').open=false;render();returnToChart()}
 });
@@ -337,7 +336,10 @@ addEventListener('hashchange',jump);
 function interpretation(k,a){
  if(!a)return tr('No publishable value for this month.','Za ovaj mjesec nema dostupne vrijednosti.');
  if(k==='count')return tr('This many recorded items mentioned public money this month.','Toliko smo objava o javnom novcu pronašli tijekom mjeseca.');
- if(!a.n)return tr('No matches in this group this month.','Ovaj mjesec u ovoj skupini nema podudaranja.');
+ if(!a.n){
+  const group=k==='title'?tr('comparable fiscal items','usporedivih fiskalnih objava'):k==='a_any'?tr('fiscal items','fiskalnih objava'):tr('recorded items','zabilježenih objava');
+  return tr('No matches among '+N(a.d)+' '+group+' this month.','Ovaj mjesec nema podudaranja u skupini od '+N(a.d)+' '+group+'.');
+ }
  const v=Math.round(a.v),scale=v===0||v===100;
  const en=scale?N(a.n)+' of '+N(a.d):'About '+v+' in 100';
  const hrn=scale?N(a.n)+' od '+N(a.d):'Otprilike '+v+' od 100';
@@ -368,7 +370,7 @@ function crossesBreak(){
 }
 function narrative(){
  const a=val(ix),b=val(ix-lag),r=row(ix),old=row(ix-lag),t=val(ix,'title'),u=val(ix-lag,'title');
- let heading=titleNames[metric]+' · '+label(ix,true);
+ let heading=titleNames[metric]+' · '+label(ix,true)+' · '+(a?show(a):tr('no available value','nema dostupne vrijednosti'));
  let copy=explain();
  let chapter=0;
  const ready=a&&b&&[ix,ix-lag].every(i=>!warningsAt(i).length)&&!crossesBreak();
@@ -401,8 +403,9 @@ function narrative(){
    const sample=roster.months[months[ix]],past=roster.months[months[ix-lag]];
    const format=v=>pct(100*v.n/v.base)+' ('+N(v.n)+' / '+N(v.base)+')';
    const pctOf=x=>100*x.n/x.base;
-   const same=past&&Math.sign(pctOf(sample.all)-pctOf(past.all))===Math.sign(pctOf(sample.fixed)-pctOf(past.fixed));
-   $('#fixedResult').textContent=!past?'':same?tr('The direction of change is the same in both groups.','Smjer promjene udjela jednak je u obje skupine.'):tr('The two groups do not show the same direction of change.','Smjer promjene udjela razlikuje se među skupinama.');
+    const same=past&&Math.sign(pctOf(sample.all)-pctOf(past.all))===Math.sign(pctOf(sample.fixed)-pctOf(past.fixed));
+    const rounded=past&&['all','fixed'].some(k=>pct(pctOf(sample[k]))===pct(pctOf(past[k])));
+    $('#fixedResult').textContent=!past?'':rounded?tr('At one decimal place, at least one group shows no change.','Nakon zaokruživanja na jednu decimalu barem jedna skupina ima isti udio u oba mjeseca.'):same?tr('The direction of change is the same in both groups.','Smjer promjene udjela jednak je u obje skupine.'):tr('The two groups do not show the same direction of change.','Smjer promjene udjela razlikuje se među skupinama.');
    $('#fixedComparison').innerHTML=['all','fixed'].map(key=>'<div><b>'+(key==='all'?tr('All 100 families','Svih 100 obitelji'):tr('Same 53 families','Iste 53 obitelji'))+'</b><p>'+label(ix,true)+' · '+format(sample[key])+'</p>'+(past?'<p>'+shortCmp()+' · '+format(past[key])+'</p>':'')+'</div>').join('');
  }
 }
@@ -420,7 +423,8 @@ function coverageChart(){
     const h=max?100*v/max:0;
     s+='<rect x="'+((i-start)*w)+'" y="'+(131-h)+'" height="'+h+'" width="'+.82*w+'" fill="'+(i===ix?'#1554cb':i===ix-lag?'#a54c19':'#a4bfda')+'"><title>'+label(i)+' · '+N(v)+'</title></rect>';
  }
- const top=max?tr('Peak','Vrh')+' · '+label(peak,true)+' · '+N(max):tr('No available totals','Nema dostupnih ukupnih brojeva');
+  const top=max?tr('Peak','Vrh')+' · '+label(peak,true)+' · '+N(max):tr('No available totals','Nema dostupnih ukupnih brojeva');
+  $('#volumeNote').textContent+=' · '+top;
  svg.innerHTML=s+'<text x="0" y="17">'+top+'</text><text x="0" y="150">'+label(start,true)+'</text><text x="'+width+'" y="150" text-anchor="end">'+label(stop,true)+'</text>';
  svg.setAttribute('height',156);
  svg.onclick=e=>selectMonth(start+Math.min(stop-start,Math.max(0,Math.floor((e.clientX-svg.getBoundingClientRect().left)/w))),false);
@@ -435,7 +439,11 @@ function reportLinks(params){
 }
 function navState(){
  const nav=$$('.mainnav a');
- const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=145).sort((a,b)=>$(b.hash).getBoundingClientRect().top-$(a.hash).getBoundingClientRect().top)[0]||nav[0];
+ const edge=$('header.wrap').getBoundingClientRect().bottom+48;
+ const current=nav.filter(a=>{
+  const section=$(a.hash);
+  return section.getClientRects().length&&section.getBoundingClientRect().top<=edge;
+ }).sort((a,b)=>$(b.hash).getBoundingClientRect().top-$(a.hash).getBoundingClientRect().top)[0]||nav[0];
  nav.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
 $('#options').onclick=e=>{
@@ -452,13 +460,23 @@ $('#volume').open=url.get('volume')==='1';
 $('#consistent').open=url.get('fixed')==='1';
 window.addEventListener('scroll',navState,{passive:true});
 window.addEventListener('load',navState);
+window.addEventListener('resize',navState);
+document.addEventListener('toggle',navState,true);
 
 
+function budgetLinks(i){
+ const venues={cabinet:tr('Cabinet','Vlada'),parliament:'Sabor',gazette:tr('Gazette','Narodne novine')};
+ return data.events.filter(ev=>ev.date.startsWith(months[i])).map(ev=>{
+  const stage=ev.stage==='launch'?tr('budget','proračun'):tr('revision','rebalans');
+  const what=hr?stage+' za '+ev.year+'.':ev.year+' '+stage;
+  return '<a target="_blank" rel="noopener" href="'+E(ev.url)+'">'+Number(ev.date.slice(-2))+(hr?'. ':' ')+short[Number(ev.date.slice(5,7))-1]+' · '+venues[ev.venue]+' · '+what+' ↗</a>';
+ });
+}
 // Preserve the x axis across the count and share views, including absent months.
 function chart(){
  const svg=$('#trendchart'),width=Math.floor(svg.getBoundingClientRect().width);
  if(width<60)return;
- const small=width<530,H=small?235:274,left=metric==='count'?69:43,right=width-13,top=39,bottom=H-52;
+ const small=width<530,H=small?235:274,left=metric==='count'?69:53,right=width-13,top=39,bottom=H-52;
  const a=months.map((s,i)=>val(i)),values=a.slice(start,stop+1).filter(Boolean).map(x=>x.v).sort((a,b)=>a-b);
  const highest=Math.max(0,...values)||1;
  const unit=Math.pow(10,Math.floor(Math.log10(highest/4)));
@@ -494,17 +512,28 @@ function chart(){
    }
  }
  const notes=[];
+ let context='';
  if(values.length){
    const k=values.length>>1,med=(values[k]+values[(values.length-1)>>1])/2;
    s+=line(left,y(med),right,y(med),'#596b7d','6 4');
    const peak=a.findIndex((v,i)=>i>=start&&v?.v===values.at(-1)),px=x(peak),py=y(a[peak].v);
-   const cx=Math.min(width-80,Math.max(80,px));
-   s+=line(cx,25,px,py,'#536880')+txt(cx,17,tr('Peak','Vrh')+' · '+label(peak,true)+' · '+show(a[peak]),'middle');
+   const cx=Math.min(width-94,Math.max(94,px));
+   if(values.at(-1)>values[0]){
+    const issue=warningsAt(peak).length>0,links=budgetLinks(peak);
+    const annotation=tr('Peak','Vrh')+' · '+label(peak,true)+' · '+show(a[peak]);
+    s+=line(cx,25,px,py,'#536880')+txt(cx,17,annotation+(issue?' ⚠':links.length?' ▲':''),'middle');
+    // The selected month has a full explanation, caveats and source links below.
+    if(peak!==ix){
+     const timing=links.length?' '+tr('Budget calendar','Proračunski kalendar')+' · '+links.join(', '):'';
+     const warning=issue?tr(' Check gaps and recorded volume for this month.',' Provjerite obuhvat i broj zapisa za ovaj mjesec.'):'';
+     context='<span id="peakContext"><button type="button" data-peak="'+peak+'">'+E(annotation)+'</button> · '+E(explain(peak))+'.'+warning+timing+'</span>';
+    }
+   }
    notes.push('<span class="median">'+tr('Median','Medijan')+' · '+(metric==='count'?new Intl.NumberFormat(langs).format(med):show({v:med}))+'</span>');
  }
  if(shaded)notes.push('<span class="shaded">'+tr('Check recorded volume or gaps','Provjerite obuhvat ili prekide')+'</span>');
  if(events)notes.push('<a href="#calendar">▲ '+tr('Budget events','Proračunski događaji')+'</a>');
- $('#chartNotes').innerHTML=notes.join('');
+ $('#chartNotes').innerHTML=notes.join('')+context;
  let run=[];
  function draw(){
   if(!run.length)return;

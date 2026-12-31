@@ -14,7 +14,7 @@ REPORTS = {
 GUIDE = "pet-pitanja.pdf"
 TRACKERS = ("index.html", "hr.html")
 SITE = "/Fiscal_communiqu-/"
-SOURCES = {"vlada.gov.hr", "edoc.sabor.hr", "www.sabor.hr", "narodne-novine.nn.hr",
+SOURCES = {"vlada.gov.hr", "edoc.sabor.hr", "www.sabor.hr", "narodne-novine.nn.hr", "pfp.hr",
            "www.mirovinsko.hr","podaci.dzs.hr","www.grad-zadar.hr","mfin.gov.hr", "github.com", "lusiki.github.io"}
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 PRIVATE = re.compile(
