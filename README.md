@@ -6,6 +6,12 @@ How often do public finances appear in Croatian media? Which topics lead? Which 
 
 The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](index.html#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
 
+## Where to start
+
+The [overview](index.html#overview) and [Croatian introduction](hr.html#overview) contrast 549,460 of 6,102,920 eligible items on 100 selected news sites in 2022–25 with 2,613,710 of 112,103,239 records across 14 platforms from 1 January 2021 through 12 December 2026. The average of 376 per day uses all 1,461 days in the four years. In 2025 regional sites accounted for 72,443 of 134,167 items mentioning public money, and 653,513 of 1,465,819 eligible items.
+
+The [annual comparison](index.html#first-media) gives percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
+
 ## Croatian reports
 
 The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
@@ -23,7 +29,7 @@ The PDFs include Croatian language metadata, headings, linked contents, tagged t
 - [What reaches the headline?](downloads/kako-se-govori-o-javnom-novcu.html#stranica-14) tests the same 481 headlines for digits, related topics and matching figures. The checks overlap.
 - [Four measures in five budgets](downloads/kako-se-govori-o-javnom-novcu.html#stranica-23) compares official budget lines with wording in presentations, parliamentary openings, articles and headlines. Ten November events from 2022 to 2026 each contribute three days including the event, then three more days. The two samples contain 5,264 and 3,385 focused budget articles. A shared term cannot identify the source of a story or establish delivery.
 
-The reports distinguish a mention from a statement, a proposal from an outcome and a monitored item from a reader. The findings use aggregate evidence and provisional automated comparisons. Coverage windows differ by chart. The city map alone includes the earlier 2021 series and dates through 12 December 2026.
+The reports distinguish a mention from a statement, a proposal from an outcome and a monitored item from a reader. The findings use aggregate evidence and provisional automated comparisons. Coverage windows differ by chart. The opening overview and city map include the earlier 2021 series and dates through 12 December 2026.
 
 The map uses [Eurostat GISCO boundaries](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units) for non-commercial research. © EuroGeographics for the administrative boundaries. The illustrated Zagreb skyline is an AI-generated editorial illustration.
 
@@ -66,7 +72,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Edition 3.1 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Edition 4 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 
