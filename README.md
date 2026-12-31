@@ -8,9 +8,13 @@ The monthly tracker covers **January 2022 through November 2026**. It contains 5
 
 ## Where to start
 
+In November 2026, 14,703 of the 125,244 items on the selected sites mentioned public money. This was the highest share in 59 months. The [headline comparison](index.html#comparison) puts two percentages and one count side by side. Choose a row to change the measure in the chart. The opening always shows the latest complete month in this edition.
+
 The [overview](index.html#overview) and [Croatian introduction](hr.html#overview) contrast 549,460 of 6,102,920 eligible items on 100 selected news sites in 2022–25 with 2,613,710 of 112,103,239 records across 14 platforms from 1 January 2021 through 12 December 2026. The average of 376 per day uses all 1,461 days in the four years. In 2025 regional sites accounted for 72,443 of 134,167 items mentioning public money, and 653,513 of 1,465,819 eligible items.
 
-The [annual comparison](index.html#first-media) gives percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
+The [platform comparison](index.html#first-media) starts with January through November of each year from 2022 to 2026. Each rate divides the sum of fiscal items by the sum of all recorded items for that source over the same eleven months. The selected sites had 121,100 matches in 1,341,889 items in 2025 (9.02%) and 135,521 in 1,405,426 in 2026 (9.64%). [Show counts and active days](index.html?days=1#first-media) to see the bases. A dagger marks missing days. An entirely absent series has a dash. An incomplete or suppressed monthly series has an asterisk. There is no combined monthly estimate across all platforms.
+
+The [calendar-year view](index.html?period=annual#first-media) keeps the published percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
 
 ## Working papers
 
@@ -20,7 +24,7 @@ Luka Šikić · University Department of Communication Sciences, Catholic Univer
 
 [Read the paper · PDF, 26 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](hr.html#who-set-my-tax)
 
-How do Croatian news sites explain who sets the local property tax rate? The paper examines the division of responsibility between Parliament, local councils and tax authorities during Croatia’s 2025 property tax reform.
+How do Croatian news sites explain who sets the local property tax rate? An automated search found council and decision terms close together in 276 of 964 regional items (28.6%) and 43 of 643 national items (6.7%) mentioning property tax in 2025. Whether the articles correctly attributed responsibility remains an open question.
 
 [**From Budget to Headline**](papers/from-budget-to-headline.html) · Which fiscal figures recur in Croatian online news?
 
@@ -32,7 +36,7 @@ The paper extends the second study. Among 481 matched articles, 6.24% of headlin
 
 ## Croatian reports
 
-The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
+The English summaries cover [media coverage](index.html#summary-coverage) and [language and figures](index.html#summary-language). Each has a Croatian counterpart on the tracker. The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
 
 | Report | Read online | Download |
 | --- | --- | --- |
@@ -90,7 +94,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Edition 4 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 7 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 

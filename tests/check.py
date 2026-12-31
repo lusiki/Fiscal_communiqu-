@@ -1,5 +1,6 @@
-"""Check the first aggregate edition and both static entry points, offline."""
+"""Check published aggregates, bilingual entry points and release 7 findings offline."""
 from datetime import date
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -109,3 +110,38 @@ for m,base,n in [('09',1082,747),('10',3309,960),('11',11028,1257),('12',18140,1
     tv=months['2025-'+m]['tv']
     assert (tv['base'],tv['n'])==(base,n)
 print("PASS | TV transition and 59 months of two protected domain groups")
+
+# Only pool the same eleven months. Month 12 is not available in the last year.
+for year, hits, total, percent in [(2025,121100,1341889,9.02), (2026,135521,1405426,9.64)]:
+    rows = [months[f"{year}-{i:02}"]["panel"] for i in range(1,12)]
+    assert sum(r["n"] for r in rows) == hits
+    assert sum(r["base"] for r in rows) == total
+    assert round(hits * 100 / total, 2) == percent
+for year, count, base, title, known, rates in [
+    (2025,10756,120480,1500,10455,(8.9,14.3)),
+    (2026,14703,125244,1814,14286,(11.7,12.7)),
+]:
+    r = months[f"{year}-11"]["panel"]
+    assert (r["n"], r["base"], r["title"], r["position_n"]) == (count,base,title,known)
+    assert (round(100*count/base,1),round(100*title/known,1)) == rates
+assert round(27600 / 964, 1) == 28.6 and round(4300 / 643, 1) == 6.7
+assert round(3000 / 481, 2) == 6.24
+expected_ids = {"latest","spark","comparison","summary-coverage","summary-language",
+                "annualPeriods","matchedPeriods","periodCounts","annualTable","matchedTable",
+                "who-set-my-tax","from-budget-to-headline"}
+assert expected_ids <= ids[0]
+for name in ("index.html","hr.html"):
+    html = (ROOT/name).read_text(encoding="utf-8")
+    hr = name == "hr.html"
+    for value in ("11.7","8.9","9.02","9.64","28.6","6.7","6.24","5.82","3.17"):
+        assert (value.replace(".",",")+" %" if hr else value+"%") in unescape(html).replace("\u00a0"," "), (name,value)
+    assert html.index('id="latest"') < html.index('id="overview"')
+    assert html.index('id="who-set-my-tax"') < html.index('id="study1"')
+    for target in ("comparison","first-media","summary-coverage","outlets","findings","from-budget-to-headline"):
+        assert f'href="#{target}"' in html
+    assert html.count('class="reportBrief"') == 2 and html.count('class="wp-rate"') == 5
+    assert html.count('data-source="') == len(data["platforms"])
+    for filename in ("assets/tracker.js", "assets/site.css", "assets/paper.css",
+                     "assets/reports.css", "assets/periods.css", "assets/periods.js"):
+        assert filename + "?v=7" in html
+print("PASS | matched periods, counts and bases, paper benchmarks and bilingual summaries")

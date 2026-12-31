@@ -1,0 +1,71 @@
+/* Report summaries share the full card width with the reading controls. */
+#reports .publication {
+  --report-color: var(--accent);
+  row-gap: 16px;
+  min-width: 0;
+}
+#reports .publication:nth-child(2) { --report-color: var(--teal); }
+#reports .pubcopy, #reports .pubcopy h3 { min-width: 0; overflow-wrap: anywhere; }
+#reports .pubcopy > p:not(.cap) { margin-bottom: 12px; }
+#reports .coverlink { position: relative; }
+#reports .reportLang {
+  display: inline-block;
+  color: var(--ink);
+  background: #e6eef7;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font: 650 .67rem/1.1 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .035em;
+  vertical-align: middle;
+}
+#reports .coverlink .reportLang {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--ink);
+  color: white;
+}
+#reports .readlinks, .reportBrief { grid-column: 1 / -1; margin: 0; }
+#reports .readlinks { gap: 6px clamp(12px, 2vw, 24px); }
+#reports .readlinks a { min-height: 44px; }
+.reportBrief {
+  align-self: end;
+  color: #304b62;
+  font-size: 1rem;
+  line-height: 1.55;
+  border-block: 1px solid var(--line);
+}
+.reportBrief summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding-block: 10px;
+  color: var(--report-color);
+  font-weight: 600;
+}
+.reportBrief summary::before { margin: 0; font: 1.5rem/1 var(--serif); }
+.reportBrief summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.reportBrief p { margin: 0 0 12px; max-width: 66ch; text-wrap: pretty; }
+.reportBrief strong { color: var(--ink); }
+.briefLinks { display: flex; flex-wrap: wrap; gap: 0 20px; padding-bottom: 8px; }
+.briefLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .925rem;
+  font-weight: 600;
+  color: var(--report-color);
+  text-underline-offset: 4px;
+}
+@media (min-width: 1000px) {
+  #reports .publication { grid-template-rows: 1fr auto auto; }
+  #reports .publications:has(.reportBrief[open]) { align-items: start; }
+}
+@media (max-width: 760px) {
+  #reports .pubcopy > p:not(.cap) { margin: 0; }
+}
+@media (max-width: 425px) {
+  #reports .readlinks { justify-content: flex-start; gap: 6px 20px; }
+  #reports .readnow { flex-basis: 100%; justify-content: center; }
+}

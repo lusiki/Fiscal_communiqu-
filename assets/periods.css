@@ -1,0 +1,87 @@
+/* Keep the year and source visible when reading a long table on a phone. */
+#first-media .periodSwitch{
+  display:flex;
+  gap:3px;
+  padding:4px;
+  margin:2px 0 14px;
+  background:#edf3fa;
+  border-radius:7px;
+}
+#first-media .periodSwitch button{
+  flex:1;
+  padding:7px 5px;
+  min-height:44px;
+  border-radius:5px;
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.25;
+}
+#first-media .periodSwitch [aria-pressed=true]{color:white;background:var(--ink)}
+#first-media .periodSwitch button:hover[aria-pressed=false]{background:white}
+#first-media .periodCheck{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  min-height:44px;
+  margin:6px 0 0;
+  cursor:pointer;
+  font-size:.93rem;
+  font-weight:600;
+}
+#periodCounts{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+#first-media .swipe{margin-top:5px}
+#first-media .yearScroll{
+  max-height:clamp(18rem,65vh,44rem);
+  scrollbar-color:#7791a9 #edf3fa;
+}
+#first-media .yearScroll caption{
+  position:sticky;
+  left:0;
+  width:fit-content;
+  max-width:min(16rem,75vw);
+  text-wrap:balance;
+}
+#first-media .yearScroll th:first-child{
+  width:8.5rem;
+  min-width:6.25rem;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  box-shadow:1px 0 #d5dfe9;
+}
+#first-media .yearScroll th small{
+  color:#89451e;
+  font-size:.78rem;
+  font-weight:600;
+  line-height:1.25;
+  margin-top:3px;
+}
+#first-media .yearScroll thead th{vertical-align:bottom}
+#first-media .yearScroll thead th small{font-size:.8rem}
+#first-media .yearScroll tbody th{z-index:1}
+#first-media .yearScroll thead th{z-index:2}
+#first-media .yearScroll thead th:first-child{z-index:3}
+#first-media .yearScroll td{min-width:3.4rem;vertical-align:middle}
+#first-media .yearScroll .periodFigures{display:none}
+#first-media .showFigures .periodFigures{
+  display:block;
+  margin-top:4px;
+  font-weight:400;
+  color:#42596e;
+  font-size:.8rem;
+  line-height:1.36;
+}
+#first-media .showFigures td{font-weight:600}
+#first-media .yearScroll tbody tr:nth-child(2)>*{color:var(--ink);font-weight:400}
+#first-media #annualTable tbody tr:nth-child(2)>*{color:#144fbd;font-weight:600}
+#first-media .obFoot + .obFoot{margin-top:7px}
+@media(max-width:480px){
+  #first-media .yearScroll th:first-child{width:6.25rem;max-width:6.25rem}
+  #first-media .periodSwitch button{font-size:.86rem}
+  #first-media .yearScroll :is(th,td){padding:8px 5px}
+  #first-media .showFigures .periodFigures{font-size:.76rem}
+}
+@media print{
+  #first-media .yearScroll{max-height:none;overflow:visible}
+  #first-media .yearScroll :is(th,td){font-size:.75rem;min-width:0;padding:5px 3px}
+  #first-media .periodSwitch,#first-media .periodCheck,#first-media .swipe{display:none}
+}

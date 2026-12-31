@@ -49,7 +49,28 @@ function returnToChart(){
  target.focus({preventScroll:true});
  $('#tracker').scrollIntoView({block:'start'});
 }
+// The lead always describes the latest complete month, independently of chart filters.
+function drawLead(){
+ const points=months.slice(-13).map(m=>data.months[m].panel);
+ if(points.length!==13||points.some(r=>!r?.base||!Number.isFinite(r.n)))return;
+ const values=points.map(r=>100*r.n/r.base);
+ const lo=Math.floor(Math.min(...values)), hi=Math.ceil(Math.max(...values));
+ const pairs=values.map((v,i)=>[8+i*32,78-68*(v-lo)/(hi-lo||1)]);
+ const path=pairs.map(([x,y])=>x+','+y.toFixed(2)).join(' ');
+ const svg=$('#spark svg');
+ svg.innerHTML='<polygon points="8,87 '+path+' 392,87" fill="#edf4ff"/>'+
+   '<polyline points="'+path+'" stroke="#1554cb" stroke-width="2.6" stroke-linejoin="round" fill="none"/>'+
+   pairs.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===12?5:3)+'" stroke="#1554cb" stroke-width="2" fill="'+(i===0||i===12?'#1554cb':'white')+'"><title>'+label(end-12+i)+' · '+pct(values[i])+'</title></circle>').join('');
+ $('#spark').hidden=false;
+}
 function setupExtras(){
+ drawLead();
+ $('a[href="#comparison"]').hidden=false;
+ for(const link of $$('[data-latest]'))link.addEventListener('click',()=>{
+   ch='panel';lag=12;metric='share';span=24;
+   selectMonth(end);
+ });
+
  $('#season').hidden=false;
  $('#seasonYear').value=seasonYear;
  $('#seasonYear').onchange=e=>{seasonYear=e.target.value;drawSeason();updateAddress()};
@@ -65,7 +86,7 @@ function setupExtras(){
  $('#calendarRows').innerHTML=data.events.slice().reverse().map(ev=>{
   const day=Number(ev.date.slice(8))+(hr?'. ':' ')+short[Number(ev.date.slice(5,7))-1]+' '+ev.date.slice(0,4)+(hr?'.':'');
   const stage=ev.stage==='launch'?tr('Budget','Proračun'):tr('Revision','Rebalans');
-  return '<tr><td><button data-date="'+ev.date.slice(0,7)+'">'+day+'</button></td><td>'+stage+' '+ev.year+(hr?'.':'')+'</td><td><a href="'+E(ev.url)+'" target="_blank" rel="noopener">'+venues[ev.venue]+' ↗</a></td></tr>';
+  return '<tr><td><button data-date="'+ev.date.slice(0,7)+'">'+day+'</button></td><td>'+stage+' '+ev.year+(hr?'.':'')+'</td><td><a href="'+E(ev.url)+'" target="_blank" rel="noopener">'+venues[ev.venue]+tr(' (HR)','')+' ↗</a></td></tr>';
  }).join('');
  $('#calendarRows').onclick=e=>{
   const btn=e.target.closest('button');
@@ -78,13 +99,16 @@ function setupExtras(){
   e.preventDefault();
   ch='panel';metric='t_eu';span=12;lag=12;
   selectMonth(months.indexOf('2025-12'));
-  $('#measure').focus({preventScroll:true});
-  $('#trend').scrollIntoView({block:'center'});
+  focusTrend();
  };
  // Include the budget-calendar link recreated when the chart is redrawn.
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a)return;
+  if(a.hash==='#outlets'&&a.closest('#discover,.reportBrief'))switchView(0);
+  if(a.hash==='#findings'&&a.closest('#discover,.reportBrief')){
+    seasonYear='';seasonMonth=7;$('#seasonYear').value='';drawSeason();updateAddress();
+  }
   const target=document.getElementById(a.hash.slice(1));
   if(target?.tagName==='DETAILS')target.open=true;
  });
@@ -141,6 +165,8 @@ function selectMonth(i,refit=true){
 function updateAddress(){
  const params=new URLSearchParams();
  if(ix!==end)params.set('month',months[ix]);
+ if($('#annualPeriods')?.getAttribute('aria-pressed')==='true')params.set('period','annual');
+ if($('#periodCounts')?.checked)params.set('days','1');
  if(ch!=='panel')params.set('media',ch);
  if(metric!=='share')params.set('measure',metric);
  if(lag!==12)params.set('compare',lag);
@@ -156,15 +182,22 @@ function updateAddress(){
  $('#language').setAttribute('href',tr('hr.html','index.html')+q+location.hash);
  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+q+location.hash);
 }
+function focusTrend(){
+ if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+'#trend');
+ updateAddress();
+ $('#measure').focus({preventScroll:true});
+ $('#trend').scrollIntoView({block:'start'});
+}
 function pickMetric(k,focus=false){
  metric=k;
  render();
  if(focus){
-  $('#measure').focus({preventScroll:true});
-  $('#trend').scrollIntoView({block:'center'});
+  focusTrend();
  }
 }
 function controls(){
+ $('#asof').textContent=label(ix);
+ $('#asofLabel').textContent=ix===end?tr('Latest complete month','Posljednji puni mjesec'):tr('Selected month','Odabrani mjesec');
  $('#month').value=months[ix];$('#channel').value=ch;$('#compare').value=lag;
  $('#back').disabled=ix===0;$('#forward').disabled=ix===end;
  $('#measure').innerHTML=group(tr('Overview','Pregled'),['share','count','s_n',...(web()?['title']:[]),'a_any'])+group(tr('Topics','Teme'),topicKeys)+group(tr('Institutions','Institucije'),actorKeys);
@@ -192,7 +225,7 @@ function explain(i=ix){
 }
 function detail(){
  const a=val(ix),b=val(ix-lag);
- $('#ratio').textContent=explain();
+ $('#ratio').textContent=(a&&b?shortCmp()+' → '+label(ix,true)+' · ':'')+explain();
  $('#legend').innerHTML='<span class="now">'+label(ix,true)+' <b>'+show(a)+'</b></span>'+(b?'<span class="then">'+shortCmp()+' <b>'+show(b)+'</b></span>':'')+(a&&b?'<strong>'+E(delta(metric))+'</strong>':'');
  $('#rangeInfo').textContent=tr('Select a point to change month','Odaberite točku za promjenu mjeseca');
  $('#announce').textContent=[chnames[ch],label(ix),titleNames[metric],show(a),explain(),delta(metric)].join(' · ');
@@ -293,7 +326,6 @@ let drag;
 panel.addEventListener('touchstart',e=>drag=e.touches[0].clientX,{passive:true});
 panel.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-drag;if(Math.abs(dx)>50)showCard(card+(dx<0?1:-1))},{passive:true});
 $$('[data-mode]').forEach((el,i)=>el.onclick=()=>switchView(i));
-$('#asof').textContent=label(end);
 $('#channel').innerHTML=Object.keys(chnames).map(c=>opt(c,chnames[c])).join('');
 $('#month').innerHTML=months.map((m,i)=>opt(m,label(i))).reverse().join('');
 $('#month').onchange=e=>selectMonth(months.indexOf(e.target.value));
@@ -331,6 +363,17 @@ function jump(){
  updateAddress();
 }
 addEventListener('hashchange',jump);
+// Retain the section the reader opened when they change language or share a link.
+for(const section of $$('#first-media, .reportBrief')){
+ section.addEventListener('toggle',()=>{
+   if(location.protocol==='file:')return;
+   const hash='#'+section.id;
+   if(!section.open&&location.hash!==hash)return;
+   const target=section.open?hash:section.id==='first-media'?'#overview':'#reports';
+   history.replaceState(null,'',location.pathname+location.search+target);
+   updateAddress();
+ });
+}
 // Interactive observation and chart code precede the initial render.
 // Descriptive rules use only published counts. A gap is never a zero.
 function interpretation(k,a){
@@ -368,17 +411,39 @@ function warningsAt(i){
 function crossesBreak(){
  return ix>=lag&&row(ix)&&row(ix-lag)&&months.slice(ix-lag+1,ix).some((m,k)=>!row(ix-lag+1+k)||warningsAt(ix-lag+1+k).length);
 }
+// Keep the chart title about the chosen measure. The separate table lets readers
+// compare three measures with different bases and switch series without losing the dates.
+function compareHeadlines(ready){
+ const root=$('#comparison');
+ const keys=['share','count','title'];
+ const eligible=ready&&web()&&keys.includes(metric)&&keys.every(k=>val(ix,k)&&val(ix-lag,k));
+ root.hidden=!eligible;
+ if(!eligible){root.replaceChildren();return}
+ const a=val(ix,'title'),b=val(ix-lag,'title');
+ const labels=[tr('Fiscal share','Udio fiskalnih objava'),tr('Fiscal items','Broj fiskalnih objava'),tr('First match in headline','Prvi spomen u naslovu')];
+ const rows=keys.map((k,j)=>'<tr><th scope="row"><button type="button" data-metric="'+k+'" aria-pressed="'+(k===metric)+'">'+labels[j]+'</button></th>'+
+   [ix-lag,ix].map(i=>'<td>'+E(show(val(i,k),k))+'</td>').join('')+'</tr>').join('');
+ const rise=a.n>b.n&&a.v<b.v&&pct(a.v)!==pct(b.v);
+ const caption=rise?tr('More headline matches, a smaller share','Više spomena u naslovu, manji udio')
+   :tr('Fiscal mentions in articles and headlines','Spominjanje javnog novca u tekstu i naslovu');
+ const note=rise?tr('First matches in headlines rose from '+N(b.n)+' to '+N(a.n)+'. The number of fiscal items with a known match position grew faster, from '+N(b.d)+' to '+N(a.d)+'. That is why the headline share fell.',
+   'Broj prvih spomena u naslovu porastao je s '+N(b.n)+' na '+N(a.n)+'. Broj fiskalnih objava s poznatim mjestom prvog spomena rastao je brže, s '+N(b.d)+' na '+N(a.d)+'. Zato se udio smanjio.')
+   :tr('Headline share uses only fiscal items with a known first match position.','Udio prvih spomena u naslovu računamo samo za fiskalne objave u kojima znamo mjesto prvog spomena.')+
+     ' '+shortCmp()+' · '+N(b.n)+' / '+N(b.d)+' → '+label(ix,true)+' · '+N(a.n)+' / '+N(a.d)+'.';
+ root.innerHTML='<div><h4>'+caption+'</h4><p>'+note+'</p>'+
+   (ch==='panel'&&ix===end&&lag===12?'<a hreflang="hr" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-19">'+tr('Read the November analysis (Croatian)','Analiza za studeni')+' →</a>':'')+
+   '</div><div><table><caption>'+E(chnames[ch])+'</caption><thead><tr><th scope="col">'+tr('Measure','Pokazatelj')+'</th><th scope="col">'+shortCmp()+'</th><th scope="col">'+label(ix,true)+'</th></tr></thead><tbody>'+rows+'</tbody></table><small>'+
+   tr('Select a measure to chart it.','Odaberite pokazatelj za prikaz na grafikonu.')+'</small></div>';
+}
 function narrative(){
- const a=val(ix),b=val(ix-lag),r=row(ix),old=row(ix-lag),t=val(ix,'title'),u=val(ix-lag,'title');
+ const a=val(ix),b=val(ix-lag);
  let heading=titleNames[metric]+' · '+label(ix,true)+' · '+(a?show(a):tr('no available value','nema dostupne vrijednosti'));
  let copy=explain();
- let chapter=0;
  const ready=a&&b&&[ix,ix-lag].every(i=>!warningsAt(i).length)&&!crossesBreak();
  if(a&&b){
    const count=metric==='count',up=a.v>b.v,equal=show(a)===show(b);
-   const change=up?tr('Higher','Porast'):tr('Lower','Pad');
    heading=titleNames[metric]+' · '+show(b)+' → '+show(a);
-   if(ready&&!equal)heading=titleNames[metric]+' · '+change.toLowerCase()+' '+tr('compared with ','u odnosu na ')+shortCmp();
+   if(!ready)heading=titleNames[metric]+' · '+label(ix,true)+' · '+show(a);
    const format=x=>N(x.n)+(Number.isFinite(x.d)?tr(' of ',' od ')+N(x.d):'');
    const denominator=metric==='title'?tr('comparable fiscal items','usporedivih fiskalnih objava'):['share','count','s_n'].includes(metric)?tr('all recorded items','svih zabilježenih objava'):tr('fiscal items','fiskalnih objava');
    copy=tr('The base is the number of '+denominator+'. ','Osnovica je broj '+denominator+'. ')+shortCmp()+' · '+format(b)+' → '+label(ix,true)+' · '+format(a)+'.';
@@ -386,17 +451,13 @@ function narrative(){
    if(!count&&!equal&&((up&&a.n>=b.n)||(!up&&a.n<=b.n)))copy+=' '+tr('The share '+(up?'rose':'fell')+' from '+show(b)+' to '+show(a)+'.','Udio je '+(up?'porastao':'pao')+' s '+show(b)+' na '+show(a)+'.');
    if(!count&&a.n>b.n&&a.v<b.v&&!equal)copy+=tr(' The count rose, but the base grew faster, so the share fell.',' Broj podudaranja porastao je, ali je osnovica rasla brže pa je udio pao.');
    if(!count&&a.n<b.n&&a.v>b.v&&!equal)copy+=tr(' The count fell, but the base shrank faster, so the share rose.',' Broj podudaranja pao je, ali se osnovica smanjila još brže pa je udio porastao.');
-   if(ready&&web()&&['share','count','title'].includes(metric)&&t&&u&&r.n>old.n&&t.n>u.n&&t.v<u.v&&pct(t.v)!==pct(u.v)){
-     heading=tr('More fiscal items, a smaller headline share','Više objava o javnom novcu, ali manji udio prvih spomena u naslovu');
-     copy=tr('We found '+N(r.n-old.n)+' more items on public money than '+(lag===12?'a year':'a month')+' earlier. First matches in headlines rose from '+N(u.n)+' to '+N(t.n)+'. The number of comparable fiscal items grew faster, from '+N(u.d)+' to '+N(t.d)+', so the headline share fell from '+pct(u.v)+' to '+pct(t.v)+'.',
-       'Pronašli smo '+N(r.n-old.n)+' objava o javnom novcu više nego '+(lag===12?'godinu':'mjesec')+' prije. Broj prvih spomena u naslovu porastao je s '+N(u.n)+' na '+N(t.n)+'. Broj usporedivih fiskalnih objava rastao je brže, s '+N(u.d)+' na '+N(t.d)+', pa je udio pao s '+pct(u.v)+' na '+pct(t.v)+'.');
-     if(ch==='panel'&&ix===end&&lag===12)chapter=19;
-   }
  }else if(a){
    copy+=tr('. There is no comparable earlier value for this selection.','. Za ovu usporedbu nema dostupne ranije vrijednosti.');
  }
  $('#insightTitle').textContent=heading;
- $('#observation').innerHTML='<b>'+E(chnames[ch]+' · '+label(ix))+'</b><p>'+E(copy)+'</p>'+(chapter?'<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-'+chapter+'">'+tr('Explore the November comparison','Usporedite studeni 2025. i 2026.')+' →</a>':'');
+ $('#observation').innerHTML='<b>'+E(chnames[ch]+' · '+label(ix))+'</b><p>'+E(copy)+'</p>';
+ compareHeadlines(ready);
+ $('#observation').hidden=metric==='title'&&!$('#comparison').hidden;
  const fixed=$('#consistent');
  fixed.hidden=!web();
  if(web()){
@@ -475,7 +536,7 @@ function budgetLinks(i){
  return data.events.filter(ev=>ev.date.startsWith(months[i])).map(ev=>{
   const stage=ev.stage==='launch'?tr('budget','proračun'):tr('revision','rebalans');
   const what=hr?stage+' za '+ev.year+'.':ev.year+' '+stage;
-  return '<a target="_blank" rel="noopener" href="'+E(ev.url)+'">'+Number(ev.date.slice(-2))+(hr?'. ':' ')+short[Number(ev.date.slice(5,7))-1]+' · '+venues[ev.venue]+' · '+what+' ↗</a>';
+  return '<a target="_blank" rel="noopener" href="'+E(ev.url)+'">'+Number(ev.date.slice(-2))+(hr?'. ':' ')+short[Number(ev.date.slice(5,7))-1]+' · '+venues[ev.venue]+' · '+what+tr(' (HR)','')+' ↗</a>';
  });
 }
 // Preserve the x axis across the count and share views, including absent months.

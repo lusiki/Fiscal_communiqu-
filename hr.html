@@ -16,11 +16,14 @@
 <link rel="alternate" hreflang="hr" href="https://lusiki.github.io/Fiscal_communiqu-/hr.html">
 <link rel="alternate" hreflang="x-default" href="https://lusiki.github.io/Fiscal_communiqu-/">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=4">
-<link rel="stylesheet" href="assets/paper.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/paper.css?v=7">
 <script defer src="data/release.js"></script>
 <script defer src="data/roster.js"></script>
-<script defer src="assets/tracker.js?v=4"></script>
+<link rel="stylesheet" href="assets/periods.css?v=7">
+<link rel="stylesheet" href="assets/reports.css?v=7">
+<script defer src="assets/periods.js?v=7"></script>
+<script defer src="assets/tracker.js?v=7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#tracker">Na pokazatelje</a>
@@ -33,11 +36,15 @@
 <div class="opening"><div class="opener">
 <p class="cap flag">Mjesečni pregled <span> / </span> Hrvatska</p>
 <h1 id="pagetitle">Javni novac u <em>hrvatskim medijima</em></h1>
-<p class="question">Koliko se u Hrvatskoj govori o javnom novcu?</p>
-<p id="lead">Tko je platio obnovu škole? Odgovor se ponekad krije u zadnjoj rečenici vijesti. Provjerili smo koliko se često spominje javni novac, čak i kad ga nema u naslovu.</p>
-<div class="start"><a href="#overview">Glavni nalazi <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#tracker">Istražite podatke</a></div></div>
-<img class="panorama" src="assets/zagreb.webp" width="1860" height="846" fetchpriority="high" alt="">
+<div id="latest"><strong>11,7 %</strong><div><b>Studeni 2026.</b><span>Posljednji puni mjesec</span></div></div>
+<p id="lead">U studenome se javni novac spominje u 14.703 od 125.244 objave na odabranim portalima. Godinu prije udio je bio 8,9 %. Ovog je studenoga dosegnuo najvišu razinu u 59 mjeseci praćenja.</p>
+<div class="start"><a href="#tracker" data-latest>Istražite podatke <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#comparison" data-latest hidden>Što je u naslovima?</a></div>
 </div>
+<div class="leadVisual"><img class="panorama" src="assets/zagreb.webp" width="1860" height="846" fetchpriority="high" alt="">
+<figure id="spark" hidden><figcaption>Udio objava koje spominju javni novac</figcaption>
+<svg viewBox="0 0 400 88" aria-hidden="true" focusable="false"></svg>
+<div class="sparkEnds"><span>stu. 2025. <b>8,9 %</b></span><span>stu. 2026. <b>11,7 %</b></span></div></figure>
+</div></div>
 <section id="overview" aria-labelledby="obTitle">
 <div class="obFocus">
 <div><strong>9 %</strong><span>objava na 100 odabranih portala od 2022. do 2025. spominje javni novac.</span></div>
@@ -47,33 +54,65 @@
 <div class="obIntro"><div>
 <h2 id="obTitle">Što se mijenja kad uključimo svih 14 platformi?</h2>
 <p>Cijeli arhiv obuhvaća dulje razdoblje. Članak, radijski prilog i komentar brojimo kao po jedan zapis. Od 1. siječnja 2021. do 12. prosinca 2026. pronašli smo fiskalne izraze u <b>2.613.710 od 112.103.239 zapisa (2,33 %)</b>. Na taj udio utječe i velik broj kratkih objava i komentara.</p>
-<a hreflang="hr" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-2">Pročitajte sažetak za dvije minute →</a>
-</div><div class="obPrompts"><details id="first-share"><summary>Što ulazi u tih 9 %?</summary><div class="obAnswer"><p>Ubrajamo i vijest o školi u kojoj tek zadnja rečenica spominje novac iz EU-a. Kad tražimo jasnije izraze, ponavljanje ili spomen pri početku teksta, ostaje 325.459 objava. Točan broj usputnih spomena ne znamo.</p><div class="obBars"><div><span>Širi odabir</span><i aria-hidden="true" style="--value:90.03%"></i><b>9,00 %</b></div><div><span>Stroži odabir</span><i aria-hidden="true" style="--value:53.33%"></i><b>5,33 %</b></div></div></div>
+<div class="overviewLinks"><a href="#first-media">Usporedite ista razdoblja po godinama →</a>
+<a href="#summary-coverage">Pročitajte sažetak za dvije minute →</a>
+</div></div><div class="obPrompts"><details id="first-share"><summary>Što ulazi u tih 9 %?</summary><div class="obAnswer"><p>Ubrajamo i vijest o školi u kojoj tek zadnja rečenica spominje novac iz EU-a. Kad tražimo jasnije izraze, ponavljanje ili spomen pri početku teksta, ostaje 325.459 objava. Točan broj usputnih spomena ne znamo.</p><div class="obBars"><div><span>Širi odabir</span><i aria-hidden="true" style="--value:90.03%"></i><b>9,00 %</b></div><div><span>Stroži odabir</span><i aria-hidden="true" style="--value:53.33%"></i><b>5,33 %</b></div></div></div>
 <a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-3" hreflang="hr">Kako čitati oba udjela? →</a></details><details id="first-time"><summary>Govori li se o javnom novcu sve više?</summary><div class="obAnswer"><p>Udio se 2025. vratio na 9,15 % kad ga zaokružimo na dvije decimale. Portali su objavili 15.367 tekstova o javnom novcu manje nego 2022. Smanjio se i ukupan broj objava.</p><div class="obBars"><div><span>2022.</span><i aria-hidden="true" style="--value:91.50%"></i><b>9,15 %</b></div><div><span>2023.</span><i aria-hidden="true" style="--value:91.21%"></i><b>9,12 %</b></div><div><span>2024.</span><i aria-hidden="true" style="--value:85.76%"></i><b>8,58 %</b></div><div><span>2025.</span><i aria-hidden="true" style="--value:91.53%"></i><b>9,15 %</b></div></div></div>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-4" hreflang="hr">Usporedite mjesece →</a></details><details id="first-media"><summary>Kako se udio razlikuje među medijima?</summary><div class="obAnswer"><p>U 2025. fiskalne izraze nalazimo u 11,37 % tekstova u tisku i 1,22 % objava na Facebooku. U duljem tekstu više je prilika za spomen. Svaki udio računamo unutar istog izvora i godine. Odabrani portali dio su svih web-stranica.</p><small class="swipe">Tablica obuhvaća 2021.–2026. Na užem zaslonu pomaknite je ustranu.</small><div class="yearScroll" role="region" aria-label="Udio zapisa s fiskalnim izrazima (%)" tabindex="0"><table><caption>Udio zapisa s fiskalnim izrazima (%)</caption>
-<thead><tr><th scope="col">Izvor</th><th scope="col">2021.</th><th scope="col">2022.</th><th scope="col">2023.</th><th scope="col">2024.</th><th scope="col">2025.</th><th scope="col">2026.</th></tr></thead>
-<tbody><tr><th scope="row">Odabrani portali</th><td>9,69</td><td>9,15</td><td>9,12</td><td>8,58</td><td>9,15</td><td>9,79</td></tr><tr><th scope="row">Sve platforme</th><td>6,04</td><td>2,17</td><td>1,97</td><td>1,74</td><td>2,58</td><td>2,35</td></tr><tr><th scope="row">Sve web-stranice</th><td>8,74</td><td>5,53</td><td>4,37</td><td>4,84</td><td>6,28</td><td>7,67</td></tr><tr><th scope="row">Tisak</th><td>—</td><td>—</td><td>—</td><td>*</td><td>11,37</td><td>12,27</td></tr><tr><th scope="row">Televizija</th><td>—</td><td>—</td><td>—</td><td>*</td><td>23,53</td><td>8,18</td></tr><tr><th scope="row">Radio</th><td>—</td><td>—</td><td>—</td><td>*</td><td>33,88</td><td>11,73</td></tr><tr><th scope="row">Facebook</th><td>1,99</td><td>0,58</td><td>0,55</td><td>0,66</td><td>1,22</td><td>1,39</td></tr><tr><th scope="row">Forumi</th><td>1,84†</td><td>1,30</td><td>1,39</td><td>1,67</td><td>1,94</td><td>1,32</td></tr><tr><th scope="row">Reddit</th><td>1,49†</td><td>0,58</td><td>0,76</td><td>1,08</td><td>0,95</td><td>0,85</td></tr><tr><th scope="row">X / Twitter</th><td>1,75</td><td>0,78</td><td>0,70</td><td>0,83</td><td>0,52</td><td>0,81</td></tr><tr><th scope="row">YouTube</th><td>1,37†</td><td>0,18</td><td>0,21</td><td>0,27</td><td>0,35</td><td>0,77</td></tr><tr><th scope="row">TikTok</th><td>*</td><td>*</td><td>*</td><td>*</td><td>*</td><td>0,75</td></tr><tr><th scope="row">Instagram</th><td>*</td><td>0,17</td><td>0,24</td><td>0,18</td><td>0,16</td><td>0,39</td></tr><tr><th scope="row">Komentari</th><td>2,48</td><td>—</td><td>—</td><td>*</td><td>*</td><td>*</td></tr><tr><th scope="row">Threads</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>*</td></tr><tr><th scope="row">Bluesky</th><td>—</td><td>—</td><td>—</td><td>—</td><td>*</td><td>*</td></tr></tbody></table></div></div>
-<p class="obFoot">Nakon 2021. mijenja se izvor. U 2026. podaci sežu do 12. prosinca. Posebno se mijenjao obuhvat televizije, radija i komentara. Crtica označava da nema zapisa, * skriveni podatak, a † manje od 300 dana sa zapisima.</p><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-15" hreflang="hr">Usporedite isto razdoblje na 14 platformi →</a></details><details id="first-subjects"><summary>Koje se teme najčešće spominju?</summary><div class="obAnswer"><p>Među 549.460 objava o javnom novcu na odabranim portalima od 2022. do 2025. najčešće se spominju proračuni. Teme se preklapaju. Grad, primjerice, može mijenjati proračun zbog projekta koji sufinancira EU.</p><div class="obBars"><div><span>Proračuni</span><i aria-hidden="true" style="--value:89.82%"></i><b>35,9 %</b></div><div><span>Porezi i doprinosi</span><i aria-hidden="true" style="--value:64.15%"></i><b>25,7 %</b></div><div><span>Financiranje iz EU-a</span><i aria-hidden="true" style="--value:59.92%"></i><b>24,0 %</b></div></div></div>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-4" hreflang="hr">Usporedite mjesece →</a></details><details id="first-media"><summary>Kako se udio razlikuje među medijima?</summary><div class="obAnswer">
+<div role="group" class="periodSwitch" aria-label="Razdoblje usporedbe" hidden>
+<button type="button" id="matchedPeriods" aria-pressed="false" aria-controls="matchedView">Siječanj – studeni</button>
+<button type="button" id="annualPeriods" aria-pressed="true" aria-controls="annualView">Kalendarske godine</button>
+</div>
+<div id="matchedView" hidden>
+<p>Od siječnja do studenoga udio na odabranim portalima porastao je s <b>9,02 % u 2025.</b> na <b>9,64 % u 2026.</b> Uspoređujemo istih 11 mjeseci svake godine. Obuhvat praćenja mijenjao se na nekim platformama, posebno na televiziji i radiju.</p>
+<label class="periodCheck"><input type="checkbox" id="periodCounts" aria-controls="matchedTable">Prikaži broj fiskalnih i svih objava te dane sa zapisima</label>
+<small class="swipe">Pomaknite tablicu ustranu za ostale godine.</small>
+<div id="matchedTable" class="yearScroll" role="region" aria-label="Siječanj – studeni 2022.–2026." aria-describedby="matchedNotes" tabindex="0">
+<table><caption>Udio fiskalnih objava (%) · I.–XI.</caption>
+<thead><tr><th scope="col">Izvor</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="obFoot" id="matchedNotes">† Za neke dane nema zapisa. Crtica označava razdoblje bez zapisa. * znači da je neki mjesečni broj skriven ili nedostaje. Zbog skrivenih podataka izostavljamo zajednički udio svih platformi.</p>
+<p class="obFoot">Udio računamo među svim objavama zabilježenima za taj izvor tijekom 11 mjeseci. Odabrani portali dio su svih web-stranica. U duljem tekstu više je prilika za spomen.</p>
+</div>
+<div id="annualView">
+<p>U 2025. fiskalne izraze nalazimo u 11,37 % tekstova u tisku i 1,22 % objava na Facebooku. U duljem tekstu više je prilika za spomen. Svaki udio računamo unutar istog izvora i godine. Odabrani portali dio su svih web-stranica.</p><small class="swipe">Tablica obuhvaća 2021.–2026. Na užem zaslonu pomaknite je ustranu.</small><div id="annualTable" class="yearScroll" aria-describedby="annualNotes" role="region" aria-label="Udio zapisa s fiskalnim izrazima (%)" tabindex="0"><table><caption>Udio zapisa s fiskalnim izrazima (%)</caption>
+<thead><tr><th scope="col">Izvor</th><th scope="col">2021.</th><th scope="col">2022.</th><th scope="col">2023.</th><th scope="col">2024.</th><th scope="col">2025.</th><th scope="col">2026.<small>do 12. 12.</small></th></tr></thead>
+<tbody>
+<tr data-source="panel"><th scope="row">Odabrani portali</th><td>9,69</td><td>9,15</td><td>9,12</td><td>8,58</td><td>9,15</td><td>9,79</td></tr>
+<tr><th scope="row">Sve platforme</th><td>6,04</td><td>2,17</td><td>1,97</td><td>1,74</td><td>2,58</td><td>2,35</td></tr>
+<tr data-source="web"><th scope="row">Sve web-stranice</th><td>8,74</td><td>5,53</td><td>4,37</td><td>4,84</td><td>6,28</td><td>7,67</td></tr>
+<tr data-source="print"><th scope="row">Tisak</th><td>—</td><td>—</td><td>—</td><td>*</td><td>11,37</td><td>12,27</td></tr>
+<tr data-source="tv"><th scope="row">Televizija<small>Promjena obuhvata</small></th><td>—</td><td>—</td><td>—</td><td>*</td><td>23,53</td><td>8,18</td></tr>
+<tr data-source="radio"><th scope="row">Radio<small>Promjena obuhvata</small></th><td>—</td><td>—</td><td>—</td><td>*</td><td>33,88</td><td>11,73</td></tr>
+<tr data-source="facebook"><th scope="row">Facebook</th><td>1,99</td><td>0,58</td><td>0,55</td><td>0,66</td><td>1,22</td><td>1,39</td></tr>
+<tr data-source="forum"><th scope="row">Forumi</th><td>1,84†</td><td>1,30</td><td>1,39</td><td>1,67</td><td>1,94</td><td>1,32</td></tr>
+<tr data-source="reddit"><th scope="row">Reddit</th><td>1,49†</td><td>0,58</td><td>0,76</td><td>1,08</td><td>0,95</td><td>0,85</td></tr>
+<tr data-source="twitter"><th scope="row">X / Twitter</th><td>1,75</td><td>0,78</td><td>0,70</td><td>0,83</td><td>0,52</td><td>0,81</td></tr>
+<tr data-source="youtube"><th scope="row">YouTube</th><td>1,37†</td><td>0,18</td><td>0,21</td><td>0,27</td><td>0,35</td><td>0,77</td></tr>
+<tr data-source="tiktok"><th scope="row">TikTok<small>Promjena obuhvata</small></th><td>*</td><td>*</td><td>*</td><td>*</td><td>*</td><td>0,75</td></tr>
+<tr data-source="instagram"><th scope="row">Instagram</th><td>*</td><td>0,17</td><td>0,24</td><td>0,18</td><td>0,16</td><td>0,39</td></tr>
+<tr data-source="comment"><th scope="row">Komentari<small>Promjena obuhvata</small></th><td>2,48</td><td>—</td><td>—</td><td>*</td><td>*</td><td>*</td></tr>
+<tr data-source="threads"><th scope="row">Threads</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>*</td></tr>
+<tr data-source="bluesky"><th scope="row">Bluesky</th><td>—</td><td>—</td><td>—</td><td>—</td><td>*</td><td>*</td></tr></tbody></table></div>
+<p class="obFoot" id="annualNotes">Nakon 2021. mijenja se izvor. U 2026. podaci sežu do 12. prosinca. Posebno se mijenjao obuhvat televizije, radija i komentara. Crtica označava da nema zapisa, * skriveni podatak, a † manje od 300 dana sa zapisima.</p>
+</div></div>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-15" hreflang="hr">Usporedite isto razdoblje na 14 platformi →</a></details><details id="first-subjects"><summary>Koje se teme najčešće spominju?</summary><div class="obAnswer"><p>Među 549.460 objava o javnom novcu na odabranim portalima od 2022. do 2025. najčešće se spominju proračuni. Teme se preklapaju. Grad, primjerice, može mijenjati proračun zbog projekta koji sufinancira EU.</p><div class="obBars"><div><span>Proračuni</span><i aria-hidden="true" style="--value:89.82%"></i><b>35,9 %</b></div><div><span>Porezi i doprinosi</span><i aria-hidden="true" style="--value:64.15%"></i><b>25,7 %</b></div><div><span>Financiranje iz EU-a</span><i aria-hidden="true" style="--value:59.92%"></i><b>24,0 %</b></div></div></div>
 <a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-9" hreflang="hr">Pogledajte svih 12 tema →</a></details><details id="first-selection"><summary>Kako prepoznajemo objave o javnom novcu?</summary><div class="obAnswer"><p>U dostupnom tekstu tražimo izraze poput „državni proračun” i „porez na dohodak” te provjeravamo riječi oko njih. Više tema u jednom tekstu brojimo kao jednu objavu. Prenese li vijest deset portala, brojimo deset objava.</p><p>Još 131.915 zapisa čeka provjeru. Oni ulaze samo u ukupan broj pregledanih zapisa. Povijesni dodatak koji se preklapa s glavnom zbirkom izostavljamo. Računalne oznake čekaju neovisnu provjeru. Iz broja objava ne znamo koliko ih ljudi čita.</p></div>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-23" hreflang="hr">Izvori i ograničenja →</a></details></div></div></section><div class="latest"><div><p class="cap">Zadnji puni mjesec</p>
-<b>Studeni 2026.</b></div><strong>11,7 %</strong>
-<p>Javni novac spominje se u 14.703 od 125.244 objave na odabranim portalima. Udio je najviši u 59 mjeseci. Među usporedivim fiskalnim objavama udio prvih spomena u naslovu niži je nego godinu prije.</p>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-19" hreflang="hr">Kako je to moguće? →</a></div>
-<section id="discover" aria-labelledby="questions"><h2 class="cap flag" id="questions">Tri glavna nalaza</h2>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-23" hreflang="hr">Izvori i ograničenja →</a></details></div></div></section><section id="discover" aria-labelledby="questions"><h2 class="cap flag" id="questions">Tri glavna nalaza</h2>
 <div class="stories">
 <article><h3>Kada javni novac postaje vijest?</h3>
 <div class="mini" aria-hidden="true"><div class="strip"><i style="height:90.94%"></i><i style="height:95.02%"></i><i style="height:96.58%"></i><i style="height:87.43%"></i><i style="height:83.84%"></i><i style="height:81.88%"></i><i style="height:88.7%"></i><i style="height:66.06%"></i><i style="height:93.05%"></i><i style="height:90.85%"></i><i style="height:94.07%"></i><i style="height:100.0%"></i></div>
 <strong>Kolovoz</strong></div>
 <p>Na odabranim portalima udio objava o javnom novcu bio je najniži u kolovozu u svakoj od četiri potpune godine od 2022. do 2025.</p>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-5" hreflang="hr">Usporedite četiri godine →</a></article>
+<a href="#findings">Usporedite četiri godine →</a></article>
 <article><h3>Postoji li jedna medijska slika Hrvatske?</h3>
 <div class="mini" aria-hidden="true"><div class="twobars"><i></i><i></i></div><strong>54,0 %</strong></div>
 <p>Regionalni portali objavili su 54,0 % svih fiskalnih objava u uzorku u 2025., a 44,6 % svih objava u uzorku.</p>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-12" hreflang="hr">Usporedite portale i teme →</a></article>
+<a href="#outlets">Usporedite portale i teme →</a></article>
 <article><h3>Što od proračuna stiže do naslova?</h3>
 <div class="mini" aria-hidden="true"><div class="portion"></div><strong>30 od 481</strong></div>
-<p>Od 481 objave s praćenom proračunskom brojkom u danima oko deset događaja, njih 30 ponavlja takvu brojku u naslovu.</p>
-<a href="downloads/kako-se-govori-o-javnom-novcu.html#stranica-14" hreflang="hr">Što pretraga propušta? →</a></article>
+<p>Praćena proračunska brojka ponavlja se u 6,24 % naslova i u 5,82 % jednako dugih početnih odlomaka. Računalna pretraga obuhvatila je 481 članak s takvom brojkom u tekstu.</p>
+<a href="#from-budget-to-headline">Usporedite naslove i tekstove →</a></article>
 </div></section>
 <div class="about"><b>O projektu</b>
 <p>Croatian Fiscal Media neovisno je istraživanje izvještavanja o javnom novcu. U objavama koje bilježi Hrvatski medijski opservatorij tražimo fiskalne izraze i provjeravamo njihov kontekst. Svaki prijenos vijesti brojimo zasebno. Iz tih brojki ne možemo zaključiti koliko je ljudi pročitalo vijest.</p>
@@ -99,7 +138,7 @@
 <label class="choice"><span>Usporedba</span><select id="compare"><option value="12">Isti mjesec lani</option><option value="1">Prethodni mjesec</option></select></label>
 <button id="reset" class="under"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6"/></svg>Početni prikaz</button>
 </div>
-<div class="fresh"><span>Zadnji puni mjesec</span><strong id="asof">Studeni 2026.</strong></div></div>
+<div class="fresh"><span id="asofLabel">Posljednji puni mjesec</span><strong id="asof">Studeni 2026.</strong></div></div>
 <div class="board">
 <div id="tiles" class="tiles" role="group" aria-label="Odabir pokazatelja za grafikon"></div>
 <div class="chartPanel" id="trend">
@@ -117,6 +156,7 @@
 <div class="chartFoot"><div id="legend"></div><small id="rangeInfo"></small></div>
 <div id="chartNotes"></div>
 <div id="observation"></div>
+<div id="comparison" hidden></div>
 <div id="caution" hidden></div>
 <details id="volume"><summary>Koliko je ukupno objava zabilježeno?</summary><p id="volumeNote"></p>
 <svg width="100%" id="basechart" aria-hidden="true"></svg></details>
@@ -226,32 +266,88 @@
 <h3 lang="hr"><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" hreflang="hr">Javne financije u hrvatskom medijskom prostoru</a></h3>
 <p>Kada javni novac postaje vijest? Usporedite godišnje vrhunce, nacionalne i regionalne portale te naslove i cijele tekstove.</p>
 <small>23 stranice &nbsp; · &nbsp; hrvatski &nbsp; · &nbsp; PDF 437 kB</small>
+</div>
+<details class="reportBrief" id="summary-coverage">
+<summary>Sažetak izvještaja<span class="sr"> · Medijski prostor</span></summary>
+<p>Na 100 odabranih portala od 2022. do 2025. javni se novac spominje u <strong>549.460 od 6.102.920 objava</strong>, otprilike u svakoj jedanaestoj. U svakoj od četiri godine taj je udio bio najniži u kolovozu.</p>
+<p>Regionalni su portali u 2025. objavili 44,6&nbsp;% svih tekstova u uzorku i <strong>54&nbsp;% tekstova o javnom novcu</strong>. U svojim su fiskalnim objavama češće spominjali novac iz fondova EU-a nego poreze. Na nacionalnim je portalima bilo obratno.</p>
+<p>Iz naslova se često ne vidi da je riječ o javnom novcu. U 2025. mogli smo utvrditi gdje se prvi put spominje javni novac u 130.310 fiskalnih objava. U njih 74.813 prvi smo fiskalni izraz pronašli <strong>nakon prvih 120 riječi</strong>. Svaki prijenos iste vijesti brojimo zasebno.</p>
+<div class="briefLinks"><a href="#findings">Usporedite mjesece →</a><a href="#outlets">Usporedite portale →</a></div>
+</details>
 <div class="readlinks">
 <a class="readnow" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" hreflang="hr">Čitajte online <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf" download aria-label="Preuzmite PDF · Javne financije u hrvatskom medijskom prostoru"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
+<a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf" download aria-label="Preuzmite PDF · Javne financije u hrvatskom medijskom prostoru" hreflang="hr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
 <a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html" download hreflang="hr" aria-label="Preuzmite HTML · Javne financije u hrvatskom medijskom prostoru"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>HTML</a>
-</div></div></article><article class="publication">
+</div></article><article class="publication">
 <a class="coverlink" href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr" aria-label="Pročitajte · Kako se govori o javnom novcu?"><img width="584" height="826" loading="lazy" decoding="async" alt="" src="downloads/kako-se-govori-o-javnom-novcu.webp"></a>
 <div class="pubcopy">
 <p class="cap">02 &nbsp; / &nbsp; Jezik i brojke</p>
 <h3 lang="hr"><a href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr">Kako se govori o javnom novcu?</a></h3>
 <p>Pratite šest brojki od prijedloga proračuna do naslova. Četiri primjera objašnjavaju dug, školske obroke, mirovine i porez na nekretnine.</p>
 <small>26 stranica &nbsp; · &nbsp; hrvatski &nbsp; · &nbsp; PDF 311 kB</small>
+</div>
+<details class="reportBrief" id="summary-language">
+<summary>Sažetak izvještaja<span class="sr"> · Jezik i brojke</span></summary>
+<p>Svih pet prijedloga državnog proračuna za razdoblje od 2023. do 2027. predviđa <strong>rast duga u eurima i pad njegova udjela u BDP-u</strong>. Očekivalo se da će nominalni BDP rasti brže od duga. Svih deset službenih objava navodi predviđeni udio, a nijedna ukupan iznos duga u eurima.</p>
+<p>U 481 od 5.264 teksta o proračunu računalnom smo pretragom pronašli barem jednu od šest traženih brojki. Istu smo brojku pronašli u <strong>30 od 481 naslova</strong>. Naslov može točno opisati rast duga, a ipak promaknuti pretrazi ako navodi samo iznos povećanja.</p>
+<p>Kad naslov najavi financiranje, provjerite ishod glasovanja. U listopadu 2025. Sabor je prihvatio rebalans, ali je odbio amandman kojim bi se izdvojila tri milijuna eura za prehranu srednjoškolaca.</p>
+<div class="briefLinks"><a href="#budget">Usporedite projekcije duga →</a><a href="#from-budget-to-headline">Pogledajte brojke u naslovima →</a></div>
+</details>
 <div class="readlinks">
 <a class="readnow" href="downloads/kako-se-govori-o-javnom-novcu.html" hreflang="hr">Čitajte online <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-<a href="downloads/kako-se-govori-o-javnom-novcu.pdf" download aria-label="Preuzmite PDF · Kako se govori o javnom novcu?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
+<a href="downloads/kako-se-govori-o-javnom-novcu.pdf" download aria-label="Preuzmite PDF · Kako se govori o javnom novcu?" hreflang="hr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</a>
 <a href="downloads/kako-se-govori-o-javnom-novcu.html" download hreflang="hr" aria-label="Preuzmite HTML · Kako se govori o javnom novcu?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>HTML</a>
-</div></div></article></div>
-<div class="moreStories"><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-14">Pronađite svoj grad na karti →</a>
-<a href="downloads/kako-se-govori-o-javnom-novcu.html#stranica-23">Koje mjere postaju vijest? →</a></div>
-<a class="guide" href="downloads/pet-pitanja.html">
+</div></article></div>
+<div class="moreStories"><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-14" hreflang="hr">Pronađite svoj grad na karti →</a>
+<a href="downloads/kako-se-govori-o-javnom-novcu.html#stranica-23" hreflang="hr">Koje mjere postaju vijest? →</a></div>
+<a class="guide" href="downloads/pet-pitanja.html" hreflang="hr">
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3"/></svg><b>Pet pitanja uz vijest o javnom novcu</b>
 <span>Interaktivni vodič</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-<a class="guide printGuide" href="downloads/pet-pitanja.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3"/></svg><b>Ispišite vodič</b>
+<a class="guide printGuide" href="downloads/pet-pitanja.pdf" download hreflang="hr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3"/></svg><b>Ispišite vodič</b>
 <span>Hrvatski &nbsp; · &nbsp; 1 stranica &nbsp; · &nbsp; PDF</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
 <small class="pubnote">31. prosinca 2026. · Neovisno istraživanje. Nalazi računalne pretrage tekstova preliminarni su i još čekaju neovisnu provjeru.</small></div></section>
 <section class="wrap papers" id="papers">
-<p class="cap">Istraživanja</p><h2>Od govornice do naslova</h2>
+<p class="cap">Istraživanja</p><h2>Kako porezi i proračun postaju vijest?</h2>
+<article class="wp-feature" id="who-set-my-tax" aria-labelledby="wp-tax-title">
+<div>
+<p class="cap">Radna verzija znanstvenog rada · 31. prosinca 2026.</p>
+<h3 id="wp-tax-title" lang="en"><a href="papers/who-set-my-tax.html" hreflang="en">Who Set My Tax? <span class="wp-lang">(EN)</span></a></h3>
+<p class="wp-subtitle">U tekstovima o porezu na nekretnine regionalni portali češće zajedno spominju lokalna vijeća i odluke.</p>
+<p class="wp-summary">Usporedili smo 1.607 objava iz 2025. u kojima se spominje porez na nekretnine. Kad uzmemo u obzir mjesec objave i duljinu teksta, razlika između regionalnih i nacionalnih portala iznosi 16,6 postotnih bodova.</p>
+</div>
+<figure class="wp-figure"><figcaption>Koliko se često uz spomen vijeća pojavljuje izraz za odluku?</figcaption>
+<div class="wp-rate"><span>Regionalni portali<small>276 od 964 objave</small></span><strong>28,6&nbsp;%</strong><i aria-hidden="true" style="--amount:95.333%"></i></div>
+<div class="wp-rate"><span>Nacionalni portali<small>43 od 643 objave</small></span><strong>6,7&nbsp;%</strong><i aria-hidden="true" style="--amount:22.333%"></i></div>
+<div class="wp-scale" aria-hidden="true"><span>0</span><span>30&nbsp;%</span></div>
+<small>Prikazani su udjeli prije prilagodbe. Računalna pretraga bilježi izraze na razmaku do 160 znakova. Može uključiti i prijedlog pa iz samog podudaranja ne znamo tko je odredio iznos poreza.</small>
+<details class="wp-example"><summary>Koliki je bio porez na stan od 60 m²?</summary>
+<p>Godišnji porez na stan te površine bez oslobođenja u Zadru je 2025. iznosio 36&nbsp;€. Gradsko vijeće Bjelovara odredilo je različite iznose po zonama. Za isti bi se stan u III. zoni platilo 180&nbsp;€, u II. zoni 300&nbsp;€, a u I. zoni 360&nbsp;€.</p></details>
+</figure>
+<div class="wp-access">
+<p class="wp-byline"><strong>Luka Šikić</strong><span>Sveučilišni odjel za komunikologiju<br>Hrvatsko katoličko sveučilište, Zagreb</span></p>
+<div class="wp-links"><a class="wp-get" href="downloads/who-set-my-tax.pdf" type="application/pdf" hreflang="en" download>Preuzmi PDF · 26 str. · EN ↓</a><a href="papers/who-set-my-tax.html" hreflang="en">Sažetak i citiranje (EN) →</a></div>
+</div>
+</article>
+<article class="wp-feature" id="from-budget-to-headline" aria-labelledby="wp-title">
+<div>
+<p class="cap">Radna verzija znanstvenog rada · 31. prosinca 2026.</p>
+<h3 id="wp-title" lang="en"><a href="papers/from-budget-to-headline.html" hreflang="en">From Budget to Headline <span class="wp-lang">(EN)</span></a></h3>
+<p class="wp-subtitle">Proračunske brojke pojavljuju se na početku teksta gotovo jednako često kao u naslovu.</p>
+<p class="wp-summary">Usporedili smo 481 tekst u kojem se spominje barem jedna brojka iz pet prijedloga državnog proračuna. U 30 naslova ponavlja se barem jedna od tih brojki. Svaki smo naslov usporedili s jednako dugim dijelovima pripadajućeg teksta.</p>
+</div>
+<figure class="wp-figure"><figcaption>Koliko se često pojavljuje ista proračunska brojka?</figcaption>
+<div class="wp-rate"><span>Naslov</span><strong>6,24&nbsp;%</strong><i aria-hidden="true" style="--amount:78.000%"></i></div>
+<div class="wp-rate"><span>Početak teksta</span><strong>5,82&nbsp;%</strong><i aria-hidden="true" style="--amount:72.750%"></i></div>
+<div class="wp-rate"><span>Prosjek za sve položaje u tekstu</span><strong>3,17&nbsp;%</strong><i aria-hidden="true" style="--amount:39.625%"></i></div>
+<div class="wp-scale" aria-hidden="true"><span>0</span><span>8&nbsp;%</span></div>
+<small>Pretraga provjerava brojku, mjernu jedinicu i okolne ekonomske pojmove. Za posljednji smo redak ispitali sva moguća početna mjesta u svakom tekstu i zatim izračunali prosjek udjela podudaranja po tekstu.</small>
+</figure>
+<div class="wp-access">
+<p class="wp-byline"><strong>Luka Šikić</strong><span>Sveučilišni odjel za komunikologiju<br>Hrvatsko katoličko sveučilište, Zagreb</span></p>
+<div class="wp-links"><a class="wp-get" href="downloads/from-budget-to-headline.pdf" type="application/pdf" hreflang="en" download>Preuzmi PDF · 24 str. · EN ↓</a><a href="papers/from-budget-to-headline.html" hreflang="en">Sažetak i citiranje (EN) →</a></div>
+</div>
+</article>
+<small class="provisional">Oba rada temelje se na računalnoj usporedbi tekstova. Rezultati još čekaju ručnu provjeru, a radovi znanstvenu recenziju.</small>
 <div class="twocol">
 <article>
 <p class="cap">Studija 1 · Hrvatski sabor</p>
@@ -259,47 +355,19 @@
 <p>U uvodnim izlaganjima o sedam proračuna pronašli smo 29 od 35 ključnih brojki kod premijera i 13 kod ministra financija. Zajedno su iznijeli 33.</p>
 <a class="more chapterLink" hreflang="hr" href="downloads/kako-se-govori-o-javnom-novcu.html#stranica-12">Usporedite uvodna izlaganja →</a><details id="study1"><summary>Kako smo usporedili izlaganja</summary>
 <p>Za svaki proračun od 2021. do 2027. usporedili smo uvodna izlaganja u Saboru s pet brojki iz prijedloga. Prihode, rashode, rast BDP-a, manjak i dug bilježili smo jednom po govorniku i godini. Obojica su mogla iznijeti istu brojku. Izlaganja na sjednicama Vlade analizirali smo zasebno.</p></details>
-<div><a href="https://edoc.sabor.hr/Views/FonogramView.aspx?singleTDR=False&amp;tdrid=2016902&amp;type=HTML">Rasprava o proračunu za 2025. · Sabor ↗</a></div>
+<div><a hreflang="hr" href="https://edoc.sabor.hr/Views/FonogramView.aspx?singleTDR=False&amp;tdrid=2016902&amp;type=HTML">Rasprava o proračunu za 2025. · Sabor ↗</a></div>
 </article>
 <article>
 <p class="cap">Studija 2 · Medijsko praćenje</p>
-<h3>Koje proračunske brojke ulaze u naslove?</h3>
-<p>U tekstu 481 objave na portalima pronašli smo barem jednu ključnu proračunsku brojku. Samo je 30 tih objava imalo neku od tih brojki i u naslovu.</p>
+<h3>Koliko često proračunske brojke ulaze u naslove?</h3>
+<p>Od 481 objave s proračunskom brojkom u tekstu, njih 30 ponavlja neku od tih brojki u naslovu (6,24&nbsp;%). U nastavku istraživanja utvrdili smo sličan udio na početku teksta (5,82&nbsp;%).</p>
+<a class="more" href="#from-budget-to-headline">Usporedite naslove s dijelovima teksta iste duljine ↑</a>
 <a class="more chapterLink" hreflang="hr" href="downloads/kako-se-govori-o-javnom-novcu.html#stranica-14">Što znači podudaranje brojki u naslovu? →</a><details id="study2"><summary>Kako smo povezali brojke</summary>
 <p>Za proračune od 2023. do 2027. tražili smo šest brojki na dan predstavljanja u Vladi i Saboru te sljedeća dva dana. Provjerili smo mjerne jedinice i okolne ekonomske pojmove. Naslov se računa samo ako sadrži brojku pronađenu i u tekstu. Mjesečni pregled zasebno prati fiskalne pojmove u naslovima.</p></details>
-<div><a href="https://vlada.gov.hr/proracun-je-socijalan-i-razvojan-omogucuje-daljnji-gospodarski-rast-uz-provedbu-prioriteta-iz-programa-vlade/43336">Objava Vlade o proračunu za 2025. ↗</a></div>
+<div><a hreflang="hr" href="https://vlada.gov.hr/proracun-je-socijalan-i-razvojan-omogucuje-daljnji-gospodarski-rast-uz-provedbu-prioriteta-iz-programa-vlade/43336">Objava Vlade o proračunu za 2025. ↗</a></div>
 </article>
 </div>
 <small class="provisional">Obje studije prikazuju preliminarne rezultate automatske usporedbe tekstova. Neovisna provjera još nije dovršena.</small>
-<article class="wp-feature" id="who-set-my-tax" aria-labelledby="wp-tax-title">
-<div>
-<p class="cap">Radna verzija znanstvenog rada · 31. prosinca 2026.</p>
-<h3 id="wp-tax-title" lang="en"><a href="papers/who-set-my-tax.html" hreflang="en">Who Set My Tax?</a></h3>
-<p class="wp-subtitle">Kako hrvatski portali objašnjavaju tko određuje iznos poreza na nekretnine?</p>
-<p class="wp-byline"><strong>Luka Šikić</strong><span>Sveučilišni odjel za komunikologiju<br>Hrvatsko katoličko sveučilište, Zagreb</span></p>
-<div class="wp-links"><a class="wp-get" href="downloads/who-set-my-tax.pdf" type="application/pdf" hreflang="en" download>Preuzmi PDF · 26 str. · EN ↓</a><a href="papers/who-set-my-tax.html" hreflang="en">Sažetak i citiranje (EN) →</a></div>
-</div>
-<figure class="wp-figure"><figcaption>Koliki je godišnji porez za stan od 60 m²?</figcaption>
-<div class="wp-rate"><span>Zadar</span><strong>36&nbsp;€</strong><i aria-hidden="true" style="--amount:10.000%"></i></div>
-<div class="wp-rate"><span>Bjelovar, III. zona</span><strong>180&nbsp;€</strong><i aria-hidden="true" style="--amount:50.000%"></i></div>
-<div class="wp-rate"><span>Bjelovar, II. zona</span><strong>300&nbsp;€</strong><i aria-hidden="true" style="--amount:83.333%"></i></div>
-<div class="wp-rate"><span>Bjelovar, I. zona</span><strong>360&nbsp;€</strong><i aria-hidden="true" style="--amount:100.000%"></i></div>
-<small>Primjer za potpuno oporeziv stan u 2025. Gradsko vijeće Zadra odredilo je jedan iznos po četvornom metru, a bjelovarsko tri, ovisno o zoni.</small></figure>
-</article>
-<article class="wp-feature" id="from-budget-to-headline" aria-labelledby="wp-title">
-<div>
-<p class="cap">Radna verzija znanstvenog rada · 31. prosinca 2026.</p>
-<h3 id="wp-title" lang="en"><a href="papers/from-budget-to-headline.html" hreflang="en">From Budget to Headline</a></h3>
-<p class="wp-subtitle">Koje se proračunske brojke ponavljaju u naslovima hrvatskih portala?</p>
-<p class="wp-byline"><strong>Luka Šikić</strong><span>Sveučilišni odjel za komunikologiju<br>Hrvatsko katoličko sveučilište, Zagreb</span></p>
-<div class="wp-links"><a class="wp-get" href="downloads/from-budget-to-headline.pdf" type="application/pdf" hreflang="en" download>Preuzmi PDF · 24 str. · EN ↓</a><a href="papers/from-budget-to-headline.html" hreflang="en">Sažetak i citiranje (EN) →</a></div>
-</div>
-<figure class="wp-figure"><figcaption>Koliko se često ista brojka ponavlja?</figcaption>
-<div class="wp-rate"><span>U naslovu</span><strong>6,24&nbsp;%</strong><i aria-hidden="true" style="--amount:78.000%"></i></div>
-<div class="wp-rate"><span>Na početku teksta</span><strong>5,82&nbsp;%</strong><i aria-hidden="true" style="--amount:72.750%"></i></div>
-<div class="wp-rate"><span>Prosjek za sve početne pozicije</span><strong>3,17&nbsp;%</strong><i aria-hidden="true" style="--amount:39.625%"></i></div>
-<small>U 481 tekstu pronađena je proračunska brojka. Za svaki smo tekst usporedili naslov s dijelovima teksta iste duljine. Podudaranja su utvrđena automatski.</small></figure>
-</article>
 </section>
 </main>
 <footer class="wrap">
