@@ -8,14 +8,14 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = {
-    "javne-financije-u-hrvatskom-medijskom-prostoru": 22,
-    "kako-se-govori-o-javnom-novcu": 24,
+    "javne-financije-u-hrvatskom-medijskom-prostoru": 23,
+    "kako-se-govori-o-javnom-novcu": 26,
 }
 GUIDE = "pet-pitanja.pdf"
 TRACKERS = ("index.html", "hr.html")
 SITE = "/Fiscal_communiqu-/"
 SOURCES = {"vlada.gov.hr", "edoc.sabor.hr", "www.sabor.hr", "narodne-novine.nn.hr",
-           "www.mirovinsko.hr", "github.com", "lusiki.github.io"}
+           "www.mirovinsko.hr","podaci.dzs.hr","www.grad-zadar.hr","mfin.gov.hr", "github.com", "lusiki.github.io"}
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 PRIVATE = re.compile(
     r"(?i)\bfile:[\\/]|(?<!\w)[a-z]:[\\/]|/(?:home|users|mnt|tmp)/|"
@@ -101,7 +101,7 @@ def inspect_link(parent, href, navigation, pages):
         check(link.scheme == "https" and link.netloc in SOURCES and path.startswith("/"),
               f"{parent.name}: unapproved public link")
         if link.hostname == "github.com":
-            check(path.rstrip("/") == "/lusiki/Fiscal_communiqu-", f"{parent.name}: wrong repository")
+            check(path.rstrip("/") in ("/lusiki/Fiscal_communiqu-","/lusiki/Fiscal_communiqu-/issues"), f"{parent.name}: wrong repository")
         if link.hostname != "lusiki.github.io":
             return
         check(path.startswith(SITE), f"{parent.name}: incorrect site location")
@@ -142,6 +142,8 @@ def check_asset(path, pages):
 def check_pdf(path, minimum):
     check(path.is_file() and path.stat().st_size >= minimum, f"{path.name}: missing or implausibly small PDF")
     raw = path.read_bytes()
+    for tag in [b'/StructTreeRoot',b'/ParentTree',b'/MarkInfo',b'/StructParents',b'/StructElem']:
+        check(tag in raw, f"{path.name}: missing PDF structure")
     check(raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF"), f"{path.name}: invalid PDF signature or trailer")
 
 
@@ -149,9 +151,9 @@ def main():
     downloads = ROOT / "downloads"
     report_pages = {downloads / (slug + ".html") for slug in REPORTS}
     required = {"downloads/" + slug + ext for slug in REPORTS for ext in (".html", ".pdf")}
-    required.add("downloads/" + GUIDE)
+    required.update(["downloads/" + GUIDE,"downloads/pet-pitanja.html"])
     pages = {}
-    for path in [*(ROOT / name for name in TRACKERS), *sorted(report_pages)]:
+    for path in [*(ROOT / name for name in TRACKERS), *sorted(report_pages),downloads / "pet-pitanja.html"]:
         check(path.is_file(), f"Missing page {path.name}")
         source = path.read_text(encoding="utf-8-sig")
         check(not PRIVATE.search(unquote(unescape(source))), f"{path.name}: possible local path")
@@ -165,6 +167,8 @@ def main():
             companion, = report_pages - {path}
             needed = {"../hr.html#reports", path.stem + ".pdf", companion.name, GUIDE}
             check(needed <= page.anchors, f"{path.name}: missing links {sorted(needed-page.anchors)}")
+        elif path.name=="pet-pitanja.html":
+            check({"q1","q2","q3","q4","q5","result"} <= page.ids, "Incomplete reader guide")
         else:
             check("reports" in page.ids, f"{path.name}: missing #reports")
             check(required <= page.menu, f"{path.name}: missing links in #reports {sorted(required-page.menu)}")

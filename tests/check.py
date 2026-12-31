@@ -94,3 +94,18 @@ for name in ("index.html","hr.html"):
             assert link.fragment in page.ids
 assert ids[0] == ids[1]
 print("PASS | 59 months, 673 observations, 35 events, headline findings and bilingual links")
+
+fixed=json.loads((ROOT/'data/roster.js').read_text('utf-8').split('=',1)[1].strip().rstrip(';'))
+assert fixed['size']==53 and sorted(fixed['months'])==expected
+for month,groups in fixed['months'].items():
+    assert set(groups)=={'all','fixed'}
+    for r in groups.values():
+        assert set(r)=={'base','n'} and min(r['n'],r['base']-r['n'])>=100
+    for key in ('n','base'):
+        assert groups['all'][key]-groups['fixed'][key]>=100
+        assert groups['all'][key]-months[month]['panel'][key]>=10
+        assert months[month]['web'][key]-groups['all'][key]>=100
+for m,base,n in [('09',1082,747),('10',3309,960),('11',11028,1257),('12',18140,1940)]:
+    tv=months['2025-'+m]['tv']
+    assert (tv['base'],tv['n'])==(base,n)
+print("PASS | TV transition and 59 months of two protected domain groups")

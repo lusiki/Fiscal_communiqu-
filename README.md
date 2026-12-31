@@ -1,20 +1,27 @@
 # Public money in Croatian media
 
-**[Open the tracker](https://lusiki.github.io/Fiscal_communiqu-/)** · **[Javni novac u hrvatskim medijima](https://lusiki.github.io/Fiscal_communiqu-/hr.html)**
+**[Open the tracker](index.html)** · **[Javni novac u hrvatskim medijima](hr.html)**
 
 How often do public finances appear in Croatian media? Which topics lead? Which institutions get mentioned? Compare the monthly figures, explore longer-term patterns and follow budget proposals from cabinet to Parliament.
 
-The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](https://lusiki.github.io/Fiscal_communiqu-/#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
+The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](index.html#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
 
 ## Croatian reports
 
-The [reader section](https://lusiki.github.io/Fiscal_communiqu-/hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
+The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
 
 | Report | Read online | Download |
 | --- | --- | --- |
-| Javne financije u hrvatskom medijskom prostoru | [Coverage, topics and timing](https://lusiki.github.io/Fiscal_communiqu-/downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html) | [PDF · 22 pages](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf) |
-| Kako se govori o javnom novcu? | [Budget language, figures and headlines](https://lusiki.github.io/Fiscal_communiqu-/downloads/kako-se-govori-o-javnom-novcu.html) | [PDF · 24 pages](downloads/kako-se-govori-o-javnom-novcu.pdf) |
-| Pet pitanja uz vijest o javnom novcu | [Worked example](https://lusiki.github.io/Fiscal_communiqu-/downloads/kako-se-govori-o-javnom-novcu.html#stranica-24) | [Printable guide · 1 page](downloads/pet-pitanja.pdf) |
+| Javne financije u hrvatskom medijskom prostoru | [Coverage, topics and timing](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html) | [PDF · 23 pages](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf) |
+| Kako se govori o javnom novcu? | [Budget language, figures and headlines](downloads/kako-se-govori-o-javnom-novcu.html) | [PDF · 26 pages](downloads/kako-se-govori-o-javnom-novcu.pdf) |
+| Pet pitanja uz vijest o javnom novcu | [Interactive guide](downloads/pet-pitanja.html) | [Printable guide · 1 page](downloads/pet-pitanja.pdf) |
+
+The PDFs include Croatian language metadata, headings, linked contents, tagged tables and alternative descriptions for figures. Each online report has a route counter and previous and next links. The [worksheet](downloads/pet-pitanja.html) uses local form fields for your notes. Print before leaving the page to keep them.
+
+- [Why taxes can look twice as common](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-12) compares six topics using fiscal and all eligible articles as the two bases.
+- [Explore 128 cities](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-14) shows fiscal matches near mentions of city authorities among all articles mentioning those authorities. Up to three peers are selected within 20% of the administrative population in the [2021 Census](https://podaci.dzs.hr/hr/podaci/stanovnistvo/popis-stanovnistva/). Three cities have no qualifying peer. Local coverage can differ even at similar populations.
+- [What reaches the headline?](downloads/kako-se-govori-o-javnom-novcu.html#stranica-14) tests the same 481 headlines for digits, related topics and matching figures. The checks overlap.
+- [Four measures in five budgets](downloads/kako-se-govori-o-javnom-novcu.html#stranica-23) compares official budget lines with wording in presentations, parliamentary openings, articles and headlines. Ten November events from 2022 to 2026 each contribute three days including the event, then three more days. The two samples contain 5,264 and 3,385 focused budget articles. A shared term cannot identify the source of a story or establish delivery.
 
 The reports distinguish a mention from a statement, a proposal from an outcome and a monitored item from a reader. The findings use aggregate evidence and provisional automated comparisons. Coverage windows differ by chart. The city map alone includes the earlier 2021 series and dates through 12 December 2026.
 
@@ -23,9 +30,17 @@ The map uses [Eurostat GISCO boundaries](https://ec.europa.eu/eurostat/web/gisco
 ## Explore the data
 
 - Choose a month and a sample. Select any figure, topic or institution to view its history. Set the comparison to the preceding month or the same month a year earlier.
-- The URL records your selection and the language link carries it across. For example, [open the full series for taxes on television](https://lusiki.github.io/Fiscal_communiqu-/?media=tv&measure=t_tax&span=0).
+- The URL records your selection and the language link carries it across. For example, [open the full series for taxes on television](index.html?media=tv&measure=t_tax&span=0).
 - Download a selected series as CSV or use **Download aggregate data** at the bottom of the page for JSON. The CSV covers every month, even when the visible chart shows a shorter period.
-- The [findings](https://lusiki.github.io/Fiscal_communiqu-/#findings) and [two studies](https://lusiki.github.io/Fiscal_communiqu-/#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
+- The [findings](index.html#findings) and [two studies](index.html#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
+
+## Reading the chart
+
+Shading flags dates without observations, a return after a gap, changes of at least a factor of 1.5 in either direction between successive monthly totals, and documented changes in coverage. More output and more monitoring can look alike. [Television, November 2025](index.html?media=tv&month=2025-11&volume=1&span=0#trend) illustrates the difference. The total rose from 1,082 in September to 18,140 in December, while fiscal items rose from 747 to 1,940. The dashed line marks the median available month in view. Budget markers give dates only.
+
+The short explanation compares counts and denominators before rounding. It skips missing comparisons and highlights opposite movements in counts and shares. [The November headline example](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-19) shows how a larger number of first matches in headlines became a smaller share of comparable articles.
+
+The separate [fixed-site check](index.html?fixed=1#consistent) uses every page on the registered domains of the 100 selected site families. It repeats the same calculation on the 53 with at least 100 pages every month for 59 months. Both groups are measured before title and path filters because the monthly family totals include non-editorial pages. Each page carries equal weight. The highest share is in November 2026 in both groups. The [additional aggregate file](data/roster.js) only contains pooled counts. The original monthly file is unchanged.
 
 ## Measures and scope
 
@@ -48,6 +63,10 @@ The JSON object uses `months[YYYY-MM][channel]`. The `topics` and `actors` dicti
 A missing month for a channel means no items recorded. A zero is observed. A null value is withheld. Positive item counts under ten and some complementary cells are masked. Topic, institution and headline details are withheld under 100 matches. No estimates fill gaps.
 
 Monitoring, publication frequency, available text and duplication vary across channels. Seven archive dates in 2022 had differences of one item in a subsequent count check. Tags overlap and may include local and foreign subjects. Institutional mentions alone cannot establish who spoke. These counts do not measure readership or causal effects. The study summaries describe provisional automated comparisons pending independent review.
+
+## Author and corrections
+
+Croatian Fiscal Media · Independent research · Edition 3 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 

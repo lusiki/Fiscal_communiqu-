@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet pitanja uz vijest o javnom novcu</title><style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;color:#112838;background:white;font:18px/1.6 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}nav,main,footer{max-width:950px;margin:auto;padding:0 2rem}nav{display:flex;justify-content:space-between;gap:15px;padding-block:1.2rem;border-bottom:1px solid #cbd6de}a{color:#165ce0;text-underline-offset:.2em}section{border-bottom:1px solid #cbd6de;padding:2.7rem 0 2rem}h1,h2,.deck,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:3.2rem}h2{font-size:2.1rem;margin:.75em 0}h3{font-size:1.16rem;margin:1.6rem 0 .4rem}.p{margin-top:.45rem}.intro,.lead{font-size:1.24rem}.eyebrow,.src,.note,figcaption,.up,footer{font-size:.92rem;color:#4f6470}.eyebrow{font-size:.83rem;letter-spacing:.07em;text-transform:uppercase}.deck{font-size:1.75rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0}.stats p{border-top:2px solid #165ce0;padding-top:1rem}.stats b{display:block;color:#165ce0;font:normal 2.6rem Georgia,serif;margin-bottom:12px}blockquote{padding:1.25rem 1.4rem;margin:1.5rem 0;background:#eff4f8;border-left:3px solid #c7662b;font-size:1.55rem}figure{margin:1.5rem 0 .6rem}figure svg{width:100%;height:auto}.sc{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.96rem}th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid #cbd6de;vertical-align:top}th{background:#eff4f8}details{margin:1rem 0;font-size:.97rem}summary{cursor:pointer;color:#165ce0;padding:.6rem 0}#sadrzaj{padding:1rem 0;border-bottom:1px solid #cbd6de}ol{columns:2;column-gap:3rem;padding-left:1.8rem}li{break-inside:avoid;padding:3px}footer{margin:2rem auto 4rem}.src{margin:1.5rem 0 .2rem}
+@media(max-width:680px){body{font-size:16px}nav{flex-direction:column}main,nav{padding-inline:1.1rem}h1{font-size:2.3rem}h2{font-size:1.8rem}.stats{grid-template-columns:1fr;gap:1rem;margin:1.6rem 0}.stats p{margin:0}.stats b{font-size:2rem}.sc svg{min-width:0}ol{columns:1}th,td{font-size:.89rem}blockquote{font-size:1.3rem}}
+@media print{nav,details,.up,footer{display:none}section{break-before:page;border:none;padding:.25rem 0}.cover{break-before:auto}body{font-size:11pt}main{padding:0}.sc svg{min-width:0}figure,table{break-inside:avoid}}
+.mobile{display:none}.part{font:1.55rem Georgia,serif;color:#165ce0;margin-bottom:2rem}.routes{display:flex;gap:1em;justify-content:space-between;font-size:1rem;flex-wrap:wrap}.chapter{list-style:none;color:#112838;break-after:avoid;font-weight:600;margin:1.1em 0 .4em -1em}summary{font-weight:600}svg{display:block}h1,h2,.deck{text-wrap:balance}a:focus-visible,summary:focus-visible{outline:2px solid #c7662b}
+@media screen and (max-width:680px){
+.mobile{display:block}.desktop{display:none}.mobile svg+svg{margin-top:24px}.sc{overflow:visible}.routes{flex-direction:column;gap:.47rem}.cloud{text-align:center}.cloud span{display:inline-block;margin:.15rem .45rem;color:#165ce0;font-weight:600}.cloud span:nth-child(odd){color:#112838}table,tbody,tr,td{display:block}thead{position:absolute;overflow:hidden;clip-path:inset(100%);height:1px;width:1px}tr{margin:.65rem 0 1.1rem}td{padding:.44rem .16rem;display:grid;grid-template-columns:39% 1fr;gap:10px;font-size:.95rem;overflow-wrap:anywhere}td::before{content:attr(data-label);font-size:.86rem;color:#4f6470}td:first-child{background:#eff4f8;font-weight:600;padding-inline:.35rem}h1{font-size:clamp(1.75rem,8vw,2.4rem)}h1,h2,.lead,.intro,.deck,.part,blockquote{overflow-wrap:anywhere}.lead,.intro{font-size:1.14rem}.part{font-size:1.28rem}.stats p{padding:.5rem 0}.stats b{margin-bottom:3px}
+}
+blockquote{white-space:pre-line}.more{display:flex;flex-wrap:wrap;justify-content:space-between;margin:1.2rem auto .3rem;gap:12px;font-size:1rem}.src a{color:#27569d}#sadrzaj .chapter:first-child{margin-top:0}
+@media print{.routes,.more{display:none}}
+
+/* Reading edition */
+:root{--accent:#1554cb;--ink:#10283f;--muted:#4b6176;--rule:#ced9e4;--wash:#edf4fc;--s:Georgia,"Times New Roman",serif}
+.edition02{--accent:#076d6b;--wash:#eaf6f3}
+html{scroll-padding-top:72px}body{color:var(--ink);font:18px/1.66 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+nav,main,footer{max-width:1180px;padding-inline:clamp(20px,4vw,48px)}
+a,summary,.stats b{color:var(--accent)}
+a:hover,summary:hover{text-decoration:underline;color:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid #c7662b;outline-offset:3px}
+.skip{position:absolute;top:-150px;background:white;padding:10px;z-index:5}.skip:focus{top:0}
+header{position:sticky;z-index:3;top:0;background:#fffffffa;border-bottom:1px solid var(--rule)}
+nav{flex-direction:row;align-items:center;font-size:.95rem;gap:26px;padding-block:0;min-height:62px;border:0}
+nav a,.more a,footer a,#sadrzaj a,.routes a{text-decoration:none}nav a:hover,.more a:hover,footer a:hover,#sadrzaj a:hover{text-decoration:underline}
+.home{margin-right:auto;font-weight:600;color:var(--ink)}
+.download{background:var(--accent);border-radius:4px;padding:.38em 1.03em;color:white;font-weight:600}.download:hover{background:var(--ink);color:white}
+#progress{height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);position:absolute;bottom:-1px;width:100%}
+.cover{padding:clamp(35px,5vw,68px) 0 42px}.opening{display:grid;grid-template-columns:1fr 22%;gap:7%;align-items:center;padding-right:2%}
+.book{display:block;box-shadow:0 12px 30px #10283f1c,0 1px 5px #10283f20;outline:1px solid #10283f12}.book img{width:100%;height:auto;display:block}
+h1,h2,.deck,blockquote{font-family:var(--s);letter-spacing:-.032em;text-wrap:pretty}h1{font-size:clamp(3.2rem,5.4vw,4.7rem);line-height:1.04;margin:.34em 0;max-width:21ch}
+h2{font-size:clamp(2rem,3.54vw,3rem);line-height:1.13;margin:.38em 0 .58em}
+h3{margin:1.6em 0 .36em;line-height:1.32;font-size:1.24rem;letter-spacing:-.015em}
+.intro,.lead{font-size:1.32rem;line-height:1.5;text-wrap:pretty}.period,.src,.note,figcaption,.up{color:var(--muted);font-size:.94rem;line-height:1.58}.cover .src{margin:.65em 0 0}.period{margin:1.6em 0 .15em}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--accent);font-size:.76rem;letter-spacing:.11em;font-weight:650;margin:0}
+.eyebrow span{padding-right:14px;border-right:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:3.3rem 0 2.8rem;border-top:2px solid var(--accent);border-bottom:1px solid var(--rule)}
+.routes a{font-size:1.04rem;line-height:1.55;font-weight:600;padding:1.15rem;border-right:1px solid var(--rule)}
+.routes a:hover{background:var(--wash);text-decoration:none}.routes a:last-child{border-right:none}
+.routes small{display:block;font-weight:500;color:var(--muted);margin:0 0 3px}.routes span{float:right}
+.prelude{display:grid;grid-template-columns:1fr 1.55fr;gap:5%;align-items:baseline;margin-bottom:32px}
+.deck{margin:0;font-size:clamp(1.48rem,2.1vw,1.9rem);line-height:1.32}
+.prelude .stats{margin:0;gap:1.35rem}.prelude .stats p{font-size:1rem;margin:0;border-top:none;padding:0;line-height:1.5}.stats b{font-size:clamp(2rem,3.2vw,2.9rem);letter-spacing:-.04em}
+.reader{display:grid;grid-template-columns:minmax(210px,254px) minmax(0,1fr);gap:clamp(46px,6.2vw,94px)}
+aside{min-width:0}#sadrzaj{position:sticky;top:80px;max-height:calc(100vh - 100px);padding:0 8px 18px 0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bacbda transparent;margin:20px 0;border:0}
+#sadrzaj summary{position:sticky;top:0;background:white;z-index:1;font-size:.96rem;padding:8px 0;border-bottom:1px solid var(--rule)}ol{columns:1;list-style:none;padding:0;margin:0}
+#sadrzaj .chapter,#sadrzaj .chapter:first-child{margin:1.2em 0 .55em;font-size:.95rem;font-weight:650;line-height:1.35;color:var(--ink)}
+#sadrzaj li{padding:0}#sadrzaj a{display:grid;grid-template-columns:1.85rem auto;font-size:.875rem;line-height:1.45;color:var(--muted);padding:6px 6px}
+#sadrzaj a span{color:var(--accent);font-size:.8rem;margin-top:1px}#sadrzaj a[aria-current]{background:var(--wash);color:var(--accent);font-weight:600;border-radius:4px}
+.copy{max-width:752px;min-width:0}.copy section{padding:3.3rem 0 2.5rem;scroll-margin-top:0}
+.copy .lead{margin-bottom:1.5em}.p{margin:.6em 0 1em;text-wrap:pretty}
+blockquote{background:var(--wash);border-left:3px solid #bb622c;font-size:1.52rem;line-height:1.4;padding:1.35rem 1.6rem;letter-spacing:-.019em}
+figure{margin:1.5rem 0 .65rem}figcaption{margin:.65rem 0}.copy details{border-block:1px solid var(--rule);font-size:.93rem;margin:1.15rem 0 1.75rem}
+th{background:var(--wash)}th,td{font-variant-numeric:tabular-nums;line-height:1.44;padding:.82em .78em}
+.more{margin:1.5rem 0 0;border:0;align-items:center;font-weight:600}.more .up{margin-left:auto;font-weight:400}
+footer{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:2.5rem auto 4rem}
+footer div{flex:1 1 50%;display:grid}footer div a{font:1.52rem/1.25 var(--s);margin-top:8px}
+@media(max-width:930px){
+ .reader{display:block}.copy,#sadrzaj{margin:auto;max-width:752px}#sadrzaj{position:static;max-height:none;overflow:visible;padding:20px 0;border-bottom:1px solid var(--rule)}
+ #sadrzaj summary{position:static;border:0;padding:3px 0}.prelude{display:block}.prelude .stats{margin:26px 0}.routes a{font-size:.95rem;padding:14px 10px}
+ .opening{grid-template-columns:1fr 23%;gap:6%}h1{font-size:clamp(2.5rem,5.7vw,3.5rem)}.intro,.lead{font-size:1.18rem}
+}
+@media(max-width:680px){
+ nav{gap:16px;min-height:56px;font-size:.9rem}.home span,.book{display:none}.opening{display:block}body{font-size:17px}
+ h1{font-size:clamp(2.3rem,9vw,3.3rem);line-height:1.075}h2{font-size:clamp(1.86rem,7.3vw,2.35rem)}
+ .routes{display:flex;margin:1.6rem 0;gap:0}.routes a{border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:64px auto 23px;align-items:center;padding:11px 0;font-size:1rem}.routes small{margin:0}
+ .prelude .stats p{display:grid;grid-template-columns:107px 1fr;align-items:center;font-size:.94rem}.stats b{font-size:1.72rem}
+ .cover{padding:35px 0 22px}.copy section{padding:2.35rem 0 1.75rem}
+ blockquote{margin:1.25rem 0;font-size:1.29rem;padding:1rem 1.1rem}.deck{font-size:1.45rem}.eyebrow{font-size:.7rem;letter-spacing:.075em}
+ .copy td{font-size:.95rem;padding:.5rem 0}.copy .lead{margin:1em 0}.note,.src,figcaption{font-size:.9rem}
+ .more{font-size:.94rem}.mobile .stats p{border-color:var(--accent)}.mobile .cloud span:nth-child(even){color:var(--accent)}
+}
+@media print{header,.book,aside,.skip{display:none}.reader,.opening{display:block}.copy{max-width:none}.copy section{padding:0}}
+h1,h2{text-wrap:balance}.copy .lead{max-width:62ch}.book:hover{outline:2px solid var(--accent)}
+@media(max-width:680px){h1{font-size:clamp(2rem,8.75vw,3rem)}header a{display:flex;align-items:center;min-height:42px}.home{padding-right:3px}.routes a{min-height:46px}.copy .more a{padding:.35rem 0}.eyebrow{letter-spacing:.055em}.copy summary{padding:12px 0}}
+@media(max-width:355px){nav{gap:12px;padding-inline:14px}.download{padding:.35rem .7rem}.eyebrow{font-size:.65rem;gap:8px}.eyebrow span{padding-right:9px}}
+@media(min-width:931px){.cover .opening h1{max-width:18ch}.edition02 .cover .opening h1{max-width:16ch}}
+#journey:not([hidden]){position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:52px auto minmax(0,1fr);align-items:center;gap:14px;max-width:980px;margin:auto;padding:7px 18px calc(7px + env(safe-area-inset-bottom));background:white;box-shadow:0 -4px 20px #10283f0d;border-top:2px solid var(--accent);font-size:.92rem;line-height:1.28}
+#journey a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}#journey [hidden]{display:none}#previousPage{justify-content:center;font-size:1.35rem;background:var(--wash);border-radius:4px}#nextPage{justify-content:end;text-align:right}#journey #complete{font-size:.82rem;min-height:26px;text-decoration:underline}#journey a:hover{text-decoration:underline}
+.credits{max-width:1110px;margin:0 auto 110px;padding:0 20px;font-size:.92rem;color:var(--muted)}
+html{scroll-padding-bottom:104px}body[data-route="1"] .quick{display:none}
+@media(max-width:680px){#journey:not([hidden]){padding-inline:10px;font-size:.82rem;gap:9px;grid-template-columns:40px 32% minmax(0,1fr)}#journey #complete{font-size:.77rem}#journey a{overflow-wrap:anywhere}#nextPage{padding-right:3px}#journey div{line-height:1.28}.copy .more{font-size:.9rem}.copy summary{font-weight:600}#sadrzaj a{padding:10px 0}}
+@media print{#journey{display:none!important}.copy section[hidden]{display:block}}
+
+main,nav,footer{max-width:855px}h1{font-size:clamp(2.2rem,6vw,4rem);max-width:22ch}
+section{padding:1.55rem 0}textarea{display:block;width:100%;margin:.65rem 0;padding:.85rem;font:inherit;line-height:1.4;border:1px solid #9aafba;border-radius:4px;resize:vertical}
+label{font:1.46rem/1.3 Georgia,serif}details{margin:0}summary{font-size:.96rem}progress{width:100%;accent-color:var(--accent)}button{font:inherit;padding:.45em 1em;color:white;background:var(--accent);border:none;cursor:pointer;border-radius:4px}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2em 0}footer{margin-bottom:3rem}
+@media print{section{break-before:auto}form,button,.note,.intro,.src,footer,details,progress,#status{display:none}h1{font-size:22pt}output{font-size:13pt}}
+</style></head>
+<body class="edition02"><header><nav><a class="home" href="../hr.html#reports">← Izvještaji</a><a href="kako-se-govori-o-javnom-novcu.html#stranica-19">Obroci</a><a class="download" href="pet-pitanja.pdf" download>PDF ↓</a></nav></header>
+<main><section><p class="eyebrow">Croatian Fiscal Media · Vodič za čitatelje</p>
+<h1>Pet pitanja uz vijest o javnom novcu</h1><p class="intro">Odaberite vijest i zapišite odgovore. Zamislite da u listopadu 2025. pročitate najavu o tri milijuna eura za prehranu srednjoškolaca. Ovako biste mogli provjeriti što iz te vijesti zaista slijedi.</p>
+<p class="note">Bilješke ostaju samo na otvorenoj stranici. Za spremanje odaberite ispis u PDF. Bez osobnih podataka i preslika članaka.</p>
+<progress max="5" value="0" aria-label="Odgovorena pitanja"></progress><span id="status" aria-live="polite"></span></section>
+<form autocomplete="off"><section><label for="q1">1. Tko predlaže, a tko odlučuje?</label>
+<textarea id="q1" rows="2" placeholder="Predlagatelj i tijelo koje odlučuje"></textarea>
+<details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>Zastupnica Marija Selak Raspudić predložila je izmjenu. O prijedlogu odlučuje Sabor. U drugoj vijesti potražite ime predlagatelja i tijelo koje ima zadnju riječ.</p></details></section><section><label for="q2">2. Koliko, za koje razdoblje i u odnosu na što?</label>
+<textarea id="q2" rows="2" placeholder="Iznos, razdoblje i usporedba"></textarea>
+<details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>Riječ je o tri milijuna eura više za srednjoškolsko obrazovanje u izmjenama proračuna za 2025. Iznos po učeniku iz toga se ne može izračunati.</p></details></section><section><label for="q3">3. Tko bi imao koristi i pod kojim uvjetima?</label>
+<textarea id="q3" rows="2" placeholder="Korisnici i uvjeti"></textarea>
+<details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>Prijedlog je namijenjen srednjoškolcima. Za stvarnu dostupnost obroka treba provjeriti imaju li škole dovoljno osoblja, kuhinje i blagovaonice.</p></details></section><section><label for="q4">4. Odakle bi došao novac?</label>
+<textarea id="q4" rows="2" placeholder="Izvor financiranja"></textarea>
+<details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>U tablici amandmana vidi se i smanjenje od tri milijuna eura za razvoj civilnog društva i suradnju. Ukupni rashodi ostali bi isti.</p></details></section><section><label for="q5">5. Dokle se stiglo?</label>
+<textarea id="q5" rows="2" placeholder="Prijedlog, odluka ili provedba"></textarea>
+<details><summary>Kako provjeriti na primjeru školskih obroka?</summary><p>Sabor je 24. listopada 2025. prihvatio izmjene proračuna. Ovaj amandman nije prošao. Tko bi pročitao samo vijest o prihvaćenom rebalansu, mogao bi to previdjeti.</p></details></section></form>
+<h2>Što možete zaključiti?</h2>
+<details><summary>Zaključak za školske obroke</summary><blockquote>Sažetak u jednoj rečenici
+Zastupnica je predložila preusmjeravanje tri milijuna eura za školske obroke, a Sabor taj prijedlog nije prihvatio.</blockquote><p class="src">Izvor · Hrvatski sabor, <a href="https://www.sabor.hr/sites/default/files/uploads/sabor/2025-10-13/133602/AMANDMAN__Marija_Selak_Raspudic_REBALANS_PRORACUN_2025_1.pdf">amandman br. 22</a> na izmjene proračuna za 2025., <a href="https://edoc.sabor.hr/Views/FonogramView.aspx?tdrid=2017224">rasprava o rebalansu</a> i <a href="https://edoc.sabor.hr/DocumentView.aspx?sjedid=1002199#page=75">zapisnik o glasovanju</a>. Croatian Fiscal Media, treće izdanje.</p></details>
+<output id="result"></output><button type="button" id="print">Ispišite svoje odgovore</button>
+</main><footer><a href="kako-se-govori-o-javnom-novcu.html">Kako se govori o javnom novcu? →</a><a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Prijavite ispravak</a></footer>
+<script>(() => {
+  // Rebuild only a local tracker address. Never accept a destination URL.
+  const qs=new URLSearchParams(location.search);
+  const known=['from','month','media','measure','compare','span','volume','fixed','card','mode','year','season'];
+  for(const key of [...qs.keys()])if(!known.includes(key))qs.delete(key);
+  const home=document.querySelector('a.home');
+  if(qs.has('from')){
+    const en=qs.get('from')==='en';
+    const params=new URLSearchParams(qs);
+    params.delete('from');
+    home.href='../'+(en?'index':'hr')+'.html'+(params.size?'?'+params:'')+'#tracker';
+    home.textContent=en?'← Tracker':'← Pokazatelji';
+    if(en)home.lang='en';
+    document.querySelectorAll('a[href*=".html"]:not([download])').forEach(a=>{
+      if(!a.getAttribute('href').includes('/'))a.search=qs.toString();
+    });
+  }
+  const contents=document.getElementById('sadrzaj');
+  if(!contents)return;
+  const meter=document.getElementById('progress');
+  const links=Array.from(contents.querySelectorAll('a'));
+  const all=links.map(a=>document.getElementById(a.hash.slice(1)));
+  const fast=document.querySelector('.copy').dataset.fast.split(',').map(i=>all[i-2]);
+  const narrow=matchMedia('(max-width: 930px)');
+  const bar=document.getElementById('journey');
+  const step=document.getElementById('routeLabel');
+  const prev=document.getElementById('previousPage');
+  const next=document.getElementById('nextPage');
+  const full=document.getElementById('complete');
+  let locked=false,active=null,route=2,pages=all;
+  function paint(){
+    const boundary=Math.min(180,innerHeight*.28);
+    let i=pages.findLastIndex(p=>p.getBoundingClientRect().top<=boundary);
+    const page=pages[i];
+    bar.hidden=!page||page.getBoundingClientRect().bottom<0;
+    const rect=page?.getBoundingClientRect();
+    const progress=page?(i+Math.min(1,Math.max(0,(boundary-rect.top)/rect.height)))/pages.length:0;
+    meter.style.transform='scaleX('+progress+')';
+    if(page!==active){
+      links[all.indexOf(active)]?.removeAttribute('aria-current');
+      const el=links[all.indexOf(page)];
+      el?.setAttribute('aria-current','location');
+      if(el && !narrow.matches && contents.open){
+        const box=el.getBoundingClientRect(), c=contents.getBoundingClientRect();
+        if(box.top<c.top+42 || box.bottom>c.bottom-22)contents.scrollTop+=box.top-c.top-c.height/2;
+      }
+      active=page;
+      if(page){
+        const title=p=>p.querySelector('.eyebrow').lastChild.textContent.trim();
+        step.textContent=route===2?'Stranica '+(i+2)+' od '+(pages.length+1):['Sažetak','Odabrani grafikoni'][route]+' · '+(i+1)+' od '+pages.length;
+        full.hidden=route===2;
+        full.href='#'+page.id;
+        prev.href=i?'#'+pages[i-1].id:'#vrh';
+        prev.setAttribute('aria-label',i?'Prethodno · '+title(pages[i-1]):'Na početak');
+        next.href=pages[i+1]?'#'+pages[i+1].id:'#vrh';
+        next.textContent=pages[i+1]?'Sljedeće · '+title(pages[i+1])+' →':'Na početak ↑';
+      }
+    }
+    locked=false;
+  }
+  function queue(){if(!locked){locked=true;requestAnimationFrame(paint)}}
+  function choose(n){
+    route=n;
+    pages=[[all[0]],fast,all][n];
+    all.forEach(p=>p.hidden=!pages.includes(p));
+    document.body.dataset.route=n;
+    active=null;
+    links.forEach(a=>a.removeAttribute('aria-current'));
+    queue();
+  }
+  document.querySelectorAll('.routes a').forEach((a,i)=>a.addEventListener('click',()=>choose(i)));
+  full.onclick=event=>{
+    event.preventDefault();
+    const target=active;
+    choose(2);
+    if(target){location.hash=target.id;target.scrollIntoView();}
+  };
+  document.querySelectorAll('.quick').forEach(a=>a.addEventListener('click',()=>choose(a.hash==='#stranica-2'?0:1)));
+  links.forEach(a=>a.addEventListener('click',()=>choose(2)));
+  addEventListener('hashchange',()=>{
+    const page=document.getElementById(location.hash.slice(1));
+    if(page?.hidden||page?.id==='vrh'||!location.hash){
+      choose(2);
+      page?.scrollIntoView();
+    }
+    queue();
+  });
+  document.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);window.addEventListener('load',queue);
+  document.addEventListener('toggle',queue,true);
+  document.querySelectorAll('[href="#sadrzaj"]').forEach(a=>a.addEventListener('click',()=>{contents.open=true}));
+  contents.addEventListener('toggle',()=>{if(contents.open&&!narrow.matches)queue()});
+  if(narrow.matches && location.hash!=='#sadrzaj')contents.open=false;
+  // Condense longer tables on phones, retaining complete headers in each row.
+  document.querySelectorAll('.copy .sc > table').forEach(table=>{
+    if(table.closest('details,.city-tool')||table.rows.length<5)return;
+    const wrap=document.createElement('details'), summary=document.createElement('summary');
+    summary.textContent='Usporedite podatke · '+table.tHead.rows[0].cells[0].textContent.toLowerCase()+' ('+(table.rows.length-1)+')';
+    const box=table.parentElement;
+    box.before(wrap);wrap.append(summary,box);
+    const small=matchMedia('(max-width:680px)');
+    wrap.open=!small.matches;
+    small.addEventListener('change',()=>wrap.open=!small.matches);
+  });
+  choose(2);
+  if(location.hash.startsWith('#stranica-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+})();
+</script>
+<script>
+const inputs=[...document.querySelectorAll('textarea')];
+function update(){
+ const count=inputs.filter(t=>t.value.trim()).length;
+ document.querySelector('progress').value=count;
+ document.getElementById('status').textContent='Odgovoreno · '+count+' od 5';
+ document.getElementById('result').textContent=inputs.map(t=>t.labels[0].textContent+'\n'+(t.value.trim()||'Još treba provjeriti.')).join('\n\n');
+}
+document.querySelector('form').oninput=update;
+document.getElementById('print').onclick=()=>window.print();
+update();
+</script></body></html>
