@@ -423,9 +423,15 @@ function coverageChart(){
     const h=max?100*v/max:0;
     s+='<rect x="'+((i-start)*w)+'" y="'+(131-h)+'" height="'+h+'" width="'+.82*w+'" fill="'+(i===ix?'#1554cb':i===ix-lag?'#a54c19':'#a4bfda')+'"><title>'+label(i)+' · '+N(v)+'</title></rect>';
  }
-  const top=max?tr('Peak','Vrh')+' · '+label(peak,true)+' · '+N(max):tr('No available totals','Nema dostupnih ukupnih brojeva');
-  $('#volumeNote').textContent+=' · '+top;
- svg.innerHTML=s+'<text x="0" y="17">'+top+'</text><text x="0" y="150">'+label(start,true)+'</text><text x="'+width+'" y="150" text-anchor="end">'+label(stop,true)+'</text>';
+ const top=max?tr('Peak','Vrh')+' · '+label(peak,true)+' · '+N(max):tr('No available totals','Nema dostupnih ukupnih brojeva');
+ const peakLabel=document.createElement('strong');
+ peakLabel.textContent=top;
+ $('#volumeNote').append(document.createElement('br'),peakLabel);
+ if(max){
+   const x=(peak-start+.41)*w;
+   s+='<path d="M'+x+' 27 l-4 -7 h8z" fill="#087775"/>';
+ }
+ svg.innerHTML=s+'<text x="0" y="150">'+label(start,true)+'</text><text x="'+width+'" y="150" text-anchor="end">'+label(stop,true)+'</text>';
  svg.setAttribute('height',156);
  svg.onclick=e=>selectMonth(start+Math.min(stop-start,Math.max(0,Math.floor((e.clientX-svg.getBoundingClientRect().left)/w))),false);
 }
