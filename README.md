@@ -1,14 +1,31 @@
 # Public money in Croatian media
 
-**[Open the tracker](index.html)** · **[Javni novac u hrvatskim medijima](hr.html)**
+**[Open the overview](index.html)** · **[Javni novac u hrvatskim medijima](hr.html)** · [Data explorer](explorer.html) · [Podaci](explorer-hr.html)
 
 How often do public finances appear in Croatian media? Which topics lead? Which institutions get mentioned? Compare the monthly figures, explore longer-term patterns and follow budget proposals from cabinet to Parliament.
 
-The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](index.html#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
+The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](explorer.html#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
+
+## How the site is organised
+
+Release 9 turns the former single page into a short overview with four deeper layers.
+
+| Page | English | Hrvatski | What it holds |
+| --- | --- | --- | --- |
+| Overview | [index.html](index.html) | [hr.html](hr.html) | Five questions on attention, topics, media landscape, institutional voices and information quality. One finding, one chart and one link each |
+| Reports | [reports.html](reports.html) | [reports-hr.html](reports-hr.html) | Two Croatian reports with English summaries and the reader guide |
+| Research | [research.html](research.html) | [research-hr.html](research-hr.html) | Four working papers read as a sequence. Visibility, substance, fidelity and accountability |
+| Laboratory | [laboratory.html](laboratory.html) | [laboratory-hr.html](laboratory-hr.html) | Five methodological pillars, possible users of the method, the library and ways to work with us |
+| Data explorer | [explorer.html](explorer.html) | [explorer-hr.html](explorer-hr.html) | Monthly tracker, 14 platforms, seasonal and outlet patterns, fiscal institutions and the budget calendar |
+| Library | [library.html](library.html) | [library-hr.html](library-hr.html) | 75 annotated sources in nine topics |
+
+Addresses of the former single page still work. A small script on the two overview pages sends an old section anchor or tracker setting to the page that now holds it. It only uses the page names and settings listed in the script.
+
+The overview draws every figure from the published aggregates. The institution ranking pools 59 months of the monthly file. Monthly counts for fiscal oversight and audit under ten are withheld in 19 months, so that share is shown as approximate. The information chain uses a separate sample at each step. It illustrates the path of one claim and gives no retention rate.
 
 ## Croatian Media Observatory
 
-[About and collaboration](index.html#about) · [O opservatoriju i suradnji](hr.html#about) · [Fiscal institutions](index.html#institutions) · [Fiskalne institucije](hr.html#institutions) · [Search 75 sources](library.html) · [Pretražite 75 izvora](library-hr.html)
+[About and collaboration](laboratory.html#about) · [O opservatoriju i suradnji](laboratory-hr.html#about) · [Fiscal institutions](explorer.html#institutions) · [Fiskalne institucije](explorer-hr.html#institutions) · [Search 75 sources](library.html) · [Pretražite 75 izvora](library-hr.html)
 
 The Croatian Media Observatory compares public decisions and their coverage. Croatian Fiscal Media is the Observatory’s independent study of public money. The library includes two explanatory sentences per entry, nine topic filters and links to the original sources. Publisher access varies.
 
@@ -16,13 +33,13 @@ The institutional comparison keeps the existing combined monthly indicator intac
 
 ## Where to start
 
-In November 2026, 14,703 of the 125,244 items on the selected sites mentioned public money. This was the highest share in 59 months. The [headline comparison](index.html#comparison) puts two percentages and one count side by side. Choose a row to change the measure in the chart. The opening always shows the latest complete month in this edition.
+In November 2026, 14,703 of the 125,244 items on the selected sites mentioned public money. This was the highest share in 59 months. The [headline comparison](explorer.html#comparison) puts two percentages and one count side by side. Choose a row to change the measure in the chart. The tracker always opens on the latest complete month in this edition.
 
-The [overview](index.html#overview) and [Croatian introduction](hr.html#overview) contrast 549,460 of 6,102,920 eligible items on 100 selected news sites in 2022–25 with 2,613,710 of 112,103,239 records across 14 platforms from 1 January 2021 through 12 December 2026. The average of 376 per day uses all 1,461 days in the four years. In 2025 regional sites accounted for 72,443 of 134,167 items mentioning public money, and 653,513 of 1,465,819 eligible items.
+The [platform section](explorer.html#overview) and its [Croatian version](explorer-hr.html#overview) contrast 549,460 of 6,102,920 eligible items on 100 selected news sites in 2022–25 with 2,613,710 of 112,103,239 records across 14 platforms from 1 January 2021 through 12 December 2026. The average of 376 per day uses all 1,461 days in the four years. In 2025 regional sites accounted for 72,443 of 134,167 items mentioning public money, and 653,513 of 1,465,819 eligible items.
 
-The [platform comparison](index.html#first-media) starts with January through November of each year from 2022 to 2026. Each rate divides the sum of fiscal items by the sum of all recorded items for that source over the same eleven months. The selected sites had 121,100 matches in 1,341,889 items in 2025 (9.02%) and 135,521 in 1,405,426 in 2026 (9.64%). [Show counts and active days](index.html?days=1#first-media) to see the bases. A dagger marks missing days. An entirely absent series has a dash. An incomplete or suppressed monthly series has an asterisk. There is no combined monthly estimate across all platforms.
+The [platform comparison](explorer.html#first-media) starts with January through November of each year from 2022 to 2026. Each rate divides the sum of fiscal items by the sum of all recorded items for that source over the same eleven months. The selected sites had 121,100 matches in 1,341,889 items in 2025 (9.02%) and 135,521 in 1,405,426 in 2026 (9.64%). [Show counts and active days](explorer.html?days=1#first-media) to see the bases. A dagger marks missing days. An entirely absent series has a dash. An incomplete or suppressed monthly series has an asterisk. There is no combined monthly estimate across all platforms.
 
-The [calendar-year view](index.html?period=annual#first-media) keeps the published percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
+The [calendar-year view](explorer.html?period=annual#first-media) keeps the published percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
 
 ## Working papers
 
@@ -40,7 +57,7 @@ Both January papers use automated text measures. The papers explain the role of 
 
 Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 1
 
-[Read the paper · PDF, 26 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](hr.html#who-set-my-tax)
+[Read the paper · PDF, 26 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](research-hr.html#who-set-my-tax)
 
 How do Croatian news sites explain who sets the local property tax rate? An automated search found council and decision terms close together in 276 of 964 regional items (28.6%) and 43 of 643 national items (6.7%) mentioning property tax in 2025. Whether the articles correctly attributed responsibility remains an open question.
 
@@ -48,13 +65,13 @@ How do Croatian news sites explain who sets the local property tax rate? An auto
 
 Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 2
 
-[Read the paper · PDF, 24 pages](downloads/from-budget-to-headline.pdf) · [BibTeX](papers/from-budget-to-headline.bib) · [Research section in Croatian](hr.html#from-budget-to-headline)
+[Read the paper · PDF, 24 pages](downloads/from-budget-to-headline.pdf) · [BibTeX](papers/from-budget-to-headline.bib) · [Research section in Croatian](research-hr.html#from-budget-to-headline)
 
 The paper extends the second study. Among 481 matched articles, 6.24% of headlines repeat a corresponding figure. For passages of the same length, the rate is 5.82% at the start of the body and 3.17% across all possible starts. The text comparisons are automated.
 
 ## Croatian reports
 
-The English summaries cover [media coverage](index.html#summary-coverage) and [language and figures](index.html#summary-language). Each has a Croatian counterpart on the tracker. The [reader section](hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
+The English summaries cover [media coverage](reports.html#summary-coverage) and [language and figures](reports.html#summary-language). Each has a Croatian counterpart on the Croatian reports page. The [reader section](reports-hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
 
 | Report | Read online | Download |
 | --- | --- | --- |
@@ -76,17 +93,17 @@ The map uses [Eurostat GISCO boundaries](https://ec.europa.eu/eurostat/web/gisco
 ## Explore the data
 
 - Choose a month and a sample. Select any figure, topic or institution to view its history. Set the comparison to the preceding month or the same month a year earlier.
-- The URL records your selection and the language link carries it across. For example, [open the full series for taxes on television](index.html?media=tv&measure=t_tax&span=0).
+- The URL records your selection and the language link carries it across. For example, [open the full series for taxes on television](explorer.html?media=tv&measure=t_tax&span=0).
 - Download a selected series as CSV or use **Download aggregate data** at the bottom of the page for JSON. The CSV covers every month, even when the visible chart shows a shorter period.
-- The [findings](index.html#findings) and [research](index.html#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
+- The [findings](explorer.html#findings) and [research](research.html#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
 
 ## Reading the chart
 
-Shading flags dates without observations, a return after a gap, changes of at least a factor of 1.5 in either direction between successive monthly totals, and documented changes in coverage. More output and more monitoring can look alike. [Television, November 2025](index.html?media=tv&month=2025-11&volume=1&span=0#trend) illustrates the difference. The total rose from 1,082 in September to 18,140 in December, while fiscal items rose from 747 to 1,940. The dashed line marks the median available month in view. Budget markers give dates only.
+Shading flags dates without observations, a return after a gap, changes of at least a factor of 1.5 in either direction between successive monthly totals, and documented changes in coverage. More output and more monitoring can look alike. [Television, November 2025](explorer.html?media=tv&month=2025-11&volume=1&span=0#trend) illustrates the difference. The total rose from 1,082 in September to 18,140 in December, while fiscal items rose from 747 to 1,940. The dashed line marks the median available month in view. Budget markers give dates only.
 
 The short explanation compares counts and denominators before rounding. It skips missing comparisons and highlights opposite movements in counts and shares. [The November headline example](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-19) shows how a larger number of first matches in headlines became a smaller share of comparable articles.
 
-The separate [fixed-site check](index.html?fixed=1#consistent) uses every page on the registered domains of the 100 selected site families. It repeats the same calculation on the 53 with at least 100 pages every month for 59 months. Both groups are measured before title and path filters because the monthly family totals include non-editorial pages. Each page carries equal weight. The highest share is in November 2026 in both groups. The [additional aggregate file](data/roster.js) only contains pooled counts. The original monthly file is unchanged.
+The separate [fixed-site check](explorer.html?fixed=1#consistent) uses every page on the registered domains of the 100 selected site families. It repeats the same calculation on the 53 with at least 100 pages every month for 59 months. Both groups are measured before title and path filters because the monthly family totals include non-editorial pages. Each page carries equal weight. The highest share is in November 2026 in both groups. The [additional aggregate file](data/roster.js) only contains pooled counts. The original monthly file is unchanged.
 
 ## Measures and scope
 
@@ -112,10 +129,10 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Website release 8 · 1 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 9 · 1 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 
-Open `index.html` or `hr.html` directly, or serve this directory as a static site. Both pages use the same local scripts and styles. No installation, analytics, scheduled collection or backend is required. GitHub Pages serves the root of `main`.
+Open `index.html` or `hr.html` directly, or serve this directory as a static site. All pages use the same local scripts and styles. No installation, analytics, scheduled collection or backend is required. GitHub Pages serves the root of `main`.
 
 [The data file](data/release.js) contains the JSON object wrapped in a JavaScript assignment so the site also works offline. Run `python -B tests/check.py` and `python -B tests/reports.py` from the repository root to verify the published snapshot. For a new edition, review the aggregate release and suppression across editions, update the data, dates, findings and checks together, and test both languages before publishing.

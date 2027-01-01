@@ -1,6 +1,7 @@
-"""Offline publication checks for both tracker pages and the Croatian reports."""
+"""Offline publication checks for the ten site pages and the Croatian reports."""
 from html import unescape
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -12,7 +13,11 @@ REPORTS = {
     "kako-se-govori-o-javnom-novcu": 26,
 }
 GUIDE = "pet-pitanja.pdf"
-TRACKERS = ("index.html", "hr.html")
+# English and Croatian file for each page of release 9. The two overview pages forward old anchors.
+PAGES = {"overview": ("index.html", "hr.html"), "reports": ("reports.html", "reports-hr.html"),
+         "research": ("research.html", "research-hr.html"), "laboratory": ("laboratory.html", "laboratory-hr.html"),
+         "explorer": ("explorer.html", "explorer-hr.html")}
+ROUTES = json.loads(re.search(r"var routes=(\{[^}]*\});", (ROOT / "index.html").read_text(encoding="utf-8"))[1])
 SITE = "/Fiscal_communiqu-/"
 SOURCES = {"vlada.gov.hr", "edoc.sabor.hr", "www.sabor.hr", "narodne-novine.nn.hr", "pfp.hr",
            "www.mirovinsko.hr","podaci.dzs.hr","www.grad-zadar.hr","mfin.gov.hr", "github.com", "lusiki.github.io"}
@@ -113,8 +118,12 @@ def inspect_link(parent, href, navigation, pages):
     check(target.is_relative_to(ROOT) and target.is_file(), f"{parent.name}: missing or out-of-site target {target.name}")
     check(target.name in {p.name for p in target.parent.iterdir()}, f"{parent.name}: incorrect filename case")
     if link.fragment and target.suffix == ".html":
-        check(target in pages and unquote(link.fragment) in pages[target].ids,
-              f"{parent.name}: unresolved anchor in {target.name}")
+        anchor = unquote(link.fragment)
+        if target.parent == ROOT and target.name in PAGES["overview"] and anchor in ROUTES:
+            # The overview page sends this former section to the page that holds it now.
+            target = ROOT / PAGES[ROUTES[anchor]][PAGES["overview"].index(target.name)]
+        check(target in pages and anchor in pages[target].ids,
+              f"{parent.name}: unresolved anchor {anchor} in {target.name}")
     if target.suffix in (".css", ".js", ".svg"):
         check_asset(target, pages)
 
@@ -153,7 +162,8 @@ def main():
     required = {"downloads/" + slug + ext for slug in REPORTS for ext in (".html", ".pdf")}
     required.update(["downloads/" + GUIDE,"downloads/pet-pitanja.html"])
     pages = {}
-    for path in [*(ROOT / name for name in TRACKERS), *sorted(report_pages),downloads / "pet-pitanja.html"]:
+    site = [ROOT / name for pair in PAGES.values() for name in pair]
+    for path in [*site, *sorted(report_pages),downloads / "pet-pitanja.html"]:
         check(path.is_file(), f"Missing page {path.name}")
         source = path.read_text(encoding="utf-8-sig")
         check(not PRIVATE.search(unquote(unescape(source))), f"{path.name}: possible local path")
@@ -169,11 +179,14 @@ def main():
             check(needed <= page.anchors, f"{path.name}: missing links {sorted(needed-page.anchors)}")
         elif path.name=="pet-pitanja.html":
             check({"q1","q2","q3","q4","q5","result"} <= page.ids, "Incomplete reader guide")
-        else:
+        elif path.name in PAGES["reports"]:
             check("reports" in page.ids, f"{path.name}: missing #reports")
-            check(required <= page.menu, f"{path.name}: missing links in #reports {sorted(required-page.menu)}")
-    # Include the target IDs on the new reading lists and abstract pages,
-    # while keeping the original publisher allowlist for tracker and report links.
+            menu = {urlsplit(href).path for href in page.menu}
+            check(required <= menu, f"{path.name}: missing links in #reports {sorted(required-menu)}")
+        else:
+            check("reports" not in page.ids or path.name not in PAGES["overview"], f"{path.name}: the overview must forward #reports")
+    # Include the target IDs on the reading lists and abstract pages,
+    # while keeping the original publisher allowlist for site and report links.
     tracker_and_reports = list(pages.items())
     for path in [ROOT/'library.html', ROOT/'library-hr.html', *sorted((ROOT/'papers').glob('*.html'))]:
         target = Page(path)
@@ -186,7 +199,7 @@ def main():
     for slug in REPORTS:
         check_pdf(downloads / (slug + ".pdf"), 50_000)
     check_pdf(downloads / GUIDE, 10_000)
-    print("PASS | bilingual report links, contents, local resources and three PDF downloads")
+    print("PASS | ten site pages, bilingual report links, contents, local resources and three PDF downloads")
 
 
 if __name__ == "__main__":

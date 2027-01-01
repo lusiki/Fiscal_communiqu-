@@ -58,6 +58,7 @@ function drawLead(){
  const pairs=values.map((v,i)=>[8+i*32,78-68*(v-lo)/(hi-lo||1)]);
  const path=pairs.map(([x,y])=>x+','+y.toFixed(2)).join(' ');
  const svg=$('#spark svg');
+ if(!svg)return;
  svg.innerHTML='<polygon points="8,87 '+path+' 392,87" fill="#edf4ff"/>'+
    '<polyline points="'+path+'" stroke="#1554cb" stroke-width="2.6" stroke-linejoin="round" fill="none"/>'+
    pairs.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===12?5:3)+'" stroke="#1554cb" stroke-width="2" fill="'+(i===0||i===12?'#1554cb':'white')+'"><title>'+label(end-12+i)+' · '+pct(values[i])+'</title></circle>').join('');
@@ -65,7 +66,8 @@ function drawLead(){
 }
 function setupExtras(){
  drawLead();
- $('a[href="#comparison"]').hidden=false;
+ const headline=$('a[href="#comparison"]');
+ if(headline)headline.hidden=false;
  for(const link of $$('[data-latest]'))link.addEventListener('click',()=>{
    ch='panel';lag=12;metric='share';span=24;
    selectMonth(end);
@@ -179,7 +181,7 @@ function updateAddress(){
  if(seasonMonth!==7)params.set('season',seasonMonth+1);
  reportLinks(params);
  const q=params.size?'?'+params:'';
- $('#language').setAttribute('href',tr('hr.html','index.html')+q+location.hash);
+ $('#language').setAttribute('href',tr('explorer-hr.html','explorer.html')+q+location.hash);
  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+q+location.hash);
 }
 function focusTrend(){
@@ -505,7 +507,8 @@ function reportLinks(params){
  }
 }
 function navState(){
- const nav=$$('.mainnav a');
+ const nav=$$('.toolnav a').filter(a=>$(a.hash));
+ if(!nav.length)return;
  const edge=$('header.wrap').getBoundingClientRect().bottom+48;
  const current=nav.filter(a=>{
   const section=$(a.hash);
