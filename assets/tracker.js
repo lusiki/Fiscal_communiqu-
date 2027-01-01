@@ -59,9 +59,9 @@ function drawLead(){
  const path=pairs.map(([x,y])=>x+','+y.toFixed(2)).join(' ');
  const svg=$('#spark svg');
  if(!svg)return;
- svg.innerHTML='<polygon points="8,87 '+path+' 392,87" fill="#edf4ff"/>'+
-   '<polyline points="'+path+'" stroke="#1554cb" stroke-width="2.6" stroke-linejoin="round" fill="none"/>'+
-   pairs.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===12?5:3)+'" stroke="#1554cb" stroke-width="2" fill="'+(i===0||i===12?'#1554cb':'white')+'"><title>'+label(end-12+i)+' · '+pct(values[i])+'</title></circle>').join('');
+ svg.innerHTML='<polygon points="8,87 '+path+' 392,87" fill="#f2f2f2"/>'+
+   '<polyline points="'+path+'" stroke="#0a0a0a" stroke-width="2.6" stroke-linejoin="round" fill="none"/>'+
+   pairs.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===12?5:3)+'" stroke="#0a0a0a" stroke-width="2" fill="'+(i===0||i===12?'#0a0a0a':'white')+'"><title>'+label(end-12+i)+' · '+pct(values[i])+'</title></circle>').join('');
  $('#spark').hidden=false;
 }
 function setupExtras(){
@@ -484,7 +484,7 @@ function coverageChart(){
     const v=row(i)?.base;
     if(!Number.isFinite(v))continue;
     const h=max?100*v/max:0;
-    s+='<rect x="'+((i-start)*w)+'" y="'+(131-h)+'" height="'+h+'" width="'+.82*w+'" fill="'+(i===ix?'#1554cb':i===ix-lag?'#a54c19':'#a4bfda')+'"><title>'+label(i)+' · '+N(v)+'</title></rect>';
+    s+='<rect x="'+((i-start)*w)+'" y="'+(131-h)+'" height="'+h+'" width="'+.82*w+'" fill="'+(i===ix?'#c92a14':i===ix-lag?'#8a8a8a':'#cfcfcf')+'"><title>'+label(i)+' · '+N(v)+'</title></rect>';
  }
  const top=max?tr('Peak','Vrh')+' · '+label(peak,true)+' · '+N(max):tr('No available totals','Nema dostupnih ukupnih brojeva');
  const peakLabel=document.createElement('strong');
@@ -492,7 +492,7 @@ function coverageChart(){
  $('#volumeNote').append(document.createElement('br'),peakLabel);
  if(max){
    const x=(peak-start+.41)*w;
-   s+='<path d="M'+x+' 27 l-4 -7 h8z" fill="#087775"/>';
+   s+='<path d="M'+x+' 27 l-4 -7 h8z" fill="#0a0a0a"/>';
  }
  svg.innerHTML=s+'<text x="0" y="150">'+label(start,true)+'</text><text x="'+width+'" y="150" text-anchor="end">'+label(stop,true)+'</text>';
  svg.setAttribute('height',156);
@@ -560,20 +560,20 @@ function chart(){
    const issues=warningsAt(i);
    if(issues.length){
      shaded=true;
-     s+='<rect class="break" x="'+(x(i)-(i===start?0:dx/2))+'" width="'+(i===start||i===stop?dx/2:dx)+'" y="'+top+'" height="'+(bottom-top)+'" fill="#ffead2"><title>'+E(label(i)+' · '+issues.join(' '))+'</title></rect>';
+     s+='<rect class="break" x="'+(x(i)-(i===start?0:dx/2))+'" width="'+(i===start||i===stop?dx/2:dx)+'" y="'+top+'" height="'+(bottom-top)+'" fill="#ececec"><title>'+E(label(i)+' · '+issues.join(' '))+'</title></rect>';
    }
    if(data.events.some(e=>e.date.startsWith(months[i]))){
      events=true;
-     s+='<path d="M'+x(i)+' '+(bottom+2)+' l-4 7 h8z" fill="#087775"/>';
+     s+='<path d="M'+x(i)+' '+(bottom+2)+' l-4 7 h8z" fill="#0a0a0a"/>';
    }
  }
  for(let n=0;n<=4;n++){
   const t=n*step,v=y(t);
   const str=metric==='count'?N(t):String(+t.toFixed(3)).replace('.',tr('.',','))+'%';
-  s+=line(left,v,right,v,'#cfdae5','3 3')+txt(left-7,v+4,str);
+  s+=line(left,v,right,v,'#e0e0e0','3 3')+txt(left-7,v+4,str);
  }
  if(span===0){
-   for(let i=0;i<=end;i+=12)s+=line(x(i),top,x(i),bottom,'#acbac7')+txt(x(i),H-17,months[i].slice(0,4),'middle');
+   for(let i=0;i<=end;i+=12)s+=line(x(i),top,x(i),bottom,'#bdbdbd')+txt(x(i),H-17,months[i].slice(0,4),'middle');
  }else{
    const ticks=width<350?2:small?3:width<820?5:7;
    for(let j=0;j<ticks;j++){
@@ -585,13 +585,13 @@ function chart(){
  let context='';
  if(values.length){
    const k=values.length>>1,med=(values[k]+values[(values.length-1)>>1])/2;
-   s+=line(left,y(med),right,y(med),'#596b7d','6 4');
+   s+=line(left,y(med),right,y(med),'#8a8a8a','6 4');
    const peak=a.findIndex((v,i)=>i>=start&&v?.v===values.at(-1)),px=x(peak),py=y(a[peak].v);
    const cx=Math.min(width-94,Math.max(94,px));
    if(values.at(-1)>values[0]){
     const issue=warningsAt(peak).length>0,links=budgetLinks(peak);
     const annotation=tr('Peak','Vrh')+' · '+label(peak,true)+' · '+show(a[peak]);
-    s+=line(cx,25,px,py,'#536880')+txt(cx,17,annotation+(issue?' ⚠':links.length?' ▲':''),'middle');
+    s+=line(cx,25,px,py,'#5c5c5c')+txt(cx,17,annotation+(issue?' ⚠':links.length?' ▲':''),'middle');
     // The selected month has a full explanation, caveats and source links below.
     if(peak!==ix){
      const timing=links.length?' '+tr('Budget calendar','Proračunski kalendar')+' · '+links.join(', '):'';
@@ -607,12 +607,12 @@ function chart(){
  let run=[];
  function draw(){
   if(!run.length)return;
-  s+='<polyline points="'+run.map(i=>x(i)+','+y(a[i].v)).join(' ')+'" stroke="#1554cb" stroke-width="2.8" fill="none" stroke-linejoin="round"/>';
-  for(const i of run)if(run.length===1||stop-start<=24)s+='<circle cx="'+x(i)+'" cy="'+y(a[i].v)+'" r="3" stroke="#1554cb" stroke-width="1.8" fill="white"/>';
+  s+='<polyline points="'+run.map(i=>x(i)+','+y(a[i].v)).join(' ')+'" stroke="#0a0a0a" stroke-width="2.8" fill="none" stroke-linejoin="round"/>';
+  for(const i of run)if(run.length===1||stop-start<=24)s+='<circle cx="'+x(i)+'" cy="'+y(a[i].v)+'" r="3" stroke="#0a0a0a" stroke-width="1.8" fill="white"/>';
   run=[];
  }
  for(let i=start;i<=stop;i++){if(a[i])run.push(i);else draw()}draw();
- for(const [i,colour] of [[ix-lag,'#a54c19'],[ix,'#1554cb']]){
+ for(const [i,colour] of [[ix-lag,'#8a8a8a'],[ix,'#c92a14']]){
   if(i<start||i>stop)continue;
   const v=a[i]?y(a[i].v):top;
   s+=line(x(i),top,x(i),bottom,colour,i===ix?'':'3 4');

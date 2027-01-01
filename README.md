@@ -21,6 +21,8 @@ Release 9 turns the former single page into a short overview with four deeper la
 
 Addresses of the former single page still work. A small script on the two overview pages sends an old section anchor or tracker setting to the page that now holds it. It only uses the page names and settings listed in the script.
 
+Release 10 gives every page, the two Croatian reports and the reader guide one design. Black ink on white, one red for the figure that matters and rules in place of boxes. The typefaces are Inter Tight and IBM Plex Mono. Both are stored in `assets/fonts` under the SIL Open Font Licence, so the site still requests nothing from another server. The working papers keep their own typesetting.
+
 The overview draws every figure from the published aggregates. The institution ranking pools 59 months of the monthly file. Monthly counts for fiscal oversight and audit under ten are withheld in 19 months, so that share is shown as approximate. The information chain uses a separate sample at each step. It illustrates the path of one claim and gives no retention rate.
 
 ## Croatian Media Observatory
@@ -129,7 +131,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Website release 9 · 1 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 10 · 1 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 

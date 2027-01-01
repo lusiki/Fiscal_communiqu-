@@ -154,6 +154,7 @@ def check_pdf(path, minimum):
     for tag in [b'/StructTreeRoot',b'/ParentTree',b'/MarkInfo',b'/StructParents',b'/StructElem']:
         check(tag in raw, f"{path.name}: missing PDF structure")
     check(raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF"), f"{path.name}: invalid PDF signature or trailer")
+    check(b"+InterTight-" in raw, f"{path.name}: the PDF does not embed the site typeface")
 
 
 def main():
@@ -170,6 +171,9 @@ def main():
         page = pages[path] = Page(path)
         page.feed(source)
         page.close()
+        if path.parent == downloads:
+            # Release 10 sets the reports in the typeface stored in this site.
+            check("url(../assets/fonts/inter-tight-latin-wght-normal.woff2)" in source, f"{path.name}: the site typeface is missing")
         if path in report_pages:
             check(not INTERNAL.search(" ".join(page.text)), f"{path.name}: internal publication label")
             anchors = {f"stranica-{n}" for n in range(2, REPORTS[path.stem] + 1)}

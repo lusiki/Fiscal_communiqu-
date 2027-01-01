@@ -1,4 +1,4 @@
-"""Check published aggregates, the twelve bilingual pages and the release 9 findings offline."""
+"""Check published aggregates, the twelve bilingual pages, the release 9 findings and the release 10 design offline."""
 from datetime import date
 from html import unescape
 from html.parser import HTMLParser
@@ -205,6 +205,10 @@ for croatian in (0, 1):
         assert "assets/site.css?v=7" in source and source.count("<h1") == 1 and source.count('aria-current="page"') <= 1
         if key != "library":
             assert "assets/overview.css?v=9" in source and 'aria-current="page"' in source
+        # Release 10 lays one design over every page. Its style sheet is the last one a page loads.
+        sheets = re.findall(r'<link rel="stylesheet" href="([^"]+)">', source)
+        assert sheets[-1] == "assets/poster.css?v=10" and sheets.count(sheets[-1]) == 1, (key, sheets)
+        assert re.search(r'<body[^>]*class="[^"]*\bedition10\b', source), key
     home, text = page["overview"].source, page["overview"].text
     for value in ("9", "35.9", "54", "44.6", "11.7", "21.1", "13.5", "6.2"):
         assert shown(value, hr) in text, (croatian, value)
@@ -220,7 +224,13 @@ for croatian in (0, 1):
             assert ">" + shown(f"{100*sum(values)/684981:.1f}", hr) + "<" in text, key
     lines = re.findall(r'<polyline points="([^"]+)"', home)
     assert len(lines) == 2 and all(len(line.split()) == 59 for line in lines)
-    assert len(re.findall(r'class="hbar[ "]', home)) == 21 and len(re.findall(r"<li[ >]", home)) == 5
+    assert len(re.findall(r'class="hbar[ "]', home)) == 21 and len(re.findall(r"<li[ >]", home)) == 9
+    # The opening names the scale of the archive and leads to the five questions.
+    facts = re.search(r'<ul class="facts">(.*?)</ul>', home, re.S)[1]
+    assert facts.count("<li>") == 4 and all(f"<li>{n} " in facts for n in ("59", "14", "100"))
+    assert re.search(r"11[.,]7(?:&nbsp;)?%", facts)
+    tiles = re.search(r'<nav class="tiles5" id="questions"[^>]*>(.*?)</nav>', home, re.S)[1]
+    assert re.findall(r'<a href="#(q\d)">', tiles) == ["q1", "q2", "q3", "q4", "q5"]
     assert len(re.findall(r'class="pcard[ "]', home)) == 6
     assert home.index('id="q1"') < home.index('id="q5"') < home.index('id="deeper"')
     # The front page says what a count is and what it cannot show before the first finding.
@@ -232,7 +242,7 @@ for croatian in (0, 1):
     for value in ("9.02","9.64","21.1","13.5"):
         assert shown(value, hr) in text, (croatian, value)
     assert tracker.count('class="indicator"') == 5 and tracker.count('data-source="') == len(data["platforms"])
-    for filename in ("data/release.js", "data/roster.js", "assets/periods.js?v=7", "assets/tracker.js?v=9",
+    for filename in ("data/release.js", "data/roster.js", "assets/periods.js?v=7", "assets/tracker.js?v=10",
                      "assets/institutions.js?v=8", "assets/periods.css?v=7"):
         assert filename in tracker, filename
     assert tracker.index('id="tracker"') < tracker.index('id="overview"') < tracker.index('id="findings"') < tracker.index('id="institutions"')
@@ -253,4 +263,12 @@ for croatian in (0, 1):
     assert len(re.findall(r'class="pillar[ "]', laboratory)) == 5 and len(re.findall(r"<li[ >]", laboratory)) == 5
 tracker_js = (ROOT/"assets/tracker.js").read_text(encoding="utf-8")
 assert "explorer-hr.html" in tracker_js and "'hr.html'" not in tracker_js
-print("PASS | matched periods, counts and bases, five questions, paper benchmarks and bilingual summaries")
+# The typefaces are files of this site, so the design asks no other server for anything.
+poster = (ROOT/"assets/poster.css").read_text(encoding="utf-8")
+fonts = set(re.findall(r"url\(fonts/([\w.-]+\.woff2)\)", poster))
+assert len(fonts) == 9 and len(re.findall(r"url\(", poster)) == 9 and "http" not in poster and "@import" not in poster
+assert {p.name for p in (ROOT/"assets/fonts").iterdir()} == fonts | {"OFL.txt"}
+for path in sorted((ROOT/"papers").glob("*.html")):
+    source = path.read_text(encoding="utf-8")
+    assert source.count("../assets/poster.css?v=10") == 1 and re.search(r'<body[^>]*class="[^"]*\bedition10\b', source), path.name
+print("PASS | matched periods, counts and bases, five questions, paper benchmarks, bilingual summaries and the stored typefaces")
