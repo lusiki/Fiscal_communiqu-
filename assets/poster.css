@@ -493,7 +493,8 @@ html[lang=hr] .poster h1{font-size:clamp(2.25rem,7vw,6.1rem)}
 .facts{list-style:none;margin:0;padding:0;font:400 .8rem/1.45 var(--mono)}
 .facts li{padding:8px 0;border-top:1px solid var(--ink)}
 .facts li:last-child{border-bottom:1px solid var(--ink);color:var(--red)}
-.tiles5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+/* The site styles centre every nav. The five tiles start on one line instead, so their rules meet. */
+.tiles5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:stretch}
 .tiles5 a{display:flex;flex-direction:column;gap:10px;padding:12px 0 4px;border-top:3px solid var(--ink);color:var(--ink);text-decoration:none}
 .tiles5 b{font-weight:400;font-size:1rem;line-height:1.3;min-height:2.6em}
 .tiles5 strong{font:500 clamp(2rem,3.5vw,2.95rem)/1 var(--serif);letter-spacing:-.05em;white-space:nowrap}
@@ -620,6 +621,8 @@ html[lang=hr] .poster h1{font-size:clamp(2.25rem,7vw,6.1rem)}
 .edition10 table{font-variant-numeric:tabular-nums}
 
 @media(max-width:1020px){
+/* Below this width the facts move under the headline, which then keeps its two lines in every browser. */
+.poster{grid-template-columns:1fr;align-items:start}
 .tiles5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .tiles5 a{grid-column:span 2}
 .tiles5 a:nth-child(n+4){grid-column:span 3}
@@ -627,7 +630,6 @@ html[lang=hr] .poster h1{font-size:clamp(2.25rem,7vw,6.1rem)}
 }
 @media(max-width:900px){.edition10 .qgrid{grid-template-columns:1fr}}
 @media(max-width:760px){
-.poster{grid-template-columns:1fr;align-items:start}
 .edition10 header.wrap{min-height:58px}
 }
 @media(max-width:640px){
