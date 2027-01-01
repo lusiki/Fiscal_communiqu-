@@ -6,6 +6,14 @@ How often do public finances appear in Croatian media? Which topics lead? Which 
 
 The monthly tracker covers **January 2022 through November 2026**. It contains 59 completed calendar months, 14 monitored channels and a selected panel of news sites. The [budget calendar](index.html#calendar) links 35 events to public records from the Croatian Government, Parliament and Official Gazette.
 
+## Croatian Media Observatory
+
+[About and collaboration](index.html#about) · [O opservatoriju i suradnji](hr.html#about) · [Fiscal institutions](index.html#institutions) · [Fiskalne institucije](hr.html#institutions) · [Search 75 sources](library.html) · [Pretražite 75 izvora](library-hr.html)
+
+The Croatian Media Observatory compares public decisions and their coverage. Croatian Fiscal Media is the Observatory’s independent study of public money. The library includes two explanatory sentences per entry, nine topic filters and links to the original sources. Publisher access varies.
+
+The institutional comparison keeps the existing combined monthly indicator intact. It separates the Fiscal Policy Commission and the State Audit Office over 59 months and traces specific warnings in five annual budget opinions. The main panel, all monitored web records and the opinion windows are separate comparisons. The five questions cover visibility, assessment language, warning content, outlet breadth and timing. Small groups are protected. A repeated phrase can come through an intermediary. Media records alone cannot identify the original speaker or establish reader understanding.
+
 ## Where to start
 
 In November 2026, 14,703 of the 125,244 items on the selected sites mentioned public money. This was the highest share in 59 months. The [headline comparison](index.html#comparison) puts two percentages and one count side by side. Choose a row to change the measure in the chart. The opening always shows the latest complete month in this edition.
@@ -17,6 +25,16 @@ The [platform comparison](index.html#first-media) starts with January through No
 The [calendar-year view](index.html?period=annual#first-media) keeps the published percentages within each platform. The selected sites are a subset of web pages. The 2021 source differs from later years. Monitoring can change sharply even with a full calendar. A dash means no records. An asterisk withholds small counts and platform years with suppressed monthly counts. A dagger marks fewer than 300 active days. The annual view and the monthly tracker have different end dates.
 
 ## Working papers
+
+[**Measuring Fiscal Advocacy in Croatia**](papers/measuring-fiscal-advocacy-in-croatia.html) · Croatian Fiscal Media · Fiscal advocacy paper 1 · 1 January 2027 · Public edition 1
+
+[PDF · 12 pages](downloads/measuring-fiscal-advocacy-in-croatia.pdf) · [BibTeX](papers/measuring-fiscal-advocacy-in-croatia.bib) · [Sažetak](papers/measuring-fiscal-advocacy-in-croatia.html#sazetak)
+
+[**Do Fiscal Warnings Make the News?**](papers/do-fiscal-warnings-make-the-news.html) · Croatian Fiscal Media · Fiscal advocacy paper 2 · 1 January 2027 · Public edition 1
+
+[PDF · 13 pages](downloads/do-fiscal-warnings-make-the-news.pdf) · [BibTeX](papers/do-fiscal-warnings-make-the-news.bib) · [Sažetak](papers/do-fiscal-warnings-make-the-news.html#sazetak)
+
+Both January papers use automated text measures. The papers explain the role of AI assistance. Independent human coding and peer review remain outstanding.
 
 [**Who Set My Tax?**](papers/who-set-my-tax.html) · Local Media, Fiscal Decentralisation and Political Accountability
 
@@ -60,7 +78,7 @@ The map uses [Eurostat GISCO boundaries](https://ec.europa.eu/eurostat/web/gisco
 - Choose a month and a sample. Select any figure, topic or institution to view its history. Set the comparison to the preceding month or the same month a year earlier.
 - The URL records your selection and the language link carries it across. For example, [open the full series for taxes on television](index.html?media=tv&measure=t_tax&span=0).
 - Download a selected series as CSV or use **Download aggregate data** at the bottom of the page for JSON. The CSV covers every month, even when the visible chart shows a shorter period.
-- The [findings](index.html#findings) and [two studies](index.html#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
+- The [findings](index.html#findings) and [research](index.html#papers) use the dates printed alongside them. The 2027 budget was presented in 2026.
 
 ## Reading the chart
 
@@ -94,7 +112,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Website release 7 · 31 December 2026. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 8 · 1 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 

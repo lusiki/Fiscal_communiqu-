@@ -172,7 +172,15 @@ def main():
         else:
             check("reports" in page.ids, f"{path.name}: missing #reports")
             check(required <= page.menu, f"{path.name}: missing links in #reports {sorted(required-page.menu)}")
-    for path, page in list(pages.items()):
+    # Include the target IDs on the new reading lists and abstract pages,
+    # while keeping the original publisher allowlist for tracker and report links.
+    tracker_and_reports = list(pages.items())
+    for path in [ROOT/'library.html', ROOT/'library-hr.html', *sorted((ROOT/'papers').glob('*.html'))]:
+        target = Page(path)
+        target.feed(path.read_text(encoding="utf-8-sig"))
+        target.close()
+        pages[path] = target
+    for path, page in tracker_and_reports:
         for href, navigation in page.links:
             inspect_link(path, href, navigation, pages)
     for slug in REPORTS:

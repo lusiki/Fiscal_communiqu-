@@ -1,4 +1,4 @@
-"""Check published aggregates, bilingual entry points and release 7 findings offline."""
+"""Check published aggregates, bilingual entry points and release 8 findings offline."""
 from datetime import date
 from html import unescape
 from html.parser import HTMLParser
@@ -139,7 +139,13 @@ for name in ("index.html","hr.html"):
     assert html.index('id="who-set-my-tax"') < html.index('id="study1"')
     for target in ("comparison","first-media","summary-coverage","outlets","findings","from-budget-to-headline"):
         assert f'href="#{target}"' in html
-    assert html.count('class="reportBrief"') == 2 and html.count('class="wp-rate"') == 5
+    assert html.count('class="reportBrief"') == 2 and html.count('class="wp-rate"') == 10
+    assert html.count('class="wp-feature"') == 4 and html.count('class="indicator"') == 5
+    assert {'institutions','library','about','compare-independent','compare-attribution_screen',
+            'measuring-fiscal-advocacy-in-croatia','do-fiscal-warnings-make-the-news'} <= page.ids
+    assert html.count('class="wp-rate"',html.index('id="who-set-my-tax"')) == 5
+    for value in ('5.48','127.98','108.64','22.2','11.9','21.1','13.5'):
+        assert (value.replace('.',',') if hr else value) in html
     assert html.count('data-source="') == len(data["platforms"])
     for filename in ("assets/tracker.js", "assets/site.css", "assets/paper.css",
                      "assets/reports.css", "assets/periods.css", "assets/periods.js"):

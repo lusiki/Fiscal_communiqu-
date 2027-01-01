@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Public money in Croatian media · Fiscal communication tracker</title>
-<meta name="description" content="Explore monthly coverage of public finances in Croatian media. Compare topics, headlines and institutions across 14 channels and follow the state budget calendar.">
+<title>Public money in Croatian media · Croatian Media Observatory</title>
+<meta name="description" content="Explore Croatia’s fiscal news across 14 channels. Compare oversight institutions, read four working papers and search a library of 75 sources.">
 <meta name="theme-color" content="#10283f">
 <meta property="og:image" content="https://lusiki.github.io/Fiscal_communiqu-/assets/zagreb.webp">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Public money in Croatian media · Fiscal communication tracker">
-<meta property="og:description" content="Explore monthly coverage of public finances in Croatian media. Compare topics, headlines and institutions across 14 channels and follow the state budget calendar.">
+<meta property="og:title" content="Public money in Croatian media · Croatian Media Observatory">
+<meta property="og:description" content="Explore Croatia’s fiscal news across 14 channels. Compare oversight institutions, read four working papers and search a library of 75 sources.">
 <meta property="og:url" content="https://lusiki.github.io/Fiscal_communiqu-/">
 <meta property="og:locale" content="en_GB">
 <link rel="canonical" href="https://lusiki.github.io/Fiscal_communiqu-/">
@@ -24,17 +24,19 @@
 <link rel="stylesheet" href="assets/reports.css?v=7">
 <script defer src="assets/periods.js?v=7"></script>
 <script defer src="assets/tracker.js?v=7"></script>
+<link rel="stylesheet" href="assets/observatory.css?v=8">
+<script src="assets/institutions.js?v=8" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#tracker">Skip to tracker</a>
 <header class="wrap">
 <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="5" fill="#144fbd"/><path d="M9 10h22v4H13v16H9zm8 8h11v4H17zm0 8h6v4h-6z" fill="#fff"/></svg><span>Fiscal Media</span></a>
-<nav class="mainnav" aria-label="Main menu"><a href="#overview">Overview</a><a href="#tracker">Tracker</a><a href="#findings">Patterns</a><a href="#reports">Reports</a><a href="#papers">Studies</a><a href="#methods">Methods</a></nav>
+<nav class="mainnav" aria-label="Main menu"><a href="#overview">Overview</a><a href="#tracker">Tracker</a><a href="#findings">Patterns</a><a href="#institutions">Institutions</a><a href="#reports">Reports</a><a href="#papers">Research</a><a href="#library">Library</a><a href="#about">About</a></nav>
 <a id="language" lang="hr" hreflang="hr" href="hr.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.3 5.3-5.3 14.7 0 20 5.3-5.3 5.3-14.7 0-20Z"/></svg>Hrvatski</a></header>
 <main>
 <section class="wrap" id="intro" aria-labelledby="pagetitle">
 <div class="opening"><div class="opener">
-<p class="cap flag">Monthly tracker <span> / </span> Croatia</p>
+<p class="cap flag">Croatian Media Observatory</p>
 <h1 id="pagetitle">Public money in <em>Croatian media</em></h1>
 <div id="latest"><strong>11.7%</strong><div><b>November 2026</b><span>Latest complete month</span></div></div>
 <p id="lead">On selected news sites, 14,703 of 125,244 items mentioned public money in November. The share rose from 8.9% a year earlier to its highest level in 59 months.</p>
@@ -45,6 +47,11 @@
 <svg viewBox="0 0 400 88" aria-hidden="true" focusable="false"></svg>
 <div class="sparkEnds"><span>Nov 2025 <b>8.9%</b></span><span>Nov 2026 <b>11.7%</b></span></div></figure>
 </div></div>
+<div class="research-news">
+<span class="cap">New research</span>
+<a href="#institutions">How often do the Fiscal Policy Commission’s warnings make the news? <span>↓</span></a>
+<a href="library.html">Browse 75 sources →</a>
+</div>
 <section id="overview" aria-labelledby="obTitle">
 <div class="obFocus">
 <div><strong>9%</strong><span>of items on 100 selected news sites mentioned public money in 2022–25.</span></div>
@@ -177,7 +184,7 @@
 <div class="ranking"><p class="cap">Subjects</p><h2>What comes up most?</h2><p class="rnote" id="topicCaption"></p><div id="topics"></div></div>
 <div class="ranking"><p class="cap">Institutions</p><h2>Who gets mentioned?</h2><p class="rnote" id="actorCaption"></p><div id="actors"></div></div>
 </div>
-<p class="ranknote">Choose a row to chart its share of fiscal items. An item can cover several topics or mention several institutions. A mention alone does not identify the speaker.</p>
+<p class="ranknote">Choose a row to chart its share of fiscal items. An item can cover several topics or mention several institutions. A mention alone does not identify the speaker. <a href="#institutions">Compare the Commission and the Audit Office ↓</a></p>
 <details id="channels"><summary>Compare media this month</summary>
 <p>Each row counts a different kind of item. A radio segment, a post and a web page differ in length and coverage. The web panel is a subset of all web pages. Choose a row to view its history.</p>
 <div class="scrollable"><table><thead><tr><th>Sample</th><th>Fiscal items</th><th>All items</th><th>Fiscal share</th><th>Days observed</th></tr></thead><tbody id="channelRows"></tbody></table></div></details>
@@ -254,6 +261,44 @@
 <small>2024 estimate → 2025 projection in the same proposal, issued in November 2024. The figures are forecasts.</small>
 </div>
 </section>
+<section id="institutions" class="wrap research-block" aria-labelledby="institution-title">
+<p class="cap flag">Fiscal institutions</p>
+<h2 id="institution-title">How often do reports convey an assessment?</h2>
+<p class="inst-intro">The monthly tracker groups fiscal oversight and audit together. Here we compare the Fiscal Policy Commission and the State Audit Office, then follow selected warnings from the Commission into the news.</p>
+<div class="inst-grid"><div class="inst-figure">
+<p class="cap">100 outlet families · Jan 2022 – Nov 2026</p>
+<h3 id="measure-title" data-claims="Share of mentions linked to an assessment">Web items naming each institution</h3>
+<div id="inst-controls" role="group" aria-label="Choose a comparison" hidden></div>
+<div id="inst-charts" aria-live="polite" aria-atomic="true"><div class="inst-panel" id="compare-independent">
+<h3>After name check</h3>
+<div class="inst-row"><span>Fiscal Policy Commission</span><strong>194</strong><i aria-hidden="true" style="--pct:9.238%"></i></div><div class="inst-row"><span>State Audit Office</span><strong>1,458</strong><i aria-hidden="true" style="--pct:69.429%"></i></div>
+<div class="inst-scale" aria-hidden="true"><span>0</span><span>2,100</span></div>
+<p>The item still qualifies as fiscal when we ignore both names in the topic test. We then count full names in the original text.</p></div><div class="inst-panel" id="compare-original">
+<h3>Before name check</h3>
+<div class="inst-row"><span>Fiscal Policy Commission</span><strong>213</strong><i aria-hidden="true" style="--pct:10.143%"></i></div><div class="inst-row"><span>State Audit Office</span><strong>2,005</strong><i aria-hidden="true" style="--pct:95.476%"></i></div>
+<div class="inst-scale" aria-hidden="true"><span>0</span><span>2,100</span></div>
+<p>Before excluding the two names from the topic test, 684,981 items qualify as fiscal. A name alone can help an item qualify.</p></div><div class="inst-panel" id="compare-attribution_screen">
+<h3>Assessments</h3>
+<div class="inst-row"><span>Fiscal Policy Commission<small>41 / 194</small></span><strong>21.1%</strong><i aria-hidden="true" style="--pct:84.536%"></i></div><div class="inst-row"><span>State Audit Office<small>197 / 1,458</small></span><strong>13.5%</strong><i aria-hidden="true" style="--pct:54.047%"></i></div>
+<div class="inst-scale" aria-hidden="true"><span>0</span><span>25.0%</span></div>
+<p>Share of eligible mentions that link the institution to a substantive claim. A matching phrase can still refer to the wrong speaker.</p></div></div>
+<small>Each item counts once per institution. Repeated stories remain separate.</small></div>
+<div class="inst-questions"><h3>Five questions about coverage</h3>
+<p>The last three questions follow selected Commission opinions.</p>
+<details class="indicator" id="visibility" open>
+<summary><span aria-hidden="true">01</span>Who gets named?</summary>
+<div><p>The panel covers 100 outlet families. The Commission’s name appears in 194 eligible items and the Audit Office’s in 1,458. Both bodies can occur in one item. The fiscal base lies between 684,415 and 684,434 after the name check. The range protects small groups.</p></div></details><details class="indicator" id="assessments">
+<summary><span aria-hidden="true">02</span>Is an assessment reported?</summary>
+<div><p>We look for wording that connects a full name to a finding, assessment or document in the same sentence. The search flags 41 of 194 Commission mentions and 197 of 1,458 Audit Office mentions. The bodies have different duties. These shares cannot rank their effectiveness.</p></div></details><details class="indicator" id="warning">
+<summary><span aria-hidden="true">03</span>Does the warning accompany the figure?</summary>
+<div><p>A debt ratio can fall while debt in euros rises. For three forecasts, 17 of 139 web items with the figure also contain words consistent with the relevant risk. A stricter year and measure test gives 0 of 36. A reader must check whether the warning concerns that exact forecast. The true share is unknown.</p><a href="downloads/do-fiscal-warnings-make-the-news.pdf#page=7" hreflang="en">See the evidence in paper 2 · PDF →</a></div></details><details class="indicator" id="breadth">
+<summary><span aria-hidden="true">04</span>How widely do the figures circulate?</summary>
+<div><p>For three opinions we counted each outlet family once per opinion. In the first eight days, 39 of 300 possible pairs carried the target figure. The figure can come from the government proposal. The number of families reporting the Commission’s assessment is withheld to protect small groups.</p><a href="downloads/do-fiscal-warnings-make-the-news.pdf#page=8" hreflang="en">See the evidence in paper 2 · PDF →</a></div></details><details class="indicator" id="timing">
+<summary><span aria-hidden="true">05</span>How long does the wording last?</summary>
+<div><p>We searched all monitored fiscal web items for 22 days starting on the Croatian listing date of each of five opinions on the 2023–27 budgets. Of 42 items naming the Commission, 16 repeated a passage and its central risk wording. All 16 appeared on days 0–7. Later paraphrases and shared reports can escape this test.</p><a href="downloads/do-fiscal-warnings-make-the-news.pdf#page=6" hreflang="en">See the evidence in paper 2 · PDF →</a></div></details></div></div>
+<div class="inst-end"><span>Preliminary automated comparisons. Independent reader checks are pending.</span>
+<a href="#do-fiscal-warnings-make-the-news">Read the study on warnings →</a></div>
+</section>
 <section id="reports" aria-labelledby="publication-title">
 <div class="wrap"><div class="pubheading"><div>
 <p class="cap flag">Where can I learn more?</p>
@@ -307,7 +352,32 @@
 <span>Croatian &nbsp; · &nbsp; 1 page &nbsp; · &nbsp; PDF</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
 <small class="pubnote">31 December 2026 · Independent research. Automated text matches are preliminary and subject to independent review.</small></div></section>
 <section class="wrap papers" id="papers">
-<p class="cap">Research</p><h2>How taxes and budgets make the news</h2>
+<p class="cap">Research</p><h2>Four studies of fiscal reporting</h2>
+<article class="wp-feature" id="measuring-fiscal-advocacy-in-croatia" aria-labelledby="wp-1">
+<div><p class="cap">Fiscal advocacy · 1 / 2 · 1 January 2027</p>
+<h3 id="wp-1" lang="en"><a href="papers/measuring-fiscal-advocacy-in-croatia.html">Measuring Fiscal Advocacy in Croatia</a></h3>
+<p class="wp-subtitle">The same 72 mentions produced two very different rates.</p><p class="wp-summary">Across 100 outlet families in 2023–25, adding a fiscal term to a budget search reduced the comparison set from 131,296 items to 5,626. All 72 mentions remained because the Fiscal Policy Commission’s Croatian name contains the word <i>fiskalnu</i>.</p></div>
+<figure class="wp-figure"><figcaption>Commission mentions per 10,000 matching items</figcaption>
+<div class="wp-rate"><span>Budget term<small>72 / 131,296</small></span><strong>5.48</strong><i aria-hidden="true" style="--amount:3.9143%"></i></div>
+<div class="wp-rate"><span>Budget and fiscal terms<small>72 / 5,626</small></span><strong>127.98</strong><i aria-hidden="true" style="--amount:91.4143%"></i></div>
+<div class="wp-rate"><span>Fiscal term outside the name<small>61 / 5,615</small></span><strong>108.64</strong><i aria-hidden="true" style="--amount:77.6000%"></i></div>
+<div class="wp-scale" aria-hidden="true"><span>0</span><span>140</span></div>
+<small>The last search still requires the budget term. Excluding the name from the fiscal term test removes 11 matches. This is a Croatian adaptation of the OECD news measures.</small></figure>
+<div class="wp-access"><p class="wp-byline"><strong>Croatian Fiscal Media</strong><span>Working paper · Preliminary findings</span></p>
+<div class="wp-links"><a class="wp-get" href="downloads/measuring-fiscal-advocacy-in-croatia.pdf" download type="application/pdf" hreflang="en">Download PDF · 12 pages ↓</a><a href="papers/measuring-fiscal-advocacy-in-croatia.html">Abstract and citation →</a></div></div>
+</article>
+<article class="wp-feature" id="do-fiscal-warnings-make-the-news" aria-labelledby="wp-2">
+<div><p class="cap">Fiscal advocacy · 2 / 2 · 1 January 2027</p>
+<h3 id="wp-2" lang="en"><a href="papers/do-fiscal-warnings-make-the-news.html">Do Fiscal Warnings Make the News?</a></h3>
+<p class="wp-subtitle">Warnings left a recognisable trace in the first eight days.</p><p class="wp-summary">We followed five budget opinions for 22 days each. Of 42 web items naming the Commission, 16 repeated wording from a selected warning, including its central risk. All 16 appeared on the listing date or in the next seven days.</p></div>
+<figure class="wp-figure"><figcaption>What accompanied a mention over 59 months?</figcaption>
+<div class="wp-rate"><span>Assessment language<small>86 / 388</small></span><strong>22.2%</strong><i aria-hidden="true" style="--amount:88.8000%"></i></div>
+<div class="wp-rate"><span>Warning or risk language<small>46 / 388</small></span><strong>11.9%</strong><i aria-hidden="true" style="--amount:47.6000%"></i></div>
+<div class="wp-scale" aria-hidden="true"><span>0</span><span>25%</span></div>
+<small>All monitored web, January 2022 to November 2026. The 46 are part of the 86. This longer comparison covers more than the five opinion windows.</small></figure>
+<div class="wp-access"><p class="wp-byline"><strong>Croatian Fiscal Media</strong><span>Working paper · Preliminary findings</span></p>
+<div class="wp-links"><a class="wp-get" href="downloads/do-fiscal-warnings-make-the-news.pdf" download type="application/pdf" hreflang="en">Download PDF · 13 pages ↓</a><a href="papers/do-fiscal-warnings-make-the-news.html">Abstract and citation →</a></div></div>
+</article>
 <article class="wp-feature" id="who-set-my-tax" aria-labelledby="wp-tax-title">
 <div>
 <p class="cap">Working paper · 31 December 2026</p>
@@ -347,7 +417,7 @@
 <div class="wp-links"><a class="wp-get" href="downloads/from-budget-to-headline.pdf" type="application/pdf" hreflang="en" download>Download PDF · 24 pages ↓</a><a href="papers/from-budget-to-headline.html" hreflang="en">Abstract and citation →</a></div>
 </div>
 </article>
-<small class="provisional">Both working papers use automated text comparisons without human validation. Neither paper has undergone peer review.</small>
+<small class="provisional">The four working papers report preliminary automated comparisons. Independent reader validation and peer review are pending.</small>
 <div class="twocol">
 <article>
 <p class="cap">Study 1 · Parliament</p>
@@ -369,6 +439,32 @@
 </div>
 <small class="provisional">Both studies report preliminary results from automated text comparisons. Independent review is pending.</small>
 </section>
+<section id="library" aria-labelledby="booktitle"><div class="wrap research-block library-grid">
+<div class="library-open"><p class="cap flag">Knowledge library</p>
+<h2 id="booktitle">The evidence behind the research</h2>
+<p>Search 75 publications and resources in nine topics. Each entry describes the source and explains how to use it in Croatian research.</p>
+<a class="booksgo" href="library.html">Explore all 75 sources →</a></div>
+<div class="library-highlights"><h3>Two places to start</h3>
+<a href="library.html?q=the+people+and+the+budget#catalogue"><span class="cap">OECD · 2026</span><strong lang="en">The People and the Budget</strong>
+<span>See how the OECD measures fiscal institutions’ visibility in the news.</span></a>
+<a href="library.html?q=escape+clauses#catalogue"><span class="cap">Network of EU IFIs · 2026</span>
+<strong lang="en">The Role of Communication for EU Independent Fiscal Institutions in Times of Escape Clauses</strong>
+<span>See how 28 institutions share their work and track its influence.</span></a>
+</div></div></section>
+<section class="wrap research-block" id="about" aria-labelledby="about-title">
+<p class="cap flag">About the Observatory</p>
+<h2 id="about-title">What happens between a public decision and a news story?</h2>
+<p class="inst-intro">The Croatian Media Observatory studies how public decisions reach the news. Croatian Fiscal Media is its independent research project on public money. We compare budgets, parliamentary debates and official assessments with coverage across Croatia.</p>
+<div class="about-grid"><div><h3>The questions we ask</h3>
+<p>Does a tax story identify who chose the rate? When a forecast reaches a headline, does the condition attached to it survive? We follow the same decision from source document to article.</p>
+<a href="#papers">Read four working papers ↑</a></div>
+<div><h3>How we count</h3>
+<p>We count recorded items by publication date in Zagreb time. Repeated stories count separately. The monthly tracker covers 14 channels. The 100-family panel is part of the wider web sample. We publish aggregate findings and protect small counts.</p>
+<a href="#methods">Methods and limits ↑</a></div>
+<div><h3>Work with us</h3>
+<p>We welcome comparisons with other fiscal councils, studies with universities and editorial projects with newsrooms. Suggest a decision, a public document and a question. GitHub issues are public. Please leave out private details and article text.</p>
+<a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Propose a study on GitHub ↗</a></div></div>
+</section>
 </main>
 <footer class="wrap">
 <nav aria-label="Resources">
@@ -384,6 +480,6 @@
 </details>
 <section id="corrections"><h3>Author and corrections</h3>
 <p>Croatian Fiscal Media produced the tracker and reports using the December 2026 research snapshot. To suggest a correction, include the chapter or month, the figure and a public source. Leave out personal data and article text.</p>
-<a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Suggest a correction on GitHub ↗</a></section><div class="bottom"><span>Croatian Fiscal Media &nbsp; · &nbsp; Research edition of 31 December 2026</span><a href="#top">Back to top ↑</a></div>
+<a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Suggest a correction on GitHub ↗</a></section><div class="bottom"><span>Croatian Fiscal Media &nbsp; · &nbsp; Research edition of 1 January 2027</span><a href="#top">Back to top ↑</a></div>
 </footer>
 </body></html>
