@@ -6,6 +6,16 @@ How often do public finances appear in Croatian media? Which topics lead? Which 
 
 The monthly tracker covers **January 2021 through November 2026**. The 71 calendar months span two collections, 14 monitored channels and a selected panel of news sites. The [budget calendar](explorer.html#calendar) links 44 events on 43 dates to public records from the Croatian Government, Parliament and Official Gazette.
 
+## Institutions & People · Institucije i osobe
+
+**Release 13 · 2 January 2027** · [English](voices.html) · [Hrvatski](voices-hr.html) · [Budget timeline](voices.html?view=timeline) · [Kronologija proračuna](voices-hr.html?view=timeline)
+
+Explore 52 institution names across 134,167 fiscal web items in 2025. These exploratory matches can include incidental mentions and still need independent language review. A separate register covers 88 documented openings by 13 officials for the 2004–2027 budgets. Dates link to official records.
+
+Pretražite nazive 52 institucije u 134.167 fiskalnih objava na portalima u 2025. Rezultati su preliminarni. Podudaranja mogu uključivati usputne spomene i još ih treba neovisno provjeriti. Zaseban registar sadrži 88 uvodnih izlaganja 13 dužnosnika o proračunima za 2004. – 2027. Odabirom datuma otvara se službeni zapis.
+
+© EuroGeographics for the administrative boundaries · [Eurostat GISCO 2024](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units) · Non-commercial research.
+
 ## Explore 2021
 
 [Monthly chart](explorer.html?month=2021-12&compare=1&span=12#tracker) · [Mjesečni pregled](explorer-hr.html?month=2021-12&compare=1&span=12#tracker) · [Seasonal chart](explorer.html?year=2021#season)
@@ -147,7 +157,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Website release 12 · 2 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 13 · 2 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 
