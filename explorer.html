@@ -23,10 +23,10 @@
 <link rel="stylesheet" href="assets/observatory.css?v=8">
 <link rel="stylesheet" href="assets/overview.css?v=9">
 <link rel="stylesheet" href="assets/poster.css?v=10">
-<script defer src="data/release.js"></script>
+<script defer src="data/release.js?v=11"></script>
 <script defer src="data/roster.js"></script>
-<script defer src="assets/periods.js?v=7"></script>
-<script defer src="assets/tracker.js?v=10"></script>
+<script defer src="assets/periods.js?v=11"></script>
+<script defer src="assets/tracker.js?v=11"></script>
 <script src="assets/institutions.js?v=8" defer></script>
 </head>
 <body id="top" class="edition9 edition10 page-explorer">
@@ -39,7 +39,7 @@
 <section class="wrap pagehead" aria-labelledby="pagetitle">
 <p class="cap flag">Research laboratory · Data explorer</p>
 <h1 id="pagetitle">Explore the numbers yourself</h1>
-<p class="pagelead">Every control and table lives here. Choose a media sample, a month and a measure, then compare platforms, patterns and institutions.</p>
+<p class="pagelead">Choose a month between January 2021 and November 2026. <a href="explorer.html?month=2021-12&amp;compare=1&amp;span=12#tracker">Explore 2021</a> separately because the source changed in 2022.</p>
 <nav class="toolnav" aria-label="On this page"><a href="#tracker">Monthly tracker</a><a href="#overview">14 platforms</a><a href="#findings">Patterns</a><a href="#institutions">Fiscal institutions</a><a href="#calendar">Budget calendar</a><a href="#sources">Sources</a></nav>
 <details class="questions"><summary>What would you like to explore?</summary>
 <nav aria-label="Explore by question">
@@ -85,7 +85,7 @@
 <details id="volume"><summary>How many items were recorded in total?</summary><p id="volumeNote"></p>
 <svg width="100%" id="basechart" aria-hidden="true"></svg></details>
 <details id="consistent"><summary>What changes if we keep the same sites?</summary>
-<p>Compare all pages from the 100 selected site families with the 53 that recorded at least 100 pages every month. Both series include non-editorial pages, before the news filters. The two sets overlap. Report 1 also uses a different, four-year sample of 54 families to compare topics.</p>
+<p>From January 2022 to November 2026, compare all pages from the 100 selected site families with the 53 that recorded at least 100 pages every month. Both series include non-editorial pages, before the news filters. The two sets overlap. Report 1 also uses a different, four-year sample of 54 families to compare topics.</p>
 <p id="fixedResult"></p><div id="fixedComparison"></div><a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-8" hreflang="hr">See how the topic mix changed (Croatian) →</a></details>
 <div id="context"  hidden></div>
 <p class="sr" id="announce" aria-live="polite"></p>
@@ -107,7 +107,7 @@
 <div class="scrollable"><table><thead><tr><th>Sample</th><th>Fiscal items</th><th>All items</th><th>Fiscal share</th><th>Days observed</th></tr></thead><tbody id="channelRows"></tbody></table></div></details>
 <details id="calendar">
 <summary>State budget calendar and official records</summary>
-<p>Choose a date to see that month in the tracker, or open the official record. Proposals usually precede the budget year. Gazette dates mark publication. The list covers events within the tracker period.</p>
+<p>Choose a date to see that month in the tracker, or open the official record. Proposals usually precede the budget year. Gazette dates mark publication. On 28 October 2021 the Cabinet addressed both the 2021 revision and the 2022 proposal. Each has its own entry.</p>
 <div class="scrollable">
 <table><thead><tr><th>Date</th><th>Proposal</th><th>Official record</th></tr></thead><tbody id="calendarRows"></tbody></table>
 </div>
@@ -115,8 +115,9 @@
 
 <details id="methods"><summary>How to read the tracker</summary>
 <div class="methodcopy">
+<p>In 2021, nine channels recorded items. The earlier collection contained 313,963 fiscal matches among 5,196,491 records. On selected news sites, 153,049 of 1,580,057 items matched (9.69%). Of those matches, 58,232 mentioned budgets, 45,159 EU funding and 37,219 taxes or contributions. The topics overlap.</p>
 <p>We flag months with gaps in active days, a return after a gap, or at least a 1.5-fold difference in consecutive recorded totals in either direction. We also flag documented changes and the September–December 2025 TV transition. Shading signals a comparison to check. More recorded items can reflect output or monitoring. Calendar markers show timing only.</p>
-<p>The summary compares the chosen count and its base with the selected earlier month. If fiscal items and headline matches both increase but the headline share falls, the text explains the faster growth of comparable items. We compare before rounding, skip missing values and flag gaps. The short label pp stands for percentage points. The dashed horizontal line marks the median available month in view.</p>
+<p>The summary compares the chosen count and its base with the selected earlier month. If fiscal items and headline matches both increase but the headline share falls, the text explains the faster growth of comparable items. We compare before rounding, skip missing values and flag gaps. The short label pp stands for percentage points. The dashed vertical line marks the source change in January 2022. The peak and the horizontal median line use only visible months from the selected source.</p>
 <p>The default sample applies the project’s news-site, path and title filters. Other views cover entire monitored channels. The archive can include repeated stories and non-editorial pages. We use publication dates in Zagreb and show completed calendar months only. The source snapshot extends to 12 December 2026.</p>
 <p>Fiscal share divides items matching the project’s Croatian fiscal vocabulary and context rules by all monitored items in the sample. The stronger screen requires clearer or more prominent evidence somewhere in an item, using the same denominator. The headline indicator uses only fiscal web items with a comparable position recorded. Later additions without that field are excluded from this indicator.</p>
 <p>Topics and institutions use all fiscal matches as their base. We track 12 topics and nine groups of institutions. Tags can include local or foreign stories. Changes in shares are in percentage points, calculated before rounding. A dash indicates missing or withheld data. Small positive counts below ten are hidden. We withhold detailed breakdowns below 100 fiscal items. No data are imputed.</p>
@@ -136,7 +137,7 @@
 <p>The full archive covers a longer period. A web article, a radio segment and a comment each count as one record. From 1 January 2021 to 12 December 2026 we found fiscal language in <b>2,613,710 of 112,103,239 records (2.33%)</b>. That share reflects the large volume of short posts and comments.</p>
 <div class="overviewLinks"><a href="#first-media">Compare the same months across years →</a>
 <a href="reports.html#summary-coverage">Read the two-minute summary →</a>
-</div></div><div class="obPrompts"><details id="first-share"><summary>What counts towards the 9%?</summary><div class="obAnswer"><p>A story about a new school counts even if only the last line mentions EU funding. A stricter test looks for stronger wording, repetition or an early mention. It retains 325,459 items. We cannot tell exactly how many mentions were incidental.</p><div class="obBars"><div><span>Broad test</span><i aria-hidden="true" style="--value:90.03%"></i><b>9.00%</b></div><div><span>Stricter test</span><i aria-hidden="true" style="--value:53.33%"></i><b>5.33%</b></div></div></div>
+</div></div><div class="obPrompts"><details id="first-history"><summary>What did the earlier collection cover in 2021?</summary><div class="obAnswer"><p>The selected sites had 153,049 fiscal matches in 1,580,057 items (9.69%). The stricter test retained 89,825. Among all 153,049 fiscal matches, 53,637 named at least one tracked institution.</p><p>Of the 149,065 matches with a known position, 15,933 first mentioned public money in the headline. The source changed in January 2022.</p></div><a href="explorer.html?month=2021-12&amp;compare=1&amp;span=12&amp;measure=title#tracker">Explore headlines in 2021 →</a></details><details id="first-share"><summary>What counts towards the 9%?</summary><div class="obAnswer"><p>A story about a new school counts even if only the last line mentions EU funding. A stricter test looks for stronger wording, repetition or an early mention. It retains 325,459 items. We cannot tell exactly how many mentions were incidental.</p><div class="obBars"><div><span>Broad test</span><i aria-hidden="true" style="--value:90.03%"></i><b>9.00%</b></div><div><span>Stricter test</span><i aria-hidden="true" style="--value:53.33%"></i><b>5.33%</b></div></div></div>
 <a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-3" hreflang="hr">See the two tests (Croatian) →</a></details><details id="first-time"><summary>Has coverage grown?</summary><div class="obAnswer"><p>The share returned to 9.15% in 2025, rounded to two decimals. The sites published 15,367 fewer items mentioning public money than in 2022. Their total output fell too.</p><div class="obBars"><div><span>2022</span><i aria-hidden="true" style="--value:91.50%"></i><b>9.15%</b></div><div><span>2023</span><i aria-hidden="true" style="--value:91.21%"></i><b>9.12%</b></div><div><span>2024</span><i aria-hidden="true" style="--value:85.76%"></i><b>8.58%</b></div><div><span>2025</span><i aria-hidden="true" style="--value:91.53%"></i><b>9.15%</b></div></div></div>
 <a href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-4" hreflang="hr">Compare months (Croatian) →</a></details><details id="first-media"><summary>How does the share vary by platform?</summary><div class="obAnswer">
 <div role="group" class="periodSwitch" aria-label="Comparison period" hidden>
@@ -144,10 +145,10 @@
 <button type="button" id="annualPeriods" aria-pressed="true" aria-controls="annualView">Calendar years</button>
 </div>
 <div id="matchedView" hidden>
-<p>From January to November, the share on selected sites rose from <b>9.02% in 2025</b> to <b>9.64% in 2026</b>. We compare the same 11 months each year. Monitoring changed on some platforms, especially TV and radio.</p>
+<p>From January to November, the share on selected sites rose from <b>9.02% in 2025</b> to <b>9.64% in 2026</b>. The first column uses the same 11 months of 2021 from an earlier collection. Read it separately. Monitoring changed on some platforms, especially TV and radio.</p>
 <label class="periodCheck"><input type="checkbox" id="periodCounts" aria-controls="matchedTable">Show fiscal items / all items and days with records</label>
 <small class="swipe">Scroll sideways to see other years.</small>
-<div id="matchedTable" class="yearScroll" role="region" aria-label="January–November 2022–2026" aria-describedby="matchedNotes" tabindex="0">
+<div id="matchedTable" class="yearScroll" role="region" aria-label="January–November 2021–2026" aria-describedby="matchedNotes" tabindex="0">
 <table><caption>Fiscal share (%) · Jan–Nov</caption>
 <thead><tr><th scope="col">Source</th></tr></thead><tbody></tbody></table>
 </div>
@@ -156,7 +157,7 @@
 </div>
 <div id="annualView">
 <p>In 2025, fiscal terms appeared in 11.37% of print items and 1.22% of Facebook posts. Longer texts offer more chances to find a term. Each rate uses the items recorded for that source and year. The selected sites are part of the wider web archive.</p><small class="swipe">The table runs from 2021 to 2026. Scroll sideways on small screens.</small><div id="annualTable" class="yearScroll" aria-describedby="annualNotes" role="region" aria-label="Share mentioning public money (%)" tabindex="0"><table><caption>Share mentioning public money (%)</caption>
-<thead><tr><th scope="col">Source</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026<small>to 12 Dec</small></th></tr></thead>
+<thead><tr><th scope="col">Source</th><th scope="col">2021<small>Earlier source</small></th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026<small>to 12 Dec</small></th></tr></thead>
 <tbody>
 <tr data-source="panel"><th scope="row">Selected sites</th><td>9.69</td><td>9.15</td><td>9.12</td><td>8.58</td><td>9.15</td><td>9.79</td></tr>
 <tr><th scope="row">All platforms</th><td>6.04</td><td>2.17</td><td>1.97</td><td>1.74</td><td>2.58</td><td>2.35</td></tr>
@@ -183,10 +184,10 @@
 <section class="wrap wider" id="findings"><div class="seasonCopy">
 <p class="cap">01 <em>/</em> Beyond this month</p>
 <h2>Fiscal coverage dips in August.</h2>
-<p>On selected news sites, August had the lowest fiscal share in each full year from 2022 to 2025. Across all four years, public finances featured in 6.7% of August items and 10.1% of December items.</p>
+<p>On selected news sites, August had the lowest fiscal share in each full year from 2022 to 2025. Across all four years, public finances featured in 6.7% of August items and 10.1% of December items. August was also the low point in the separate 2021 collection (7,289 of 120,312 items, or 6.06%).</p>
 <a class="more chapterLink" hreflang="hr" href="downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-5">Read the seasonal analysis (Croatian) →</a><div id="season" hidden>
 <div class="seasonHead"><label for="seasonYear">Fiscal share by month</label>
-<select id="seasonYear"><option value="">All four years</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></div>
+<select id="seasonYear"><option value="">2022–25</option><option value="2021">2021 · Earlier source</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></div>
 <div class="plot" id="seasonBars" role="group" aria-label="Select a calendar month"></div>
 <output id="seasonResult" for="seasonYear"></output>
 </div></div>
@@ -281,12 +282,12 @@
 <a href="https://github.com/lusiki/Fiscal_communiqu-">GitHub ↗</a>
 </nav>
 <details id="sources"><summary>Sources for the findings</summary>
-<p>Croatian Fiscal Media uses monitored items from the Croatian Media Observatory. The monthly tracker covers January 2022 to November 2026. A consistent source is available from 2022. The archive stops on 12 December 2026, so we omit that partial month. We count recorded items. The data cannot tell us how many people read them or what they understood.</p>
+<p>Croatian Fiscal Media uses monitored items from the Croatian Media Observatory. The tracker covers January 2021 to November 2026. The first 12 months come from an earlier collection. Its selection rules are uncertain and coverage changed in January 2022. The tracker keeps the two sources separate when calculating changes. The archive stops on 12 December 2026, so we omit that partial month. We count recorded items. The data cannot tell us how many people read them or what they understood.</p>
 <p>The August comparison pools counts for each calendar month over 2022–25. The 2025 comparison includes 53,210 fiscal items from national news sites and 72,443 from regional sites. The wider sample also includes business sites. TV and YouTube cover September through November 2026. These findings keep their own dates when you change the tracker.</p>
 <p>The debt example compares projections in the original proposal with official accounts of the budget launch. The budget year can differ from the presentation year. The government presented the 2027 proposal in 2026.</p>
 </details>
 <section id="corrections"><h3>Author and corrections</h3>
 <p>Croatian Fiscal Media produced the tracker and reports using the December 2026 research snapshot. To suggest a correction, include the chapter or month, the figure and a public source. Leave out personal data and article text.</p>
-<a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Suggest a correction on GitHub ↗</a></section><div class="bottom"><span>Croatian Fiscal Media &nbsp; · &nbsp; Research edition of 1 January 2027</span><a href="#top">Back to top ↑</a></div>
+<a href="https://github.com/lusiki/Fiscal_communiqu-/issues">Suggest a correction on GitHub ↗</a></section><div class="bottom"><span>Croatian Fiscal Media &nbsp; · &nbsp; Research edition of 2 January 2027</span><a href="#top">Back to top ↑</a></div>
 </footer>
 </body></html>

@@ -10,7 +10,7 @@
   const locale = tr('en-GB', 'hr-HR');
   const count = new Intl.NumberFormat(locale, {useGrouping:true});
   const rate = new Intl.NumberFormat(locale, {minimumFractionDigits:2, maximumFractionDigits:2});
-  const years = [2022, 2023, 2024, 2025, 2026];
+  const years = [2021, 2022, 2023, 2024, 2025, 2026];
   const annual = get('#annualPeriods'), matched = get('#matchedPeriods');
   const counts = get('#periodCounts'), table = get('#matchedTable table');
 
@@ -55,6 +55,11 @@
     const th = document.createElement('th');
     th.scope = 'col';
     th.textContent = year + tr('', '.');
+    if (year === 2021) {
+      const note = document.createElement('small');
+      note.textContent = tr('Earlier source', 'Raniji izvor');
+      th.append(note);
+    }
     header.append(th);
   }
   for (const original of root.querySelectorAll('#annualTable tr[data-source]')) {
@@ -63,17 +68,18 @@
     years.forEach(year => display(row.insertCell(), period(original.dataset.source, year)));
   }
 
-  // Keep the most recent years in view when the table needs sideways scrolling.
-  function showRecent() {
+  // Keep 2021 visible on a phone when the reader has selected a historical month.
+  function positionYears() {
     const pane = get('#matchedView').hidden ? get('#annualTable') : get('#matchedTable');
-    pane.scrollLeft = pane.scrollWidth;
+    const month = document.getElementById('month')?.value;
+    pane.scrollLeft = month?.startsWith('2021-') ? 0 : pane.scrollWidth;
   }
   function switchPeriod(full) {
     annual.setAttribute('aria-pressed', String(full));
     matched.setAttribute('aria-pressed', String(!full));
     get('#matchedView').hidden = full;
     get('#annualView').hidden = !full;
-    if (root.open) showRecent();
+    if (root.open) positionYears();
   }
   for (const button of [matched, annual]) {
     button.addEventListener('click', () => {
@@ -86,9 +92,12 @@
   counts.addEventListener('change', () => {
     if (typeof updateAddress === 'function') updateAddress();
     table.classList.toggle('showFigures', counts.checked);
-    showRecent();
+    positionYears();
   });
-  root.addEventListener('toggle', () => { if (root.open) showRecent(); });
+  root.addEventListener('toggle', () => { if (root.open) positionYears(); });
+  document.getElementById('month')?.addEventListener('change', () => {
+    if (root.open) positionYears();
+  });
   get('.periodSwitch').hidden = false;
   switchPeriod(new URLSearchParams(location.search).get('period') === 'annual');
 })();

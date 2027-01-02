@@ -1,4 +1,4 @@
-"""Check published aggregates, the twelve bilingual pages, the release 9 findings and the release 10 design offline."""
+"""Check published aggregates, the twelve bilingual pages, release 11 historical coverage and the earlier findings offline."""
 from datetime import date
 from html import unescape
 from html.parser import HTMLParser
@@ -15,13 +15,19 @@ if not __debug__:
 source = (ROOT / "data/release.js").read_text(encoding="utf-8").strip()
 assert source.startswith("const data = ") and source.endswith(";")
 data = json.loads(source[len("const data = "):-1])
-assert set(data) == {"platforms", "months", "topics", "actors", "events", "comparisons"}
+assert set(data) == {"platforms", "months", "topics", "actors", "events", "comparisons", "sources"}
 months = data["months"]
 expected = [f"{2022+i//12}-{i%12+1:02d}" for i in range(59)]
-assert sorted(months) == expected
+historical = [f"2021-{m:02}" for m in range(1,13)]
+assert list(months) == historical + expected
+assert data["sources"] == [
+    {"source":"historical","first":historical[0],"last":historical[-1]},
+    {"source":"API_FULL","first":expected[0],"last":expected[-1]}]
 assert len(data["platforms"]) == 15
 assert len(data["topics"]) == 12 and len(data["actors"]) == 9
-assert sum(len(rows) for rows in months.values()) == 673
+assert sum(len(months[m]) for m in historical) == 105
+assert sum(len(months[m]) for m in expected) == 673
+assert all("tv" not in months[m] and "print" not in months[m] and "radio" not in months[m] for m in historical)
 fields = {"n", "base", "active", "s_n", "position_n", "title", "a_any"}
 fields |= {"t_"+k for k in data["topics"]} | {"a_"+k for k in data["actors"]}
 
@@ -49,15 +55,40 @@ def share(m):
     r = months[m]["panel"]
     return r["n"]/r["base"]
 
-assert max(months, key=share) == "2026-11"
-assert sum(row["panel"]["base"] for row in months.values()) == 7508346
-assert sum(row["panel"]["n"] for row in months.values()) == 684981
+# Do not pool incompatible sources when checking the original claims.
+def historical_total(field, count=12):
+    return sum(months[m]["panel"][field] for m in historical[:count])
+assert (historical_total("n"), historical_total("base"), historical_total("s_n")) == (153049,1580057,89825)
+assert (historical_total("n",11), historical_total("base",11)) == (140015,1451099)
+assert [historical_total(k) for k in ("t_budget","t_eu","t_tax","a_any","position_n","title")] == [
+    58232,45159,37219,53637,149065,15933]
+# Neither full-year total should isolate small masked counts.
+for key, total in [("n",313963), ("base",5196491)]:
+    visible = sum(r[key] for m in historical for c,r in months[m].items() if c!="panel" and r[key] is not None)
+    assert total-visible >= 10
+for m in historical:
+    for c,r in months[m].items():
+        if r["n"] is None or r["n"] < 100:
+            assert all(v is None for k,v in r.items() if k not in ("base","active","n","s_n"))
+        for k,v in r.items():
+            if k.startswith("a_") and k != "a_any" and v is not None:
+                assert r["a_any"]-v==0 or r["a_any"]-v>=10
+            if c=="panel" and k!="active" and v is not None:
+                assert months[m]["web"][k]-v==0 or months[m]["web"][k]-v>=10
+assert max(historical,key=share) == "2021-04" and min(historical,key=share) == "2021-08"
+assert [round(100*share(m),2) for m in ("2021-04","2021-08")] == [11.27,6.06]
+assert max(expected, key=share) == "2026-11"
+assert sum(months[m]["panel"]["base"] for m in expected) == 7508346
+assert sum(months[m]["panel"]["n"] for m in expected) == 684981
 for y in range(2022,2026):
     assert min((m for m in months if m.startswith(str(y))),key=share).endswith("-08")
 for suffix, ratio in [("08",6.7), ("12",10.1)]:
     rows = [months[m]["panel"] for m in expected[:48] if m.endswith(suffix)]
     assert round(100*sum(r["n"] for r in rows)/sum(r["base"] for r in rows),1) == ratio
-assert len(data["events"]) == 35
+assert len(data["events"]) == 44
+assert sum(e["date"][:4]=="2021" for e in data["events"]) == 9
+assert len({e["date"] for e in data["events"]}) == 43
+assert {(e["stage"], e["year"]) for e in data["events"] if e["date"]=="2021-10-28"} == {("launch",2022),("revision",2021)}
 for e in data["events"]:
     assert e["date"][:7] in months and date.fromisoformat(e["date"])
     assert e["venue"] in {"cabinet","parliament","gazette"}
@@ -135,7 +166,7 @@ for name, page in known.items():
 for english, croatian in PAGES.values():
     assert site[english].ids == site[croatian].ids, (english, site[english].ids ^ site[croatian].ids)
     assert 'lang="en"' in site[english].source[:40] and 'lang="hr"' in site[croatian].source[:40]
-print("PASS | 59 months, 673 observations, 35 events, twelve bilingual pages, old addresses and all internal links")
+print("PASS | 71 months, 778 observations, 44 events, twelve bilingual pages, old addresses and all internal links")
 
 fixed=json.loads((ROOT/'data/roster.js').read_text('utf-8').split('=',1)[1].strip().rstrip(';'))
 assert fixed['size']==53 and sorted(fixed['months'])==expected
@@ -167,7 +198,7 @@ for year, count, base, title, known, rates in [
     assert (round(100*count/base,1),round(100*title/known,1)) == rates
 assert round(27600 / 964, 1) == 28.6 and round(4300 / 643, 1) == 6.7
 assert round(3000 / 481, 2) == 6.24
-expected_ids = {"explorer": {"comparison","annualPeriods","matchedPeriods","periodCounts","annualTable","matchedTable",
+expected_ids = {"explorer": {"comparison","first-history","annualPeriods","matchedPeriods","periodCounts","annualTable","matchedTable",
                              "institutions","compare-independent","compare-attribution_screen","json","sources"},
                 "reports": {"reports","summary-coverage","summary-language"},
                 "research": {"papers","who-set-my-tax","from-budget-to-headline","study1",
@@ -201,7 +232,7 @@ def strict(m):
     return r["s_n"]/r["base"]
 
 assert sum(r["s_n"] for r in four) == 325459 and round(100*325459/6102920, 1) == 5.3
-assert max(months, key=strict) == "2026-11"
+assert max(expected, key=strict) == "2026-11"
 for y in range(2022,2026):
     assert min((m for m in months if m.startswith(str(y))),key=strict).endswith("-08")
 pooled = {}
@@ -269,7 +300,13 @@ for croatian in (0, 1):
     assert len(re.findall(r'class="hbar[ "]', home)) == 21 and len(re.findall(r"<li[ >]", home)) == 9
     # The opening names the scale of the archive and leads to the five questions.
     facts = re.search(r'<ul class="facts">(.*?)</ul>', home, re.S)[1]
-    assert facts.count("<li>") == 4 and all(f"<li>{n} " in facts for n in ("59", "14", "100"))
+    assert facts.count("<li>") == 4 and all(f"<li>{n} " in facts for n in ("71", "14", "100"))
+    assert 'href="#historical"' in facts and 'assets/history.css?v=11' in home
+    assert ("153.049 od 1.580.057" if hr else "153,049 of 1,580,057") in text
+    assert all(shown(v,hr) in text for v in ("9.69","11.27","6.06"))
+    bars = home.split('<div class="historyBars">')[1].split('</div>')[0]
+    assert re.findall(r'month=(2021-\d\d)',bars) == historical
+    assert re.findall(r'height:([0-9.]+%)',bars) == [f"{share(m)/0.12:.3%}" for m in historical]
     assert re.search(r"11[.,]7(?:&nbsp;)?%", facts)
     tiles = re.search(r'<nav class="tiles5" id="questions"[^>]*>(.*?)</nav>', home, re.S)[1]
     assert re.findall(r'<a href="#(q\d)">', tiles) == ["q1", "q2", "q3", "q4", "q5"]
@@ -292,8 +329,10 @@ for croatian in (0, 1):
     tracker, text = page["explorer"].source, page["explorer"].text
     for value in ("9.02","9.64","21.1","13.5"):
         assert shown(value, hr) in text, (croatian, value)
+    assert 'option value="2021"' in tracker and 'month=2021-12' in tracker
+    assert ("313.963 od 5.196.491" if hr else "313,963 fiscal matches among 5,196,491") in text
     assert tracker.count('class="indicator"') == 5 and tracker.count('data-source="') == len(data["platforms"])
-    for filename in ("data/release.js", "data/roster.js", "assets/periods.js?v=7", "assets/tracker.js?v=10",
+    for filename in ("data/release.js?v=11", "data/roster.js", "assets/periods.js?v=11", "assets/tracker.js?v=11",
                      "assets/institutions.js?v=8", "assets/periods.css?v=7"):
         assert filename in tracker, filename
     assert tracker.index('id="tracker"') < tracker.index('id="overview"') < tracker.index('id="findings"') < tracker.index('id="institutions"')
