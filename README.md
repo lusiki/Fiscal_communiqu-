@@ -12,7 +12,13 @@ The monthly tracker covers **January 2021 through November 2026**. The 71 calend
 
 Release 11 adds the first year of the archive to the monthly explorer. The 2021 collection contains 313,963 fiscal matches in 5,196,491 records across nine channels. The selected sites account for 153,049 matches in 1,580,057 items (9.69%). Of the 153,049 matches, 53,637 mention at least one tracked institution. The first match appears in the headline for 15,933 of the 149,065 items with comparable positions.
 
-The rules used to select the earlier collection are uncertain. In January 2022 both the source and coverage changed. The chart breaks at that point. Peaks, medians and changes use only the selected source. The 12-month view stays inside it. The original reports and studies keep their stated periods. Earlier figures for the separate Commission and Audit Office study and the fixed-site comparison are unavailable.
+The rules used to select the earlier collection are uncertain. In January 2022 both the source and coverage changed. The chart breaks at that point. Peaks, medians and changes use only the selected source. The 12-month view stays inside it. The fixed-site comparison and the explorer’s separate measures for the Commission and the Audit Office still start in 2022.
+
+**Release 12 · 2 January 2027** brings the 2021 collection into both Croatian reports and all four working papers. Each study keeps its original comparison period. The new sections show what the earlier records can tell us separately.
+
+- [Monthly coverage](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-4) and [topics and outlets](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html#stranica-24) cover the 2021 web panel. Regional sites accounted for 83,008 of the 153,049 fiscal matches (54.2%).
+- [The 2022 proposal](downloads/kako-se-govori-o-javnom-novcu.html#stranica-27) and [coverage in 2021](downloads/kako-se-govori-o-javnom-novcu.html#stranica-28) distinguish the budget year from the publication year. On 28 October 2021 the government presented both the 2022 proposal and a revision of the 2021 budget.
+- The four papers examine [how a search term changes the denominator](papers/measuring-fiscal-advocacy-in-croatia.html#historical-2021), [where the Commission is named](papers/do-fiscal-warnings-make-the-news.html#historical-2021), [where fiscal wording first appears](papers/from-budget-to-headline.html#historical-2021) and [mentions of local bodies in tax coverage](papers/who-set-my-tax.html#historical-2021). Each paper includes a one-page historical appendix and summaries in both languages.
 
 ## How the site is organised
 
@@ -53,40 +59,42 @@ The [calendar-year view](explorer.html?period=annual#first-media) keeps the publ
 
 ## Working papers
 
-[**Measuring Fiscal Advocacy in Croatia**](papers/measuring-fiscal-advocacy-in-croatia.html) · Croatian Fiscal Media · Fiscal advocacy paper 1 · 1 January 2027 · Public edition 1
+[**Measuring Fiscal Advocacy in Croatia**](papers/measuring-fiscal-advocacy-in-croatia.html) · Croatian Fiscal Media · Fiscal advocacy paper 1 · 2 January 2027 · Public edition 2
 
-[PDF · 12 pages](downloads/measuring-fiscal-advocacy-in-croatia.pdf) · [BibTeX](papers/measuring-fiscal-advocacy-in-croatia.bib) · [Sažetak](papers/measuring-fiscal-advocacy-in-croatia.html#sazetak)
+[PDF · 13 pages](downloads/measuring-fiscal-advocacy-in-croatia.pdf) · [BibTeX](papers/measuring-fiscal-advocacy-in-croatia.bib) · [Sažetak](papers/measuring-fiscal-advocacy-in-croatia.html#sazetak)
 
-[**Do Fiscal Warnings Make the News?**](papers/do-fiscal-warnings-make-the-news.html) · Croatian Fiscal Media · Fiscal advocacy paper 2 · 1 January 2027 · Public edition 1
+[**Do Fiscal Warnings Make the News?**](papers/do-fiscal-warnings-make-the-news.html) · Croatian Fiscal Media · Fiscal advocacy paper 2 · 2 January 2027 · Public edition 2
 
-[PDF · 13 pages](downloads/do-fiscal-warnings-make-the-news.pdf) · [BibTeX](papers/do-fiscal-warnings-make-the-news.bib) · [Sažetak](papers/do-fiscal-warnings-make-the-news.html#sazetak)
+[PDF · 14 pages](downloads/do-fiscal-warnings-make-the-news.pdf) · [BibTeX](papers/do-fiscal-warnings-make-the-news.bib) · [Sažetak](papers/do-fiscal-warnings-make-the-news.html#sazetak)
 
-Both January papers use automated text measures. The papers explain the role of AI assistance. Independent human coding and peer review remain outstanding.
+Both fiscal advocacy papers use automated text measures. The papers explain the role of AI assistance. Independent human coding and peer review remain outstanding.
 
 [**Who Set My Tax?**](papers/who-set-my-tax.html) · Local Media, Fiscal Decentralisation and Political Accountability
 
-Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 1
+Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 2 January 2027 · Version 2
 
-[Read the paper · PDF, 26 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](research-hr.html#who-set-my-tax)
+[Read the paper · PDF, 27 pages](downloads/who-set-my-tax.pdf) · [BibTeX](papers/who-set-my-tax.bib) · [Research section in Croatian](research-hr.html#who-set-my-tax)
 
 How do Croatian news sites explain who sets the local property tax rate? An automated search found council and decision terms close together in 276 of 964 regional items (28.6%) and 43 of 643 national items (6.7%) mentioning property tax in 2025. Whether the articles correctly attributed responsibility remains an open question.
 
 [**From Budget to Headline**](papers/from-budget-to-headline.html) · Which fiscal figures recur in Croatian online news?
 
-Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 31 December 2026 · Version 2
+Luka Šikić · University Department of Communication Sciences, Catholic University of Croatia, Zagreb, Croatia · 2 January 2027 · Version 3
 
-[Read the paper · PDF, 24 pages](downloads/from-budget-to-headline.pdf) · [BibTeX](papers/from-budget-to-headline.bib) · [Research section in Croatian](research-hr.html#from-budget-to-headline)
+[Read the paper · PDF, 25 pages](downloads/from-budget-to-headline.pdf) · [BibTeX](papers/from-budget-to-headline.bib) · [Research section in Croatian](research-hr.html#from-budget-to-headline)
 
 The paper extends the second study. Among 481 matched articles, 6.24% of headlines repeat a corresponding figure. For passages of the same length, the rate is 5.82% at the start of the body and 3.17% across all possible starts. The text comparisons are automated.
 
 ## Croatian reports
 
+Both reports are in their fifth edition, dated 2 January 2027. The one-page guide remains unchanged.
+
 The English summaries cover [media coverage](reports.html#summary-coverage) and [language and figures](reports.html#summary-language). Each has a Croatian counterpart on the Croatian reports page. The [reader section](reports-hr.html#reports) offers two illustrated introductions to this research. Each includes a two-minute summary, a short chart sequence and a full account of the evidence. Both can be read online or downloaded for offline use.
 
 | Report | Read online | Download |
 | --- | --- | --- |
-| Javne financije u hrvatskom medijskom prostoru | [Coverage, topics and timing](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html) | [PDF · 23 pages](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf) |
-| Kako se govori o javnom novcu? | [Budget language, figures and headlines](downloads/kako-se-govori-o-javnom-novcu.html) | [PDF · 26 pages](downloads/kako-se-govori-o-javnom-novcu.pdf) |
+| Javne financije u hrvatskom medijskom prostoru | [Coverage, topics and timing](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.html) | [PDF · 25 pages](downloads/javne-financije-u-hrvatskom-medijskom-prostoru.pdf) |
+| Kako se govori o javnom novcu? | [Budget language, figures and headlines](downloads/kako-se-govori-o-javnom-novcu.html) | [PDF · 28 pages](downloads/kako-se-govori-o-javnom-novcu.pdf) |
 | Pet pitanja uz vijest o javnom novcu | [Interactive guide](downloads/pet-pitanja.html) | [Printable guide · 1 page](downloads/pet-pitanja.pdf) |
 
 The PDFs include Croatian language metadata, headings, linked contents, tagged tables and alternative descriptions for figures. Each online report has a route counter and previous and next links. The [worksheet](downloads/pet-pitanja.html) uses local form fields for your notes. Print before leaving the page to keep them.
@@ -139,7 +147,7 @@ Monitoring, publication frequency, available text and duplication vary across ch
 
 ## Author and corrections
 
-Croatian Fiscal Media · Independent research · Website release 11 · 2 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
+Croatian Fiscal Media · Independent research · Website release 12 · 2 January 2027. [Report an error](https://github.com/lusiki/Fiscal_communiqu-/issues) with the page or month, the value and a public reference. Omit private details and article copies. Automated coding remains subject to independent review.
 
 ## Run and maintain
 

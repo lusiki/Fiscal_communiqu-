@@ -9,8 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = {
-    "javne-financije-u-hrvatskom-medijskom-prostoru": 23,
-    "kako-se-govori-o-javnom-novcu": 26,
+    "javne-financije-u-hrvatskom-medijskom-prostoru": 25,
+    "kako-se-govori-o-javnom-novcu": 28,
 }
 GUIDE = "pet-pitanja.pdf"
 # English and Croatian file for each page of release 9. The two overview pages forward old anchors.
