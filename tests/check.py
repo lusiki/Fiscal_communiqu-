@@ -195,6 +195,48 @@ assert round(100*72443/134167, 1) == 54.0 and round(100*653513/1465819, 1) == 44
 assert data["comparisons"]["outlets_2025"][1][0] == 72443 and sum(months[m]["panel"]["n"] for m in expected[36:48]) == 134167
 assert round(100*41/194, 1) == 21.1 and round(100*197/1458, 1) == 13.5 and round(100*30/481, 1) == 6.2
 
+# One further figure under each question. Recompute each from the published counts before looking for it on the pages.
+def strict(m):
+    r = months[m]["panel"]
+    return r["s_n"]/r["base"]
+
+assert sum(r["s_n"] for r in four) == 325459 and round(100*325459/6102920, 1) == 5.3
+assert max(months, key=strict) == "2026-11"
+for y in range(2022,2026):
+    assert min((m for m in months if m.startswith(str(y))),key=strict).endswith("-08")
+pooled = {}
+for suffix in sorted({m[5:] for m in expected}):
+    rows = [months[m]["panel"] for m in expected[:48] if m.endswith("-"+suffix)]
+    pooled[suffix] = sum(r["s_n"] for r in rows)/sum(r["base"] for r in rows)
+assert max(pooled, key=pooled.get) == "12"
+
+# Topics are compared over the same eleven months. December 2026 is not available.
+def eleven(year):
+    rows = [months[f"{year}-{i:02}"]["panel"] for i in range(1,12)]
+    return {k: 100*sum(r["t_"+k] for r in rows)/sum(r["n"] for r in rows) for k in data["topics"]}
+
+first, previous, latest = eleven(2022), eleven(2025), eleven(2026)
+assert sorted(first, key=first.get, reverse=True)[:3] == ["budget","eu","tax"]
+assert sorted(latest, key=latest.get, reverse=True)[:4] == ["budget","tax","expenditure","eu"]
+assert [round(first[k],1) for k in ("eu","expenditure")] == [26.9,13.9]
+assert [round(latest[k],1) for k in ("eu","expenditure","governance")] == [19.3,20.9,11.0]
+assert round(previous["governance"],1) == 7.8
+
+# Report 1, page 12, gives all articles by type of news site in 2025. Business sites are the remainder of the sample.
+national, regional = (row[0] for row in data["comparisons"]["outlets_2025"])
+business = 134167 - national - regional
+assert (national, regional, business) == (53210, 72443, 8514) and 780813 + 653513 + 31493 == 1465819
+assert [round(100*a/b,1) for a,b in ((regional,653513),(national,780813),(business,31493))] == [11.1,6.8,27.0]
+assert round(100*31493/1465819) == 2
+assert round(194/len(expected)) == 3 and round(1458/len(expected)) == 25
+
+# From Budget to Headline, appendix A, counts the articles carrying each tracked figure. Report 2, page 17, lists the five proposals.
+carried = {"revenue":242, "expenditure":217, "growth":295, "deficit":236, "debt ratio":203, "debt total":0}
+assert sum(carried.values()) == 1193 and max(carried.values()) < 481
+proposals = [(46.161,47.699,70.2,67.9), (46.431,47.585,60.7,58.0), (49.555,51.720,57.4,56.0),
+             (51.972,54.890,56.3,56.0), (55.965,58.904,55.5,55.3)]
+assert all(a < b and c > d for a,b,c,d in proposals) and proposals[2][:2] == (49.555,51.720)
+
 for croatian in (0, 1):
     hr = bool(croatian)
     page = {key: site[names[croatian]] for key, names in PAGES.items()}
@@ -237,6 +279,15 @@ for croatian in (0, 1):
     caveat = ("Svaki prijenos vijesti brojimo zasebno. Iz tih brojki ne možemo zaključiti koliko je ljudi pročitalo vijest."
               if hr else "Repeated stories count separately. These figures cannot tell us how many people read them.")
     assert caveat in text and text.index(caveat) < text.index('id="q1"')
+    # Each question carries one further figure, in its own section and never as part of a longer number.
+    def section(n):
+        return text[text.index(f'id="q{n}"'):text.index(f'id="q{n+1}"' if n < 5 else 'id="deeper"')]
+    for n, values in [(1,("5.3",)), (2,("26.9","19.3","13.9","20.9","7.8","11.0")), (3,("11.1","6.8","27.0"))]:
+        for value in values:
+            assert re.search(r"(?<![\d.,])" + re.escape(shown(value, hr)), section(n)), (croatian, n, value)
+    assert ("325.459" if hr else "325,459") in section(1)
+    assert re.search(r"(?<!\d)59 ", section(4)) and re.search(r"(?<![\d.,])25 ", section(4))
+    assert len(re.findall(r"(?<![\d.,])203(?!\d)", section(5))) == 2
 
     tracker, text = page["explorer"].source, page["explorer"].text
     for value in ("9.02","9.64","21.1","13.5"):
